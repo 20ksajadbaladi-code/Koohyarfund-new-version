@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kouhyar-fund-v14-audio-sync';
+const CACHE_NAME = 'kouhyar-fund-v15-supabase-cloud';
 const ASSETS = [
   './',
   './index.html',

@@ -333,7 +333,13 @@
         </div>
 
         <div class="clean-card rounded-3xl p-4 space-y-2">
-          <h3 class="text-xs font-black text-[#102A28]">دفتر واریزی‌های ثبت‌شده</h3>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-black text-[#102A28]">دفتر واریزی‌های ثبت‌شده</h3>
+            <div class="flex items-center gap-1.5">
+              <span class="cloud-sync-badge px-2 py-0.5 rounded-lg bg-[#F0FDF4] border border-[#86EFAC] text-[10px] font-bold text-emerald-800">آماده اتصال</span>
+              <button type="button" onclick="syncReceiptsFromCloud(false)" class="px-2 py-0.5 rounded-lg bg-[#102A28] text-[#BEF264] text-[10px] font-extrabold hover:opacity-90" title="دریافت آخرین فیش‌ها از سرور ابری">🔄 بروزرسانی</button>
+            </div>
+          </div>
           <div id="receiptsHistoryList" class="space-y-2 text-xs"></div>
         </div>
       </section>
@@ -489,9 +495,12 @@
 
           <!-- بررسی و تأیید قبض‌ها و فیش‌های واریزی اعضا -->
           <div id="boardReceiptsSection" class="hidden clean-card rounded-3xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-1.5">
               <h2 class="text-sm font-black text-[#102A28]">بررسی و تأیید قبض‌ها و فیش‌های پرداختی</h2>
-              <span id="receiptsSectionRoleBadge" class="px-2 py-0.5 rounded-lg bg-[#A7F3D0] text-[#102A28] text-[10px] font-bold">چک کردن قبض‌ها</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="syncReceiptsFromCloud(false)" class="px-2 py-0.5 rounded-lg bg-[#102A28] text-[#BEF264] text-[10px] font-extrabold hover:opacity-90">🔄 دریافت فیش‌های جدید</button>
+                <span id="receiptsSectionRoleBadge" class="px-2 py-0.5 rounded-lg bg-[#A7F3D0] text-[#102A28] text-[10px] font-bold">چک کردن قبض‌ها</span>
+              </div>
             </div>
             <div id="ceoReceiptsList" class="space-y-2 text-xs"></div>
           </div>
@@ -871,6 +880,157 @@
 
     const STORAGE_KEY = "kouhyar_fund_state_v13_excel_v4_3";
 
+    // ================= اتصال ابری به پایگاه‌داده Supabase =================
+    const SUPABASE_URL = "https://ulxjogklytegiiflvylv.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_f7B782lZBZEuu5vdFfS_BQ_t0nWHR70";
+    let isCloudSyncing = false;
+    let lastCloudSyncStatus = "آماده اتصال";
+
+    function getSupabaseHeaders(extra = {}) {
+      return Object.assign({
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json"
+      }, extra);
+    }
+
+    function mapRowFromSupabase(row) {
+      return {
+        id: Number(row.id),
+        trackingCode: row.tracking_code || `KHY-${row.fund_month || 1}-${row.id}`,
+        memberId: Number(row.member_id || 1),
+        memberName: row.member_name || "",
+        periodLabel: row.period_label || "",
+        fundMonth: Number(row.fund_month || 1),
+        type: row.type || "حق عضویت",
+        amount: Number(row.amount || 0),
+        note: row.note || "",
+        image: row.receipt_image || "",
+        createdAt: row.created_at_jalali || (row.created_at ? new Date(row.created_at).toLocaleDateString("fa-IR") : ""),
+        score: row.score !== null && row.score !== undefined ? Number(row.score) : 100,
+        status: row.status || "در انتظار تأیید"
+      };
+    }
+
+    function mapReceiptToSupabase(rec) {
+      return {
+        tracking_code: rec.trackingCode,
+        member_id: Number(rec.memberId),
+        member_name: rec.memberName,
+        period_label: rec.periodLabel,
+        fund_month: Number(rec.fundMonth),
+        type: rec.type,
+        amount: Number(rec.amount),
+        note: rec.note || "",
+        receipt_image: rec.image || "",
+        score: Number(rec.score ?? 100),
+        status: rec.status || "در انتظار تأیید"
+      };
+    }
+
+    async function syncReceiptsFromCloud(silent = true) {
+      if (isCloudSyncing) return;
+      isCloudSyncing = true;
+      updateCloudStatusBadges("در حال همگام‌سازی...");
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/receipts?select=*&order=id.desc`, {
+          method: "GET",
+          headers: getSupabaseHeaders()
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          console.warn("Supabase fetch error:", res.status, errText);
+          lastCloudSyncStatus = `خطای اتصال (${res.status})`;
+          updateCloudStatusBadges(lastCloudSyncStatus);
+          if (!silent) alert(`خطا در دریافت اطلاعات از سرور ابری (${res.status}). مطمئن شوید جدول receipts و سیاست‌های دسترسی (RLS) در Supabase ساخته شده‌اند.`);
+          return;
+        }
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          state.receipts = rows.map(mapRowFromSupabase);
+          saveState();
+          lastCloudSyncStatus = `متصل (${state.receipts.length} فیش)`;
+          updateCloudStatusBadges(lastCloudSyncStatus);
+          if (session) renderAll();
+          if (!silent) alert(`✅ اطلاعات با موفقیت از سرور ابری بروزرسانی شد (${state.receipts.length} فیش).`);
+        }
+      } catch (err) {
+        console.warn("Network/Supabase error:", err);
+        lastCloudSyncStatus = "عدم دسترسی به اینترنت";
+        updateCloudStatusBadges(lastCloudSyncStatus);
+        if (!silent) alert("خطا در ارتباط با اینترنت یا سرور Supabase.");
+      } finally {
+        isCloudSyncing = false;
+      }
+    }
+
+    async function insertReceiptToCloud(rec) {
+      try {
+        const payload = mapReceiptToSupabase(rec);
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/receipts`, {
+          method: "POST",
+          headers: getSupabaseHeaders({ "Prefer": "return=representation" }),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const errTxt = await res.text();
+          console.error("Supabase insert failed:", res.status, errTxt);
+          return { ok: false, status: res.status, error: errTxt };
+        }
+        const inserted = await res.json();
+        if (Array.isArray(inserted) && inserted[0]) {
+          const mapped = mapRowFromSupabase(inserted[0]);
+          if (!mapped.createdAt) mapped.createdAt = rec.createdAt;
+          return { ok: true, record: mapped };
+        }
+        return { ok: true, record: rec };
+      } catch (err) {
+        console.error("Supabase insert network error:", err);
+        return { ok: false, error: err.message };
+      }
+    }
+
+    async function updateReceiptInCloud(rec) {
+      try {
+        const payload = mapReceiptToSupabase(rec);
+        const filter = rec.trackingCode
+          ? `tracking_code=eq.${encodeURIComponent(rec.trackingCode)}`
+          : `id=eq.${encodeURIComponent(rec.id)}`;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/receipts?${filter}`, {
+          method: "PATCH",
+          headers: getSupabaseHeaders({ "Prefer": "return=representation" }),
+          body: JSON.stringify(payload)
+        });
+        return res.ok;
+      } catch (err) {
+        console.error("Supabase update error:", err);
+        return false;
+      }
+    }
+
+    async function deleteReceiptFromCloud(rec) {
+      try {
+        const filter = rec.trackingCode
+          ? `tracking_code=eq.${encodeURIComponent(rec.trackingCode)}`
+          : `id=eq.${encodeURIComponent(rec.id)}`;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/receipts?${filter}`, {
+          method: "DELETE",
+          headers: getSupabaseHeaders()
+        });
+        return res.ok;
+      } catch (err) {
+        console.error("Supabase delete error:", err);
+        return false;
+      }
+    }
+
+    function updateCloudStatusBadges(text) {
+      document.querySelectorAll(".cloud-sync-badge").forEach(el => {
+        el.textContent = text;
+      });
+    }
+
+
     const DEFAULT_BOARD_CONFIG = {
       ceo: {
         title: "مدیرعامل",
@@ -984,7 +1144,16 @@
       if (state.boardConfig && state.boardConfig.ceo) {
         state.ceoPassword = state.boardConfig.ceo.password;
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        try {
+          const lightState = Object.assign({}, state, {
+            receipts: (state.receipts || []).slice(0, 30).map(r => Object.assign({}, r, { image: "" }))
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(lightState));
+        } catch (e2) {}
+      }
     }
 
     function isBoardRole(role) {
@@ -1142,6 +1311,7 @@
       document.getElementById("appShell").classList.remove("hidden");
       setupSessionUI();
       switchTab("dashboard");
+      syncReceiptsFromCloud(true);
     }
 
     let deferredPrompt = window.__deferredPwaPrompt || null;
@@ -1270,6 +1440,9 @@
       syncSelectorsFromFundMonth();
       autoFillAmount();
       renderAll();
+      if (tab === "payment" || tab === "settings") {
+        syncReceiptsFromCloud(true);
+      }
     }
 
     function stepTimeline(delta) {
@@ -1810,74 +1983,101 @@
       state.receipts.splice(idx, 1);
       saveState();
       renderAll();
+      deleteReceiptFromCloud(rec).then(() => syncReceiptsFromCloud(true));
       alert("فیش مورد نظر با موفقیت بازگردانده و حذف شد.");
     }
 
-    function submitReceipt(e) {
+    async function submitReceipt(e) {
       e.preventDefault();
       if (isBoardRole(session.role) && !hasPermission("submitReceiptsForOthers") && editingReceiptId === null) {
         alert("ثبت فیش جدید از طرف اعضا برای نقش فعلی شما غیرفعال است. در صورت نیاز مدیرعامل می‌تواند این مجوز را فعال کند.");
         return;
       }
 
-      const m = getActivePaymentMember();
-      const tInfo = getTimelineItem(selectedFundMonth);
-      const day = Number(document.getElementById("payDayOfMonth").value || 3);
-      const payScore = day <= 5 ? 100 : Math.max(0, 100 - (day - 5) * 10);
-      const persianDate = `${tInfo.y}/${String(Math.floor(((tInfo.m + 8) % 12) + 1)).padStart(2,'0')}/${String(day).padStart(2,'0')}`;
-      const autoApprove = hasPermission("checkReceipts");
-
-      if (editingReceiptId !== null) {
-        const existing = state.receipts.find(r => r.id === editingReceiptId);
-        if (existing) {
-          existing.memberId = m.id;
-          existing.memberName = m.name;
-          existing.periodLabel = `${tInfo.mn} ${tInfo.y}`;
-          existing.fundMonth = tInfo.m;
-          existing.type = document.getElementById("payType").value;
-          existing.amount = Number(document.getElementById("payAmount").value);
-          existing.note = document.getElementById("payNote").value.trim();
-          existing.image = uploadedReceiptDataUrl;
-          existing.createdAt = persianDate;
-          existing.score = payScore;
-          existing.status = autoApprove ? "تأیید شده" : "در انتظار تأیید";
-
-          const updatedCode = existing.trackingCode;
-          saveState();
-          cancelEditReceipt();
-          renderAll();
-          alert(`فیش با کد پیگیری ${updatedCode} با موفقیت ویرایش و باز ارسال شد.`);
-          return;
-        }
+      const submitBtn = document.getElementById("receiptSubmitBtn");
+      const prevBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ در حال ارسال به سرور ابری...";
       }
 
-      const rec = {
-        id: Date.now(),
-        trackingCode: document.getElementById("payRef").value,
-        memberId: m.id,
-        memberName: m.name,
-        periodLabel: `${tInfo.mn} ${tInfo.y}`,
-        fundMonth: tInfo.m,
-        type: document.getElementById("payType").value,
-        amount: Number(document.getElementById("payAmount").value),
-        note: document.getElementById("payNote").value.trim(),
-        image: uploadedReceiptDataUrl,
-        createdAt: persianDate,
-        score: payScore,
-        status: autoApprove ? "تأیید شده" : "در انتظار تأیید"
-      };
+      try {
+        const m = getActivePaymentMember();
+        const tInfo = getTimelineItem(selectedFundMonth);
+        const day = Number(document.getElementById("payDayOfMonth").value || 3);
+        const payScore = day <= 5 ? 100 : Math.max(0, 100 - (day - 5) * 10);
+        const persianDate = `${tInfo.y}/${String(Math.floor(((tInfo.m + 8) % 12) + 1)).padStart(2,'0')}/${String(day).padStart(2,'0')}`;
+        const autoApprove = hasPermission("checkReceipts");
 
-      state.receipts.unshift(rec);
-      saveState();
+        if (editingReceiptId !== null) {
+          const existing = state.receipts.find(r => r.id === editingReceiptId);
+          if (existing) {
+            existing.memberId = m.id;
+            existing.memberName = m.name;
+            existing.periodLabel = `${tInfo.mn} ${tInfo.y}`;
+            existing.fundMonth = tInfo.m;
+            existing.type = document.getElementById("payType").value;
+            existing.amount = Number(document.getElementById("payAmount").value);
+            existing.note = document.getElementById("payNote").value.trim();
+            existing.image = uploadedReceiptDataUrl;
+            existing.createdAt = persianDate;
+            existing.score = payScore;
+            existing.status = autoApprove ? "تأیید شده" : "در انتظار تأیید";
 
-      document.getElementById("payNote").value = "";
-      document.getElementById("payImage").value = "";
-      document.getElementById("receiptPreview").classList.add("hidden");
-      uploadedReceiptDataUrl = "";
-      generateAutoTrackingCode();
+            const updatedCode = existing.trackingCode;
+            const cloudUpdated = await updateReceiptInCloud(existing);
+            saveState();
+            cancelEditReceipt();
+            renderAll();
+            if (cloudUpdated) await syncReceiptsFromCloud(true);
+            alert(cloudUpdated
+              ? `✅ فیش با کد پیگیری ${updatedCode} ویرایش و در سرور ابری برای هیئت مدیره بروزرسانی شد.`
+              : `⚠️ فیش با کد پیگیری ${updatedCode} در دستگاه ذخیره شد اما ارتباط با سرور ابری برقرار نشد.`
+            );
+            return;
+          }
+        }
 
-      renderAll();
-      alert(`فیش با کد پیگیری اتوماتیک ${rec.trackingCode} ثبت شد (امتیاز خوش‌حسابی این واریز: ${payScore}).`);
+        const rec = {
+          id: Date.now(),
+          trackingCode: document.getElementById("payRef").value,
+          memberId: m.id,
+          memberName: m.name,
+          periodLabel: `${tInfo.mn} ${tInfo.y}`,
+          fundMonth: tInfo.m,
+          type: document.getElementById("payType").value,
+          amount: Number(document.getElementById("payAmount").value),
+          note: document.getElementById("payNote").value.trim(),
+          image: uploadedReceiptDataUrl,
+          createdAt: persianDate,
+          score: payScore,
+          status: autoApprove ? "تأیید شده" : "در انتظار تأیید"
+        };
+
+        const cloudRes = await insertReceiptToCloud(rec);
+        const finalRec = (cloudRes.ok && cloudRes.record) ? cloudRes.record : rec;
+        state.receipts.unshift(finalRec);
+        saveState();
+
+        document.getElementById("payNote").value = "";
+        document.getElementById("payImage").value = "";
+        document.getElementById("receiptPreview").classList.add("hidden");
+        uploadedReceiptDataUrl = "";
+        generateAutoTrackingCode();
+
+        renderAll();
+        if (cloudRes.ok) {
+          await syncReceiptsFromCloud(true);
+          alert(`✅ فیش با کد پیگیری ${finalRec.trackingCode} ثبت شد و هم‌اکنون در پنل هیئت مدیره قابل مشاهده است (امتیاز خوش‌حسابی: ${payScore}).`);
+        } else {
+          alert(`⚠️ فیش با کد پیگیری ${finalRec.trackingCode} فعلاً در حافظه گوشی ذخیره شد اما ارسال ابری ناموفق بود (کد خطا: ${cloudRes.status || "شبکه"}). لطفاً جدول receipts و دسترسی‌های SQL را در Supabase بررسی کنید.`);
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = editingReceiptId !== null ? "ذخیره تغییرات و باز ارسال فیش" : "ثبت فیش و صدور رسید سیستمی";
+        }
+      }
     }
 
     function renderPaymentTab() {
@@ -2140,13 +2340,19 @@
       saveState();
     }
 
-    function updateReceiptStatus(id, newStatus) {
+    async function updateReceiptStatus(id, newStatus) {
       if (!hasPermission("checkReceipts")) return;
       const rec = state.receipts.find(r => r.id === id);
       if (rec) {
         rec.status = newStatus;
         saveState();
         renderAll();
+        const ok = await updateReceiptInCloud(rec);
+        if (ok) {
+          syncReceiptsFromCloud(true);
+        } else {
+          alert("⚠️ وضعیت در این دستگاه تغییر کرد اما ثبت در سرور ابری با خطا مواجه شد.");
+        }
       }
     }
 
@@ -2906,6 +3112,7 @@
 
     window.addEventListener("load", () => {
       ensureStartTimeAndPlay();
+      syncReceiptsFromCloud(true);
       setTimeout(finishSplashScreen, 1650);
     });
   </script>
