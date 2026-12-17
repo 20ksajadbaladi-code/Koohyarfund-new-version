@@ -24,7 +24,6 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
   <style>
     :root {
@@ -223,10 +222,6 @@
         </div>
 
         <div class="flex items-center gap-1.5">
-          <button type="button" id="cloudSyncBtn" onclick="syncFromSupabase(true)" class="px-2 py-1 rounded-xl bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-bold flex items-center gap-1 hover:bg-[#F0FDF4] transition shrink-0" title="به‌روزرسانی دستی از دیتابیس آنلاین">
-            <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span id="cloudSyncText">آنلاین</span>
-          </button>
           <button type="button" id="audioToggleBtn" onclick="toggleBgMusic()" class="w-7 h-7 rounded-xl bg-[#F0FDF4] text-[#102A28] border border-[#86EFAC] text-xs flex items-center justify-center hover:bg-[#DCFCE7] transition shrink-0" title="قطع / پخش موسیقی پس‌زمینه" aria-label="قطع و پخش صدا">
             🔊
           </button>
@@ -876,196 +871,6 @@
 
     const STORAGE_KEY = "kouhyar_fund_state_v13_excel_v4_3";
 
-    // ================= اتصال زنده و همگام‌سازی خودکار با Supabase =================
-    const SUPABASE_URL = "https://zpqtdusxjkimnynlpmyr.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_GOsH2YmwkG11Webi6T7MhA_88jaFUTG";
-    const supabaseClient = (window.supabase && typeof window.supabase.createClient === "function")
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
-
-    let isCloudSyncing = false;
-
-    function updateSyncStatusUI(status, text) {
-      const dot = document.getElementById("cloudSyncDot");
-      const label = document.getElementById("cloudSyncText");
-      if (!dot || !label) return;
-      if (status === "ok") {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
-        label.textContent = text || "متصل";
-      } else if (status === "syncing") {
-        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
-        label.textContent = text || "همگام‌سازی...";
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-rose-500";
-        label.textContent = text || "آفلاین";
-      }
-    }
-
-    async function pushStateToSupabase() {
-      if (!supabaseClient) return;
-      try {
-        updateSyncStatusUI("syncing", "در حال ذخیره...");
-        // 1. ذخیره وضعیت کلی، تنظیمات هیئت مدیره و قرعه‌کشی در app_state
-        await supabaseClient.from("app_state").upsert({
-          key: "main_state",
-          value: {
-            ceoPassword: state.ceoPassword,
-            boardConfig: state.boardConfig,
-            groupLottery: state.groupLottery,
-            loans: state.loans || [],
-            updatedAt: new Date().toISOString()
-          }
-        });
-
-        // 2. ذخیره جدول اعضا و سهام
-        if (Array.isArray(state.members) && state.members.length > 0) {
-          const memberRows = state.members.map(m => ({
-            id: Number(m.id),
-            name: m.name,
-            shares: Number(m.shares || 0),
-            payment_status: m.paymentStatus || "مرتب",
-            prev_loan_repaid_pct: Number(m.prevLoanRepaidPct ?? 100),
-            good_standing_score: Number(m.goodStandingScore ?? 100),
-            password: String(m.password || "")
-          }));
-          await supabaseClient.from("members").upsert(memberRows);
-        }
-
-        // 3. ذخیره فیش‌های واریزی
-        if (Array.isArray(state.receipts) && state.receipts.length > 0) {
-          const receiptRows = state.receipts.map(r => ({
-            id: Number(r.id),
-            tracking_code: r.trackingCode || "",
-            member_id: Number(r.memberId || 0),
-            member_name: r.memberName || "",
-            period_label: r.periodLabel || "",
-            fund_month: Number(r.fundMonth || 1),
-            type: r.type || "حق عضویت",
-            amount: Number(r.amount || 0),
-            note: r.note || "",
-            image: r.image || "",
-            created_at: r.createdAt || "",
-            score: Number(r.score ?? 100),
-            status: r.status || "در انتظار تأیید"
-          }));
-          await supabaseClient.from("receipts").upsert(receiptRows);
-        }
-
-        updateSyncStatusUI("ok", "ذخیره شد");
-      } catch (err) {
-        console.error("Supabase push error:", err);
-        updateSyncStatusUI("error", "آفلاین");
-      }
-    }
-
-    async function deleteReceiptFromSupabase(id) {
-      if (!supabaseClient) return;
-      try {
-        await supabaseClient.from("receipts").delete().eq("id", Number(id));
-      } catch (err) {
-        console.error("Supabase delete receipt error:", err);
-      }
-    }
-
-    async function deleteMemberFromSupabase(id) {
-      if (!supabaseClient) return;
-      try {
-        await supabaseClient.from("members").delete().eq("id", Number(id));
-      } catch (err) {
-        console.error("Supabase delete member error:", err);
-      }
-    }
-
-    async function syncFromSupabase(showAlertOnDone = false) {
-      if (!supabaseClient || isCloudSyncing) return;
-      isCloudSyncing = true;
-      updateSyncStatusUI("syncing", "دریافت...");
-      try {
-        const [memRes, recRes, appRes] = await Promise.all([
-          supabaseClient.from("members").select("*").order("id", { ascending: true }),
-          supabaseClient.from("receipts").select("*").order("id", { ascending: false }),
-          supabaseClient.from("app_state").select("*").eq("key", "main_state").maybeSingle()
-        ]);
-
-        const hasMembers = memRes.data && memRes.data.length > 0;
-        const hasAppState = appRes.data && appRes.data.value;
-
-        // اگر دیتابیس هنوز خالی است، داده‌های اولیه برنامه را آپلود کن
-        if (!hasMembers && !hasAppState) {
-          await pushStateToSupabase();
-          updateSyncStatusUI("ok", "متصل");
-          isCloudSyncing = false;
-          if (showAlertOnDone) alert("اتصال برقرار است! اطلاعات اولیه در دیتابیس ابری ذخیره شد.");
-          return;
-        }
-
-        if (hasMembers) {
-          state.members = memRes.data.map(row => ({
-            id: Number(row.id),
-            name: row.name,
-            shares: Number(row.shares || 0),
-            paymentStatus: row.payment_status || "مرتب",
-            prevLoanRepaidPct: Number(row.prev_loan_repaid_pct ?? 100),
-            goodStandingScore: Number(row.good_standing_score ?? 100),
-            password: String(row.password || "")
-          }));
-        }
-
-        if (recRes.data) {
-          state.receipts = recRes.data.map(row => ({
-            id: Number(row.id),
-            trackingCode: row.tracking_code || "",
-            memberId: Number(row.member_id || 0),
-            memberName: row.member_name || "",
-            periodLabel: row.period_label || "",
-            fundMonth: Number(row.fund_month || 1),
-            type: row.type || "حق عضویت",
-            amount: Number(row.amount || 0),
-            note: row.note || "",
-            image: row.image || "",
-            createdAt: row.created_at || "",
-            score: Number(row.score ?? 100),
-            status: row.status || "در انتظار تأیید"
-          }));
-        }
-
-        if (hasAppState) {
-          const val = appRes.data.value;
-          if (val.boardConfig) state.boardConfig = val.boardConfig;
-          if (val.ceoPassword) state.ceoPassword = val.ceoPassword;
-          state.groupLottery = val.groupLottery ?? null;
-          state.loans = val.loans || [];
-          ensureBoardConfig(state);
-        }
-
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        initLoginUI();
-        if (session) {
-          setupSessionUI();
-          renderAll();
-        }
-        updateSyncStatusUI("ok", "همگام");
-        if (showAlertOnDone) alert("✅ آخرین اطلاعات صندوق از سرور آنلاین دریافت و همگام‌سازی شد.");
-      } catch (err) {
-        console.error("Supabase sync error:", err);
-        updateSyncStatusUI("error", "آفلاین");
-        if (showAlertOnDone) alert("خطا در ارتباط با سرور آنلاین. اتصال اینترنت خود را بررسی کنید.");
-      } finally {
-        isCloudSyncing = false;
-      }
-    }
-
-    function setupSupabaseRealtime() {
-      if (!supabaseClient) return;
-      supabaseClient
-        .channel("kouhyar-realtime")
-        .on("postgres_changes", { event: "*", schema: "public", table: "receipts" }, () => syncFromSupabase(false))
-        .on("postgres_changes", { event: "*", schema: "public", table: "members" }, () => syncFromSupabase(false))
-        .on("postgres_changes", { event: "*", schema: "public", table: "app_state" }, () => syncFromSupabase(false))
-        .subscribe();
-    }
-
-
     const DEFAULT_BOARD_CONFIG = {
       ceo: {
         title: "مدیرعامل",
@@ -1175,14 +980,11 @@
       });
     }
 
-    function saveState(skipCloud = false) {
+    function saveState() {
       if (state.boardConfig && state.boardConfig.ceo) {
         state.ceoPassword = state.boardConfig.ceo.password;
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (!skipCloud) {
-        pushStateToSupabase();
-      }
     }
 
     function isBoardRole(role) {
@@ -2006,7 +1808,6 @@
         cancelEditReceipt();
       }
       state.receipts.splice(idx, 1);
-      deleteReceiptFromSupabase(id);
       saveState();
       renderAll();
       alert("فیش مورد نظر با موفقیت بازگردانده و حذف شد.");
@@ -2455,7 +2256,6 @@
         return;
       }
       state.members.splice(idx, 1);
-      deleteMemberFromSupabase(memberId);
       syncGlobalMemberState(memberId);
       saveState();
       renderAll();
@@ -3106,8 +2906,6 @@
 
     window.addEventListener("load", () => {
       ensureStartTimeAndPlay();
-      syncFromSupabase(false);
-      setupSupabaseRealtime();
       setTimeout(finishSplashScreen, 1650);
     });
   </script>
