@@ -1,0 +1,3259 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>صندوق قرض‌الحسنه خانوادگی کوهیار</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="صندوق کوهیار" />
+  <meta name="theme-color" content="#102A28" />
+  <script>
+    window.__deferredPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      window.__deferredPwaPrompt = e;
+    });
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --primary-dark: #102A28;
+      --primary-mid: #1B433E;
+      --accent-lime: #BEF264;
+      --accent-lilac: #DDD6FE;
+      --accent-mint: #A7F3D0;
+      --bg-light: #F8FAFC;
+    }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--primary-dark);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .clean-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 20px -2px rgba(16, 42, 40, 0.06);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #102A28 0%, #1B433E 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px -6px rgba(16, 42, 40, 0.28);
+    }
+    .btn-primary {
+      background-color: #102A28;
+      color: #BEF264;
+    }
+    .btn-primary:hover {
+      background-color: #1B433E;
+    }
+    .tab-active {
+      color: #102A28;
+      border-top: 3px solid #84CC16;
+      background-color: #F0FDF4;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(190, 242, 100, 0.7); }
+      50% { transform: scale(1.02); box-shadow: 0 0 24px 6px rgba(190, 242, 100, 0.45); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .winner-pop {
+      animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .drum-rolling {
+      animation: pulseGlow 0.7s infinite;
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    @keyframes kouhyarSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .splash-dots-spinner {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      animation: kouhyarSpin 1.1s linear infinite;
+    }
+    .splash-dots-spinner span {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #102A28;
+    }
+    .persian-num-input {
+      font-feature-settings: "ss01";
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body class="pb-24 min-h-screen select-none">
+
+    <!-- پخش‌کننده موسیقی پس‌زمینه اختصاصی صندوق کوهیار -->
+  <audio id="bgMusicPlayer" src="bg-music.m4a" preload="auto" loop></audio>
+
+  <!-- ================= صفحه خوش‌آمدگویی و بارگذاری اولیه (Splash Screen) ================= -->
+  <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-between px-6 py-12 bg-gradient-to-b from-[#F0FDF4] via-[#F8FAFC] to-[#F3E8FF] transition-opacity duration-500">
+    <div class="h-6"></div>
+
+    <div class="flex flex-col items-center text-center max-w-sm w-full space-y-5">
+      <div class="w-48 h-48 mx-auto rounded-full overflow-hidden shadow-2xl border-2 border-[#C8A45D] bg-[#102A28] flex items-center justify-center">
+        <img src="icon.png" alt="لوگوی صندوق کوهیار" class="w-full h-full object-cover scale-105" />
+      </div>
+
+      <div class="space-y-1.5 pt-2">
+        <h1 class="text-xl font-black text-[#102A28] tracking-tight">صندوق قرض‌الحسنه خانوادگی کوهیار</h1>
+        <p class="text-xs text-slate-600 font-medium">سامانه اختصاصی سهامداران | افق ۲۰ ساله (دی ۱۴۰۵ تا آذر ۱۴۲۵)</p>
+      </div>
+
+      <div class="pt-4 flex flex-col items-center space-y-3">
+        <div class="splash-dots-spinner" aria-hidden="true">
+          <span style="top:0; left:14.5px; opacity:1;"></span>
+          <span style="top:4px; left:25px; opacity:0.85;"></span>
+          <span style="top:14.5px; left:29px; opacity:0.7;"></span>
+          <span style="top:25px; left:25px; opacity:0.55;"></span>
+          <span style="top:29px; left:14.5px; opacity:0.4;"></span>
+          <span style="top:25px; left:4px; opacity:0.3;"></span>
+          <span style="top:14.5px; left:0; opacity:0.2;"></span>
+          <span style="top:4px; left:4px; opacity:0.12;"></span>
+        </div>
+        <div class="text-xs font-bold text-slate-600">در حال بارگذاری سامانه...</div>
+      </div>
+    </div>
+
+    <div class="text-xs font-semibold text-slate-500 tracking-wide">
+      نسخه تحت وب موبایل (PWA)
+    </div>
+  </div>
+
+  <!-- ================= صفحه ورود اختصاصی اعضا و مدیرعامل ================= -->
+  <div id="loginScreen" class="hidden min-h-screen flex flex-col justify-center px-4 py-8 bg-gradient-to-b from-[#F0FDF4] via-[#F8FAFC] to-[#F3E8FF]">
+    <div class="max-w-md mx-auto w-full space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-24 h-24 mx-auto rounded-3xl overflow-hidden shadow-xl border-2 border-[#BEF264] bg-[#102A28] flex items-center justify-center">
+          <img src="icon.png" alt="لوگوی کوهیار" class="w-full h-full object-cover" />
+        </div>
+        <h1 class="text-xl font-black text-[#102A28]">صندوق قرض‌الحسنه خانوادگی کوهیار</h1>
+        <p class="text-xs text-slate-600">سامانه اختصاصی سهامداران | افق ۲۰ ساله (دی ۱۴۰۵ تا آذر ۱۴۲۵)</p>
+      </div>
+
+      <div class="clean-card rounded-3xl p-5 space-y-4">
+        <div class="flex bg-slate-100 p-1 rounded-2xl text-xs font-bold">
+          <button id="loginTabMember" onclick="setLoginMode('member')" class="w-1/2 py-2.5 rounded-xl bg-[#102A28] text-[#BEF264] transition">ورود سهامدار (عضو)</button>
+          <button id="loginTabBoard" onclick="setLoginMode('board')" class="w-1/2 py-2.5 rounded-xl text-slate-600 transition">ورود هیئت مدیره</button>
+        </div>
+
+        <form onsubmit="handleLogin(event)" class="space-y-3 text-xs">
+          <div id="memberLoginFields">
+            <label class="block text-[#102A28] font-bold mb-1">انتخاب نام عضو صندوق:</label>
+            <select id="loginMemberSelect" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 font-bold text-[#102A28] focus:outline-none focus:border-[#102A28]"></select>
+          </div>
+
+          <div id="boardLoginFields" class="hidden space-y-2.5">
+            <div>
+              <label class="block text-[#102A28] font-bold mb-1">انتخاب جایگاه در هیئت مدیره:</label>
+              <select id="loginBoardRoleSelect" onchange="updateBoardLoginBadge()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 font-bold text-[#102A28] focus:outline-none focus:border-[#102A28]">
+                <option value="ceo">👑 مدیرعامل (دسترسی کامل و تنظیم سطوح دسترسی)</option>
+                <option value="board_member">🏛️ عضو اصلی هیئت مدیره (نظارت و دسترسی قابل تنظیم)</option>
+                <option value="accountant">📊 حسابدار صندوق (بررسی قبض‌ها و آپدیت اکسل‌ها)</option>
+              </select>
+            </div>
+            <div id="boardLoginBadge" class="bg-[#DDD6FE]/70 border border-[#C4B5FD] rounded-2xl p-3 text-[#102A28]">
+              <div id="boardBadgeTitle" class="font-extrabold">پنل حاکمیتی مدیرعامل صندوق کوهیار</div>
+              <div id="boardBadgeDesc" class="text-[11px] text-slate-700 mt-0.5">دسترسی کامل به قرعه‌کشی گروهی، تأیید فیش‌ها، اکسل و تعیین سطح دسترسی هیئت مدیره</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-[#102A28] font-bold">رمز عبور اختصاصی:</label>
+              <span id="memberPersianDigitHint" class="text-[10px] font-bold text-emerald-700">ورود با اعداد فارسی (مثلاً: ۱۰۱)</span>
+            </div>
+            <div class="relative flex items-center">
+              <input id="loginPassword" type="text" inputmode="numeric" dir="ltr" autocomplete="off" required placeholder="رمز عبور خود را وارد کنید" oninput="onLoginPasswordInput(this)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-3 pl-10 font-black text-center text-base persian-num-input text-[#102A28] focus:outline-none focus:border-[#102A28]" />
+              <button type="button" onclick="toggleLoginPasswordMask()" id="togglePassMaskBtn" class="absolute left-2.5 text-slate-500 hover:text-[#102A28] text-sm px-1.5 py-1 rounded-lg" title="نمایش/مخفی کردن رمز">
+                👁️
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl btn-primary font-extrabold text-sm shadow-lg transition">
+            ورود امن به سامانه کوهیار
+          </button>
+        </form>
+
+        <div class="bg-[#A7F3D0]/35 border border-[#6EE7B7] rounded-2xl p-3 text-[11px] text-[#102A28] space-y-1">
+          <div class="font-bold">🔒 محرمانگی سهام و حریم خصوصی اعضا:</div>
+          <p>ورود فقط برای اعضای ثبت‌شده مجاز است. پس از ورود با رمز عبور شخصی، <b>فقط اطلاعات مالی و تعداد سهام خودتان</b> نمایش داده می‌شود و تعداد سهام سایر اعضا محرمانه می‌ماند.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= محیط اصلی اپلیکیشن ================= -->
+  <div id="appShell" class="hidden">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-2.5">
+      <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-[#102A28] border border-[#BEF264] flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="icon.png" alt="کوهیار" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-sm font-black text-[#102A28]">صندوق کوهیار</h1>
+              <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#DDD6FE] text-[#102A28]"></span>
+            </div>
+            <p id="loggedUserSubtitle" class="text-[11px] text-slate-500 font-medium"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="audioToggleBtn" onclick="toggleBgMusic()" class="w-7 h-7 rounded-xl bg-[#F0FDF4] text-[#102A28] border border-[#86EFAC] text-xs flex items-center justify-center hover:bg-[#DCFCE7] transition shrink-0" title="قطع / پخش موسیقی پس‌زمینه" aria-label="قطع و پخش صدا">
+            🔊
+          </button>
+          <button type="button" onclick="triggerPwaInstall()" class="px-2.5 py-1.5 rounded-xl bg-[#BEF264] text-[#102A28] text-xs font-extrabold hover:opacity-90" title="نصب روی موبایل">
+            📲 نصب
+          </button>
+          <button onclick="logout()" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold hover:bg-rose-100">
+          خروج
+          </button>
+        </div>
+      </div>
+
+      <!-- نوار انتخاب تاریخ و جابه‌جایی در افق ۲۰ ساله (دی ۱۴۰۵ تا آذر ۱۴۲۵ - ماه ۱ تا ۲۴۰) -->
+      <div class="max-w-lg mx-auto mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
+        <button onclick="stepTimeline(-1)" class="px-2.5 py-1.5 rounded-xl bg-[#A7F3D0]/60 text-[#102A28] text-xs font-extrabold">◀ ماه قبل</button>
+        <div class="flex-1 flex items-center gap-1">
+          <select id="yearSelect" onchange="onYearMonthChange()" class="w-5/12 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5 text-xs font-extrabold text-[#102A28]"></select>
+          <select id="monthSelect" onchange="onYearMonthChange()" class="w-7/12 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5 text-xs font-extrabold text-[#102A28]"></select>
+        </div>
+        <button onclick="stepTimeline(1)" class="px-2.5 py-1.5 rounded-xl bg-[#BEF264]/80 text-[#102A28] text-xs font-extrabold">ماه بعد ▶</button>
+      </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+
+      <!-- ================= تب ۱: داشبورد شخصی / مدیریتی و اساسنامه ================= -->
+      <section id="view-dashboard" class="space-y-4">
+        <div id="heroDashboardCard" class="hero-card rounded-3xl p-5 space-y-3"></div>
+        <div id="personalLotteryStatusCard" class="clean-card rounded-3xl p-4 space-y-2"></div>
+        <div id="timelineMetricsGrid" class="grid grid-cols-2 gap-3"></div>
+        <div id="statuteAndBalanceCard" class="clean-card rounded-3xl p-4 space-y-3"></div>
+        <div id="fundTransparencyCard" class="clean-card rounded-3xl p-4 border-2 border-[#A7F3D0] bg-gradient-to-b from-white to-[#F0FDF4]/60 space-y-3"></div>
+      </section>
+
+      <!-- ================= تب ۲: ثبت واریزی و تولید خودکار شماره پیگیری ================= -->
+      <section id="view-payment" class="hidden space-y-4">
+        <div class="clean-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-black text-[#102A28]">ثبت فیش واریزی و محاسبه خوش‌حسابی</h2>
+            <span class="px-2.5 py-1 rounded-xl bg-[#BEF264] text-[#102A28] text-[10px] font-extrabold">کد پیگیری اتوماتیک</span>
+          </div>
+
+          <div id="paymentInfoBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs space-y-1.5"></div>
+
+          <div id="editingReceiptBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3 text-xs flex items-center justify-between gap-2">
+            <div class="text-amber-900">
+              <div class="font-extrabold">✏️ در حال ویرایش و باز ارسال فیش</div>
+              <div id="editingReceiptCodeText" class="text-[11px] mt-0.5"></div>
+            </div>
+            <button type="button" onclick="cancelEditReceipt()" class="px-2.5 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 font-bold text-[11px] shrink-0">انصراف</button>
+          </div>
+
+          <form id="receiptForm" onsubmit="submitReceipt(event)" class="space-y-3 text-xs">
+            <div id="adminSelectMemberForPayDiv" class="hidden">
+              <label class="block text-[#102A28] font-bold mb-1">ثبت فیش برای عضو:</label>
+              <select id="adminPayMemberSelect" onchange="autoFillAmount()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-[#102A28]"></select>
+            </div>
+
+            <div>
+              <label class="block text-[#102A28] font-bold mb-1">بابت پرداخت:</label>
+              <select id="payType" onchange="autoFillAmount()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-bold text-[#102A28]">
+                <option value="حق عضویت">حق عضویت ماهانه (پرداختی نقدی واقعی)</option>
+                <option value="قسط وام">قسط وام (۲۴ ماهه با کارمزد ۴٪)</option>
+                <option value="حق عضویت + قسط وام">حق عضویت + قسط وام (تجمیعی)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[#102A28] font-bold mb-1">مبلغ واریزی (تومان):</label>
+                <input id="payAmount" type="number" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-extrabold text-[#102A28]" />
+              </div>
+              <div>
+                <label class="block text-[#102A28] font-bold mb-1">دوره واریز:</label>
+                <input id="payPeriodLabel" type="text" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3 py-2.5 font-bold text-slate-600 text-center" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[#102A28] font-bold mb-1">روز واریز در ماه (۱ تا ۳۰):</label>
+                <input id="payDayOfMonth" type="number" min="1" max="31" value="3" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 font-extrabold text-[#102A28] text-center" />
+                <span class="text-[10px] text-emerald-700">مهلت خوش‌حسابی: ۱ تا ۵ هر ماه (بند ۳۵)</span>
+              </div>
+              <div>
+                <label class="block text-[#102A28] font-bold mb-1">شماره پیگیری اتوماتیک:</label>
+                <div class="flex gap-1">
+                  <input id="payRef" type="text" readonly class="w-full bg-[#F0FDF4] border border-[#86EFAC] rounded-xl px-2 py-2.5 font-black text-[#102A28] text-center" />
+                  <button type="button" onclick="generateAutoTrackingCode()" class="px-2.5 rounded-xl bg-[#DDD6FE] text-[#102A28] font-bold shrink-0">↻</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[#102A28] font-bold mb-1">توضیحات (شماره کارت مبدا / بانک):</label>
+              <input id="payNote" type="text" placeholder="مثلاً: کارت ملت - انتقال وجه" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-[#102A28]" />
+            </div>
+
+            <div>
+              <label class="block text-[#102A28] font-bold mb-1">تصویر فیش بانکی:</label>
+              <input id="payImage" type="file" accept="image/*" onchange="previewReceiptImage(event)" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2 text-slate-600 file:ml-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-[#102A28] file:text-[#BEF264] file:font-bold" />
+              <img id="receiptPreview" class="hidden mt-2 max-h-40 rounded-2xl border border-slate-200 mx-auto" alt="پیش‌نمایش فیش" />
+            </div>
+
+            <button id="receiptSubmitBtn" type="submit" class="w-full py-3.5 rounded-2xl btn-primary font-extrabold text-sm shadow-md transition">
+              ثبت فیش و صدور رسید سیستمی
+            </button>
+          </form>
+        </div>
+
+        <div class="clean-card rounded-3xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-black text-[#102A28]">دفتر واریزی‌های ثبت‌شده</h3>
+            <div class="flex items-center gap-1.5">
+              <span class="cloud-sync-badge px-2 py-0.5 rounded-lg bg-[#F0FDF4] border border-[#86EFAC] text-[10px] font-bold text-emerald-800">آماده اتصال</span>
+              <button type="button" onclick="syncAllFromCloud(false)" class="px-2 py-0.5 rounded-lg bg-[#102A28] text-[#BEF264] text-[10px] font-extrabold hover:opacity-90" title="دریافت آخرین فیش‌ها از سرور ابری">🔄 بروزرسانی</button>
+            </div>
+          </div>
+          <div id="receiptsHistoryList" class="space-y-2 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- ================= تب ۳: قرعه‌کشی پویا و هیجان‌انگیز + خروجی تصویر ================= -->
+      <section id="view-lottery" class="hidden space-y-4">
+        <div id="ceoLotteryControls" class="hidden clean-card rounded-3xl p-4 border-2 border-[#BEF264] space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-black text-[#102A28]">اجرای قرعه‌کشی زنده و پکیج یکجا</h2>
+              <p class="text-[11px] text-slate-600 mt-0.5">مطابق بند ۱۳ و ۱۹ اساسنامه (آغاز وام‌دهی: فروردین ۱۴۰۸ / سپر نقدینگی ۳۰٪ تا ۵۰٪)</p>
+            </div>
+            <span id="eligibleCountBadge" class="px-2.5 py-1 rounded-xl bg-[#A7F3D0] text-[#102A28] text-xs font-extrabold"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="runLotteryBtn" onclick="startAnimatedGroupLottery()" class="flex-1 py-3.5 rounded-2xl btn-primary font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+              <span>🎲</span>
+              <span>شروع قرعه‌کشی پویا و اعلام برندگان</span>
+            </button>
+            <button id="resetLotteryBtn" onclick="resetGroupLottery()" class="hidden py-3.5 px-3.5 rounded-2xl bg-rose-50 text-rose-700 border border-rose-200 font-extrabold text-xs hover:bg-rose-100 transition shrink-0" title="بازنشانی و پاک کردن قرعه‌کشی">
+              🔄 ریست
+            </button>
+          </div>
+        </div>
+
+        <!-- باکس نمایش زنده و هیجان‌انگیز در حین قرعه‌کشی -->
+        <div id="liveLotteryStage" class="hidden hero-card rounded-3xl p-5 text-center space-y-3 drum-rolling">
+          <div class="inline-block px-3 py-1 rounded-full bg-[#BEF264] text-[#102A28] text-xs font-black">
+            ✨ در حال چرخش گردونه قرعه‌کشی کوهیار ✨
+          </div>
+          <div id="liveShuffleName" class="text-2xl font-black text-white py-2 tracking-wide">---</div>
+          <div id="liveShuffleSub" class="text-xs text-[#A7F3D0]">در حال تعیین رتبه اولویت و تجمیع بودجه ماهانه...</div>
+        </div>
+
+        <!-- بنر تبریک به برندگان پس از اتمام قرعه‌کشی -->
+        <div id="winnerCelebrationBanner" class="hidden bg-gradient-to-l from-[#102A28] via-[#1B433E] to-[#102A28] border-2 border-[#BEF264] rounded-3xl p-4 text-white space-y-2 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-[#BEF264] text-[#102A28] text-[11px] font-black">🎉 تبریک به اعضای برنده کوهیار</span>
+            <button onclick="fireCelebrationConfetti()" class="text-[11px] bg-white/15 px-2.5 py-1 rounded-xl text-[#BEF264] font-bold">🎊 جشن دوباره</button>
+          </div>
+          <p id="winnerCelebrationText" class="text-xs text-slate-100 leading-relaxed"></p>
+        </div>
+
+        <!-- دکمه دریافت عکس از کل اسامی قرعه‌کشی -->
+        <div id="captureShareBar" class="hidden flex items-center justify-between gap-2 bg-[#DDD6FE]/70 border border-[#C4B5FD] rounded-2xl p-3">
+          <div class="text-xs text-[#102A28]">
+            <div class="font-extrabold">اشتراک‌گذاری در گروه خانوادگی</div>
+            <div class="text-[10px] text-slate-700">ذخیره تصویر کامل اسامی و ماه دریافت (بدون افشای سهام اعضا)</div>
+          </div>
+          <button onclick="captureLotterySnapshot()" class="px-3.5 py-2.5 rounded-xl bg-[#102A28] text-[#BEF264] text-xs font-extrabold shadow shrink-0">
+            📸 ذخیره عکس از کل اسامی
+          </button>
+        </div>
+
+        <!-- کادر رسمی قابل عکس‌برداری (سهام و مبلغ وام سایر اعضا کاملاً مخفی است) -->
+        <div id="lotteryPrintableArea" class="clean-card rounded-3xl p-4 space-y-3 bg-white">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+              <img src="icon.png" class="w-8 h-8 rounded-xl" alt="کوهیار" />
+              <div>
+                <h2 class="text-sm font-black text-[#102A28]">جدول رسمی قرعه‌کشی و نوبت وام کوهیار</h2>
+                <p id="lotteryTimestamp" class="text-[11px] text-slate-500 mt-0.5">هنوز قرعه‌کشی گروهی انجام نشده است.</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-[#A7F3D0] text-[#102A28] text-[10px] font-extrabold">مصوب اساسنامه</span>
+          </div>
+
+          <div id="groupLotteryResultsList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- ================= تب ۴: تغییر رمز عبور / پنل ویژه مدیرعامل و اکسل ================= -->
+      <section id="view-settings" class="hidden space-y-4">
+        <div class="clean-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-black text-[#102A28]">تغییر رمز عبور شخصی</h2>
+            <span class="px-2 py-0.5 rounded-lg bg-[#A7F3D0] text-[#102A28] text-[10px] font-bold">امنیت حساب</span>
+          </div>
+          <form onsubmit="changeOwnPassword(event)" class="space-y-2.5 text-xs">
+            <div>
+              <label class="block text-slate-700 font-bold mb-1">رمز عبور فعلی:</label>
+              <input id="oldPassInput" type="password" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-[#102A28]" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-slate-700 font-bold mb-1">رمز عبور جدید:</label>
+                <input id="newPassInput" type="password" required minlength="3" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-[#102A28]" />
+              </div>
+              <div>
+                <label class="block text-slate-700 font-bold mb-1">تکرار رمز جدید:</label>
+                <input id="confirmPassInput" type="password" required minlength="3" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-[#102A28]" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl btn-primary font-extrabold text-xs">ذخیره رمز عبور جدید</button>
+          </form>
+        </div>
+
+        <!-- بخش‌های مدیریتی هیئت مدیره (بر اساس سطح دسترسی تعیین‌شده توسط مدیرعامل) -->
+        <div id="boardExclusiveSection" class="hidden space-y-4">
+
+          <!-- پنل اختصاصی مدیرعامل برای تعیین سطح دسترسی هیئت مدیره و تغییر رمزهای هیئت مدیره -->
+          <div id="ceoAccessControlCard" class="hidden clean-card rounded-3xl p-4 border-2 border-[#BEF264] bg-gradient-to-b from-white to-[#F0FDF4]/50 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-black text-[#102A28]">🛡️ مدیریت سطوح دسترسی هیئت مدیره</h2>
+              <span class="px-2 py-0.5 rounded-lg bg-[#102A28] text-[#BEF264] text-[10px] font-extrabold">اختیارات مدیرعامل</span>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+              دسترسی‌های <b>عضو اصلی هیئت مدیره</b> و <b>حسابدار</b> را در هر زمان فعال یا غیرفعال کنید و رمز عبور هر بخش را مدیریت نمایید:
+            </p>
+            <div id="boardPermissionsMatrix" class="space-y-3 text-xs"></div>
+
+            <!-- بخش بازنشانی و پاک کردن تنظیمات به حالت کارخانه / اولیه نرم‌افزار -->
+            <div class="pt-3 mt-2 border-t border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-[#102A28]">🔄 بازنشانی و پاک کردن تنظیمات نرم‌افزار</span>
+                <span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-[10px] font-extrabold">فقط مدیرعامل</span>
+              </div>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                در صورت نیاز می‌توانید سطوح دسترسی و رمزهای هیئت مدیره را به حالت اولیه برگردانید یا کل داده‌های ثبت‌شده را پاک کرده و نرم‌افزار را به تنظیمات اولیه بازنشانی کنید:
+              </p>
+              <div class="grid grid-cols-1 gap-2 text-xs">
+                <button type="button" onclick="resetBoardPermissionsToDefault()" class="w-full py-2.5 px-3 rounded-2xl bg-[#DDD6FE] text-[#102A28] font-extrabold hover:opacity-90 transition flex items-center justify-center gap-1.5 shadow-sm">
+                  <span>↺</span>
+                  <span>بازنشانی سطوح دسترسی و رمزهای هیئت مدیره به پیش‌فرض</span>
+                </button>
+                <button type="button" onclick="factoryResetAppToDefault()" class="w-full py-3 px-3 rounded-2xl bg-rose-600 text-white font-extrabold hover:bg-rose-700 transition flex items-center justify-center gap-1.5 shadow">
+                  <span>🗑️</span>
+                  <span>پاک کردن کل تغییرات و بازنشانی کامل به تنظیمات اولیه</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- همگام‌سازی دوطرفه با فایل اکسل لپ‌تاپ -->
+          <div id="boardExcelSection" class="hidden clean-card rounded-3xl p-4 border-2 border-[#A7F3D0] space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-black text-[#102A28]">همگام‌سازی دوطرفه با فایل اکسل لپ‌تاپ</h2>
+              <span class="px-2 py-0.5 rounded-lg bg-[#BEF264] text-[#102A28] text-[10px] font-extrabold">مطابق اکسل v4</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              خروجی اکسل دقیقاً مطابق ساختار شیت‌های فایل جامع شما (<b>«اعضا و قرعه‌کشی یکجا»</b>، <b>«کارنامه مالی اعضا»</b>، <b>«دفتر ثبت واریزی‌ها»</b>، <b>«ترازنامه ۲۰ ساله صندوق»</b> و <b>«جدول ۲۴۰ ماهه تفصیلی»</b>) تولید می‌شود. همچنین با بارگذاری فایل اکسل لپ‌تاپ، تمام تغییرات جدید با اطلاعات برنامه همگام‌سازی می‌شوند.
+            </p>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button onclick="exportToExcel()" class="py-3 px-3 rounded-2xl btn-primary font-extrabold shadow">
+                📥 دریافت خروجی اکسل (.xlsx)
+              </button>
+              <label class="py-3 px-3 rounded-2xl bg-[#DDD6FE] text-[#102A28] text-center font-extrabold cursor-pointer shadow">
+                📤 ورود و همگام‌سازی اکسل
+                <input type="file" accept=".xlsx,.xls" onchange="importFromExcel(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- بررسی و تأیید قبض‌ها و فیش‌های واریزی اعضا -->
+          <div id="boardReceiptsSection" class="hidden clean-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-1.5">
+              <h2 class="text-sm font-black text-[#102A28]">بررسی و تأیید قبض‌ها و فیش‌های پرداختی</h2>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="syncAllFromCloud(false)" class="px-2 py-0.5 rounded-lg bg-[#102A28] text-[#BEF264] text-[10px] font-extrabold hover:opacity-90">🔄 دریافت فیش‌های جدید</button>
+                <span id="receiptsSectionRoleBadge" class="px-2 py-0.5 rounded-lg bg-[#A7F3D0] text-[#102A28] text-[10px] font-bold">چک کردن قبض‌ها</span>
+              </div>
+            </div>
+            <div id="ceoReceiptsList" class="space-y-2 text-xs"></div>
+          </div>
+
+          <!-- مدیریت اعضا، افزودن/حذف عضو، کم و زیاد کردن سهام و بازنشانی رمز اعضا -->
+          <div id="boardMembersSection" class="hidden clean-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-black text-[#102A28]">مدیریت اعضا، سهام و رمزها</h2>
+              <span id="ceoTotalSharesBadge" class="px-2 py-0.5 rounded-lg bg-[#BEF264] text-[#102A28] text-[10px] font-extrabold">محرمانه</span>
+            </div>
+
+            <!-- فرم افزودن عضو جدید -->
+            <form onsubmit="addNewMemberByCeo(event)" class="bg-[#F0FDF4] border border-[#86EFAC] rounded-2xl p-3 space-y-2 text-xs">
+              <div class="font-extrabold text-[#102A28]">➕ افزودن عضو جدید به صندوق:</div>
+              <div class="grid grid-cols-12 gap-1.5">
+                <input id="newMemberNameInput" type="text" required placeholder="نام و نام خانوادگی" class="col-span-6 bg-white border border-slate-300 rounded-xl px-2.5 py-2 font-bold text-[#102A28]" />
+                <input id="newMemberSharesInput" type="number" required min="1" max="50" value="4" placeholder="سهام" title="تعداد سهام" class="col-span-3 bg-white border border-slate-300 rounded-xl px-2 py-2 font-extrabold text-center text-[#102A28]" />
+                <input id="newMemberPassInput" type="text" required minlength="3" placeholder="رمز" title="رمز ورود" class="col-span-3 bg-white border border-slate-300 rounded-xl px-2 py-2 font-bold text-center text-[#102A28]" />
+              </div>
+              <button type="submit" class="w-full py-2 rounded-xl btn-primary font-extrabold text-xs shadow-sm">
+                ثبت و اضافه کردن عضو جدید
+              </button>
+            </form>
+
+            <div id="ceoMembersTable" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- منوی ناوبری پایین -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200">
+      <div class="max-w-lg mx-auto grid grid-cols-4 text-center text-[11px] font-extrabold">
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="py-3 tab-active flex flex-col items-center gap-1">
+          <span>🏔️</span>
+          <span>داشبورد من</span>
+        </button>
+        <button onclick="switchTab('payment')" id="nav-payment" class="py-3 text-slate-400 flex flex-col items-center gap-1">
+          <span>🧾</span>
+          <span>ثبت فیش</span>
+        </button>
+        <button onclick="switchTab('lottery')" id="nav-lottery" class="py-3 text-slate-400 flex flex-col items-center gap-1">
+          <span>🏆</span>
+          <span>قرعه‌کشی</span>
+        </button>
+        <button onclick="switchTab('settings')" id="nav-settings" class="py-3 text-slate-400 flex flex-col items-center gap-1">
+          <span>🔐</span>
+          <span id="navSettingsLabel">رمز و تنظیمات</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- مودال نمایش تصویر فیش -->
+  <div id="imageModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <img id="modalImageTag" class="max-h-[85vh] max-w-full rounded-2xl border-2 border-white" alt="تصویر فیش" />
+  </div>
+
+  <!-- مودال راهنمای نصب سریع PWA -->
+  <div id="pwaGuideModal" onclick="if(event.target===this)this.classList.add('hidden')" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-3 border-2 border-[#BEF264] shadow-2xl text-xs">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div class="flex items-center gap-2">
+          <img src="icon.png" class="w-9 h-9 rounded-xl" alt="کوهیار" />
+          <div>
+            <div class="font-black text-[#102A28] text-sm">نصب اپلیکیشن صندوق کوهیار</div>
+            <div class="text-[10px] text-slate-500">اجرای تمام‌صفحه و آفلاین روی گوشی (PWA)</div>
+          </div>
+        </div>
+        <button type="button" onclick="document.getElementById('pwaGuideModal').classList.add('hidden')" class="w-7 h-7 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="bg-[#F0FDF4] border border-[#86EFAC] rounded-2xl p-3 space-y-1.5 text-[#102A28]">
+        <div class="font-extrabold">📱 گوشی‌های اندروید (مرورگر Chrome / Edge):</div>
+        <p class="text-[11px] leading-relaxed text-slate-700">منوی سه نقطه (<b>⋮</b>) بالای مرورگر را لمس کنید و گزینه <b>«نصب برنامه / Install app»</b> یا <b>«افزودن به صفحه اصلی / Add to Home screen»</b> را انتخاب نمایید.</p>
+      </div>
+      <div class="bg-[#DDD6FE]/40 border border-[#C4B5FD] rounded-2xl p-3 space-y-1.5 text-[#102A28]">
+        <div class="font-extrabold">🍏 گوشی‌های آیفون (مرورگر Safari):</div>
+        <p class="text-[11px] leading-relaxed text-slate-700">دکمه <b>Share</b> (مربع با فلش رو به بالا) در نوار پایین را لمس کنید و گزینه <b>«Add to Home Screen»</b> را بزنید.</p>
+      </div>
+      <div class="text-[10px] text-slate-500 leading-relaxed">
+        نکته: برای نمایش پنجره نصب خودکار در اندروید، سایت باید روی بستر امن <b>HTTPS</b> (مانند GitHub Pages) باز شده باشد.
+      </div>
+      <button type="button" onclick="document.getElementById('pwaGuideModal').classList.add('hidden')" class="w-full py-2.5 rounded-xl btn-primary font-extrabold text-xs">متوجه شدم</button>
+    </div>
+  </div>
+
+  <script>
+    // ================= داده‌های قطعی استخراج‌شده از ترازنامه ۲۰ ساله و جدول ۲۴۰ ماهه مصوب =================
+    const TIMELINE_240 = [{"m": 1, "y": 1405, "mn": "دی", "loan1": 500000, "quota": 0, "liqRatio": 1.0, "cumNom": 250000, "nomFee": 250000, "cashFee": 250000, "nav": 250000}, {"m": 2, "y": 1405, "mn": "بهمن", "loan1": 1000000, "quota": 0, "liqRatio": 1.0, "cumNom": 500000, "nomFee": 250000, "cashFee": 250000, "nav": 506500}, {"m": 3, "y": 1405, "mn": "اسفند", "loan1": 1500000, "quota": 0, "liqRatio": 1.0, "cumNom": 750000, "nomFee": 250000, "cashFee": 250000, "nav": 769669}, {"m": 4, "y": 1406, "mn": "فروردین", "loan1": 2110000, "quota": 0, "liqRatio": 1.0, "cumNom": 1055000, "nomFee": 305000, "cashFee": 305000, "nav": 1094680}, {"m": 5, "y": 1406, "mn": "اردیبهشت", "loan1": 2720000, "quota": 0, "liqRatio": 1.0, "cumNom": 1360000, "nomFee": 305000, "cashFee": 305000, "nav": 1428142}, {"m": 6, "y": 1406, "mn": "خرداد", "loan1": 3330000, "quota": 0, "liqRatio": 1.0, "cumNom": 1665000, "nomFee": 305000, "cashFee": 305000, "nav": 1770274}, {"m": 7, "y": 1406, "mn": "تیر", "loan1": 3940000, "quota": 0, "liqRatio": 1.0, "cumNom": 1970000, "nomFee": 305000, "cashFee": 305000, "nav": 2121301}, {"m": 8, "y": 1406, "mn": "مرداد", "loan1": 4550000, "quota": 0, "liqRatio": 1.0, "cumNom": 2275000, "nomFee": 305000, "cashFee": 305000, "nav": 2481455}, {"m": 9, "y": 1406, "mn": "شهریور", "loan1": 5160000, "quota": 0, "liqRatio": 1.0, "cumNom": 2580000, "nomFee": 305000, "cashFee": 305000, "nav": 2850973}, {"m": 10, "y": 1406, "mn": "مهر", "loan1": 5770000, "quota": 0, "liqRatio": 1.0, "cumNom": 2885000, "nomFee": 305000, "cashFee": 305000, "nav": 3230098}, {"m": 11, "y": 1406, "mn": "آبان", "loan1": 6380000, "quota": 0, "liqRatio": 1.0, "cumNom": 3190000, "nomFee": 305000, "cashFee": 305000, "nav": 3619080}, {"m": 12, "y": 1406, "mn": "آذر", "loan1": 6990000, "quota": 0, "liqRatio": 1.0, "cumNom": 3495000, "nomFee": 305000, "cashFee": 305000, "nav": 4018176}, {"m": 13, "y": 1406, "mn": "دی", "loan1": 7600000, "quota": 0, "liqRatio": 1.0, "cumNom": 3800000, "nomFee": 305000, "cashFee": 305000, "nav": 4427649}, {"m": 14, "y": 1406, "mn": "بهمن", "loan1": 8210000, "quota": 0, "liqRatio": 1.0, "cumNom": 4105000, "nomFee": 305000, "cashFee": 305000, "nav": 4847768}, {"m": 15, "y": 1406, "mn": "اسفند", "loan1": 8820000, "quota": 0, "liqRatio": 1.0, "cumNom": 4410000, "nomFee": 305000, "cashFee": 305000, "nav": 5278810}, {"m": 16, "y": 1407, "mn": "فروردین", "loan1": 9564200, "quota": 0, "liqRatio": 1.0, "cumNom": 4782100, "nomFee": 372100, "cashFee": 372100, "nav": 5788159}, {"m": 17, "y": 1407, "mn": "اردیبهشت", "loan1": 10308400, "quota": 0, "liqRatio": 1.0, "cumNom": 5154200, "nomFee": 372100, "cashFee": 372100, "nav": 6310751}, {"m": 18, "y": 1407, "mn": "خرداد", "loan1": 11052600, "quota": 0, "liqRatio": 1.0, "cumNom": 5526300, "nomFee": 372100, "cashFee": 372100, "nav": 6846931}, {"m": 19, "y": 1407, "mn": "تیر", "loan1": 11796800, "quota": 0, "liqRatio": 1.0, "cumNom": 5898400, "nomFee": 372100, "cashFee": 372100, "nav": 7397051}, {"m": 20, "y": 1407, "mn": "مرداد", "loan1": 12541000, "quota": 0, "liqRatio": 1.0, "cumNom": 6270500, "nomFee": 372100, "cashFee": 372100, "nav": 7961474}, {"m": 21, "y": 1407, "mn": "شهریور", "loan1": 13285200, "quota": 0, "liqRatio": 1.0, "cumNom": 6642600, "nomFee": 372100, "cashFee": 372100, "nav": 8540572}, {"m": 22, "y": 1407, "mn": "مهر", "loan1": 14029400, "quota": 0, "liqRatio": 1.0, "cumNom": 7014700, "nomFee": 372100, "cashFee": 372100, "nav": 9134727}, {"m": 23, "y": 1407, "mn": "آبان", "loan1": 14773600, "quota": 0, "liqRatio": 1.0, "cumNom": 7386800, "nomFee": 372100, "cashFee": 372100, "nav": 9744330}, {"m": 24, "y": 1407, "mn": "آذر", "loan1": 15517800, "quota": 0, "liqRatio": 1.0, "cumNom": 7758900, "nomFee": 372100, "cashFee": 372100, "nav": 10369783}, {"m": 25, "y": 1407, "mn": "دی", "loan1": 16262000, "quota": 0, "liqRatio": 1.0, "cumNom": 8131000, "nomFee": 372100, "cashFee": 372100, "nav": 11011497}, {"m": 26, "y": 1407, "mn": "بهمن", "loan1": 17006200, "quota": 0, "liqRatio": 1.0, "cumNom": 8503100, "nomFee": 372100, "cashFee": 372100, "nav": 11669896}, {"m": 27, "y": 1407, "mn": "اسفند", "loan1": 17750400, "quota": 0, "liqRatio": 1.0, "cumNom": 8875200, "nomFee": 372100, "cashFee": 372100, "nav": 12345413}, {"m": 28, "y": 1408, "mn": "فروردین", "loan1": 18658324, "quota": 8, "liqRatio": 0.8885, "cumNom": 9329162, "nomFee": 453962, "cashFee": 453962, "nav": 13120356}, {"m": 29, "y": 1408, "mn": "اردیبهشت", "loan1": 19566248, "quota": 8, "liqRatio": 0.7884, "cumNom": 9783124, "nomFee": 453962, "cashFee": 453962, "nav": 13879838}, {"m": 30, "y": 1408, "mn": "خرداد", "loan1": 20474172, "quota": 8, "liqRatio": 0.6979, "cumNom": 10237086, "nomFee": 453962, "cashFee": 453962, "nav": 14623310}, {"m": 31, "y": 1408, "mn": "تیر", "loan1": 21382096, "quota": 8, "liqRatio": 0.6154, "cumNom": 10691048, "nomFee": 453962, "cashFee": 453962, "nav": 15350285}, {"m": 32, "y": 1408, "mn": "مرداد", "loan1": 22290020, "quota": 8, "liqRatio": 0.5399, "cumNom": 11145010, "nomFee": 453962, "cashFee": 453962, "nav": 16060341}, {"m": 33, "y": 1408, "mn": "شهریور", "loan1": 23197944, "quota": 8, "liqRatio": 0.4703, "cumNom": 11598972, "nomFee": 453962, "cashFee": 453962, "nav": 16753122}, {"m": 34, "y": 1408, "mn": "مهر", "loan1": 24105868, "quota": 8, "liqRatio": 0.4059, "cumNom": 12052934, "nomFee": 453962, "cashFee": 453962, "nav": 17428341}, {"m": 35, "y": 1408, "mn": "آبان", "loan1": 25013792, "quota": 8, "liqRatio": 0.346, "cumNom": 12506896, "nomFee": 453962, "cashFee": 453962, "nav": 18085778}, {"m": 36, "y": 1408, "mn": "آذر", "loan1": 25921716, "quota": 7, "liqRatio": 0.3038, "cumNom": 12960858, "nomFee": 453962, "cashFee": 453962, "nav": 18725288}, {"m": 37, "y": 1408, "mn": "دی", "loan1": 26829640, "quota": 4, "liqRatio": 0.3054, "cumNom": 13414820, "nomFee": 453962, "cashFee": 453962, "nav": 19352980}, {"m": 38, "y": 1408, "mn": "بهمن", "loan1": 27737564, "quota": 4, "liqRatio": 0.3075, "cumNom": 13868782, "nomFee": 453962, "cashFee": 453962, "nav": 19988160}, {"m": 39, "y": 1408, "mn": "اسفند", "loan1": 28645488, "quota": 4, "liqRatio": 0.3102, "cumNom": 14322744, "nomFee": 453962, "cashFee": 453962, "nav": 20631296}, {"m": 40, "y": 1409, "mn": "فروردین", "loan1": 29753156, "quota": 5, "liqRatio": 0.3028, "cumNom": 14876578, "nomFee": 553834, "cashFee": 553834, "nav": 21382779}, {"m": 41, "y": 1409, "mn": "اردیبهشت", "loan1": 30860824, "quota": 3, "liqRatio": 0.3236, "cumNom": 15430412, "nomFee": 553834, "cashFee": 553834, "nav": 22138615}, {"m": 42, "y": 1409, "mn": "خرداد", "loan1": 31968492, "quota": 3, "liqRatio": 0.3438, "cumNom": 15984246, "nomFee": 553834, "cashFee": 553834, "nav": 22913902}, {"m": 43, "y": 1409, "mn": "تیر", "loan1": 33076160, "quota": 3, "liqRatio": 0.3636, "cumNom": 16538080, "nomFee": 553834, "cashFee": 553834, "nav": 23709336}, {"m": 44, "y": 1409, "mn": "مرداد", "loan1": 34183828, "quota": 3, "liqRatio": 0.3829, "cumNom": 17091914, "nomFee": 553834, "cashFee": 553834, "nav": 24525666}, {"m": 45, "y": 1409, "mn": "شهریور", "loan1": 35291496, "quota": 2, "liqRatio": 0.4155, "cumNom": 17645748, "nomFee": 553834, "cashFee": 553834, "nav": 25363696}, {"m": 46, "y": 1409, "mn": "مهر", "loan1": 36399164, "quota": 0, "liqRatio": 0.4741, "cumNom": 18199582, "nomFee": 553834, "cashFee": 553834, "nav": 26232707}, {"m": 47, "y": 1409, "mn": "آبان", "loan1": 37506832, "quota": 0, "liqRatio": 0.5298, "cumNom": 18753416, "nomFee": 553834, "cashFee": 553834, "nav": 27151092}, {"m": 48, "y": 1409, "mn": "آذر", "loan1": 38614500, "quota": 0, "liqRatio": 0.5826, "cumNom": 19307250, "nomFee": 553834, "cashFee": 553834, "nav": 28120135}, {"m": 49, "y": 1409, "mn": "دی", "loan1": 39722168, "quota": 0, "liqRatio": 0.6326, "cumNom": 19861084, "nomFee": 553834, "cashFee": 553834, "nav": 29141154}, {"m": 50, "y": 1409, "mn": "بهمن", "loan1": 40829836, "quota": 0, "liqRatio": 0.6798, "cumNom": 20414918, "nomFee": 553834, "cashFee": 553834, "nav": 30215498}, {"m": 51, "y": 1409, "mn": "اسفند", "loan1": 41937504, "quota": 0, "liqRatio": 0.7242, "cumNom": 20968752, "nomFee": 553834, "cashFee": 553834, "nav": 31344555}, {"m": 52, "y": 1410, "mn": "فروردین", "loan1": 43200246, "quota": 0, "liqRatio": 0.7655, "cumNom": 21465838, "nomFee": 631371, "cashFee": 497086, "nav": 32473000}, {"m": 53, "y": 1410, "mn": "اردیبهشت", "loan1": 44462988, "quota": 8, "liqRatio": 0.6989, "cumNom": 21962924, "nomFee": 631371, "cashFee": 497086, "nav": 33655125}, {"m": 54, "y": 1410, "mn": "خرداد", "loan1": 45725730, "quota": 8, "liqRatio": 0.636, "cumNom": 22460010, "nomFee": 631371, "cashFee": 497086, "nav": 34805764}, {"m": 55, "y": 1410, "mn": "تیر", "loan1": 46988472, "quota": 8, "liqRatio": 0.5762, "cumNom": 22957096, "nomFee": 631371, "cashFee": 497086, "nav": 35923687}, {"m": 56, "y": 1410, "mn": "مرداد", "loan1": 48251214, "quota": 8, "liqRatio": 0.5193, "cumNom": 23454182, "nomFee": 631371, "cashFee": 497086, "nav": 37007658}, {"m": 57, "y": 1410, "mn": "شهریور", "loan1": 49513956, "quota": 5, "liqRatio": 0.5029, "cumNom": 23951268, "nomFee": 631371, "cashFee": 497086, "nav": 38056443}, {"m": 58, "y": 1410, "mn": "مهر", "loan1": 50776698, "quota": 3, "liqRatio": 0.512, "cumNom": 24448354, "nomFee": 631371, "cashFee": 497086, "nav": 39104240}, {"m": 59, "y": 1410, "mn": "آبان", "loan1": 52039440, "quota": 4, "liqRatio": 0.5068, "cumNom": 24945440, "nomFee": 631371, "cashFee": 497086, "nav": 40174284}, {"m": 60, "y": 1410, "mn": "آذر", "loan1": 53302182, "quota": 4, "liqRatio": 0.5009, "cumNom": 25442526, "nomFee": 631371, "cashFee": 497086, "nav": 41253286}, {"m": 61, "y": 1410, "mn": "دی", "loan1": 54564924, "quota": 3, "liqRatio": 0.5071, "cumNom": 25939612, "nomFee": 631371, "cashFee": 497086, "nav": 42340664}, {"m": 62, "y": 1410, "mn": "بهمن", "loan1": 55827666, "quota": 4, "liqRatio": 0.5004, "cumNom": 26436698, "nomFee": 631371, "cashFee": 497086, "nav": 43449997}, {"m": 63, "y": 1410, "mn": "اسفند", "loan1": 57090408, "quota": 3, "liqRatio": 0.5065, "cumNom": 26933784, "nomFee": 631371, "cashFee": 497086, "nav": 44568172}, {"m": 64, "y": 1411, "mn": "فروردین", "loan1": 58529934, "quota": 3, "liqRatio": 0.5122, "cumNom": 27431330, "nomFee": 719763, "cashFee": 497546, "nav": 45709429}, {"m": 65, "y": 1411, "mn": "اردیبهشت", "loan1": 59969460, "quota": 4, "liqRatio": 0.5047, "cumNom": 27928876, "nomFee": 719763, "cashFee": 497546, "nav": 46872921}, {"m": 66, "y": 1411, "mn": "خرداد", "loan1": 61408986, "quota": 3, "liqRatio": 0.5102, "cumNom": 28426422, "nomFee": 719763, "cashFee": 497546, "nav": 48045093}, {"m": 67, "y": 1411, "mn": "تیر", "loan1": 62848512, "quota": 4, "liqRatio": 0.503, "cumNom": 28923968, "nomFee": 719763, "cashFee": 497546, "nav": 49240955}, {"m": 68, "y": 1411, "mn": "مرداد", "loan1": 64288038, "quota": 3, "liqRatio": 0.5089, "cumNom": 29421514, "nomFee": 719763, "cashFee": 497546, "nav": 50445984}, {"m": 69, "y": 1411, "mn": "شهریور", "loan1": 65727564, "quota": 4, "liqRatio": 0.5021, "cumNom": 29919060, "nomFee": 719763, "cashFee": 497546, "nav": 51675945}, {"m": 70, "y": 1411, "mn": "مهر", "loan1": 67167090, "quota": 3, "liqRatio": 0.5086, "cumNom": 30416606, "nomFee": 719763, "cashFee": 497546, "nav": 52916255}, {"m": 71, "y": 1411, "mn": "آبان", "loan1": 68606616, "quota": 4, "liqRatio": 0.5035, "cumNom": 30914152, "nomFee": 719763, "cashFee": 497546, "nav": 54185030}, {"m": 72, "y": 1411, "mn": "آذر", "loan1": 70046142, "quota": 3, "liqRatio": 0.512, "cumNom": 31411698, "nomFee": 719763, "cashFee": 497546, "nav": 55467753}, {"m": 73, "y": 1411, "mn": "دی", "loan1": 71485668, "quota": 4, "liqRatio": 0.5089, "cumNom": 31909244, "nomFee": 719763, "cashFee": 497546, "nav": 56783038}, {"m": 74, "y": 1411, "mn": "بهمن", "loan1": 72925194, "quota": 4, "liqRatio": 0.5071, "cumNom": 32406790, "nomFee": 719763, "cashFee": 497546, "nav": 58115880}, {"m": 75, "y": 1411, "mn": "اسفند", "loan1": 74364720, "quota": 4, "liqRatio": 0.5066, "cumNom": 32904336, "nomFee": 719763, "cashFee": 497546, "nav": 59468397}, {"m": 76, "y": 1412, "mn": "فروردین", "loan1": 76005780, "quota": 1, "liqRatio": 0.5443, "cumNom": 33448357, "nomFee": 820530, "cashFee": 544021, "nav": 60889302}, {"m": 77, "y": 1412, "mn": "اردیبهشت", "loan1": 77646840, "quota": 0, "liqRatio": 0.5933, "cumNom": 33992378, "nomFee": 820530, "cashFee": 544021, "nav": 62389887}, {"m": 78, "y": 1412, "mn": "خرداد", "loan1": 79287900, "quota": 8, "liqRatio": 0.541, "cumNom": 34536399, "nomFee": 820530, "cashFee": 544021, "nav": 63985351}, {"m": 79, "y": 1412, "mn": "تیر", "loan1": 80928960, "quota": 7, "liqRatio": 0.5027, "cumNom": 35080420, "nomFee": 820530, "cashFee": 544021, "nav": 65522896}, {"m": 80, "y": 1412, "mn": "مرداد", "loan1": 82570020, "quota": 4, "liqRatio": 0.5015, "cumNom": 35624441, "nomFee": 820530, "cashFee": 544021, "nav": 67019879}, {"m": 81, "y": 1412, "mn": "شهریور", "loan1": 84211080, "quota": 3, "liqRatio": 0.5113, "cumNom": 36168462, "nomFee": 820530, "cashFee": 544021, "nav": 68533458}, {"m": 82, "y": 1412, "mn": "مهر", "loan1": 85852140, "quota": 4, "liqRatio": 0.5082, "cumNom": 36712483, "nomFee": 820530, "cashFee": 544021, "nav": 70084258}, {"m": 83, "y": 1412, "mn": "آبان", "loan1": 87493200, "quota": 4, "liqRatio": 0.5056, "cumNom": 37256504, "nomFee": 820530, "cashFee": 544021, "nav": 71653201}, {"m": 84, "y": 1412, "mn": "آذر", "loan1": 89134260, "quota": 4, "liqRatio": 0.5031, "cumNom": 37800525, "nomFee": 820530, "cashFee": 544021, "nav": 73240310}, {"m": 85, "y": 1412, "mn": "دی", "loan1": 90775320, "quota": 4, "liqRatio": 0.5008, "cumNom": 38344546, "nomFee": 820530, "cashFee": 544021, "nav": 74845915}, {"m": 86, "y": 1412, "mn": "بهمن", "loan1": 92416380, "quota": 3, "liqRatio": 0.5108, "cumNom": 38888567, "nomFee": 820530, "cashFee": 544021, "nav": 76471262}, {"m": 87, "y": 1412, "mn": "اسفند", "loan1": 94057440, "quota": 4, "liqRatio": 0.5085, "cumNom": 39432588, "nomFee": 820530, "cashFee": 544021, "nav": 78138490}, {"m": 88, "y": 1413, "mn": "فروردین", "loan1": 95928248, "quota": 4, "liqRatio": 0.5066, "cumNom": 39994176, "nomFee": 935404, "cashFee": 561588, "nav": 79844065}, {"m": 89, "y": 1413, "mn": "اردیبهشت", "loan1": 97799056, "quota": 4, "liqRatio": 0.5051, "cumNom": 40555764, "nomFee": 935404, "cashFee": 561588, "nav": 81571737}, {"m": 90, "y": 1413, "mn": "خرداد", "loan1": 99669864, "quota": 4, "liqRatio": 0.5037, "cumNom": 41117352, "nomFee": 935404, "cashFee": 561588, "nav": 83321456}, {"m": 91, "y": 1413, "mn": "تیر", "loan1": 101540672, "quota": 4, "liqRatio": 0.5026, "cumNom": 41678940, "nomFee": 935404, "cashFee": 561588, "nav": 85094527}, {"m": 92, "y": 1413, "mn": "مرداد", "loan1": 103411480, "quota": 4, "liqRatio": 0.5015, "cumNom": 42240528, "nomFee": 935404, "cashFee": 561588, "nav": 86890951}, {"m": 93, "y": 1413, "mn": "شهریور", "loan1": 105282288, "quota": 4, "liqRatio": 0.5009, "cumNom": 42802116, "nomFee": 935404, "cashFee": 561588, "nav": 88712151}, {"m": 94, "y": 1413, "mn": "مهر", "loan1": 107153096, "quota": 4, "liqRatio": 0.5003, "cumNom": 43363704, "nomFee": 935404, "cashFee": 561588, "nav": 90558186}, {"m": 95, "y": 1413, "mn": "آبان", "loan1": 109023904, "quota": 4, "liqRatio": 0.5001, "cumNom": 43925292, "nomFee": 935404, "cashFee": 561588, "nav": 92430600}, {"m": 96, "y": 1413, "mn": "آذر", "loan1": 110894712, "quota": 3, "liqRatio": 0.5115, "cumNom": 44486880, "nomFee": 935404, "cashFee": 561588, "nav": 94329515}, {"m": 97, "y": 1413, "mn": "دی", "loan1": 112765520, "quota": 4, "liqRatio": 0.5112, "cumNom": 45048468, "nomFee": 935404, "cashFee": 561588, "nav": 96283057}, {"m": 98, "y": 1413, "mn": "بهمن", "loan1": 114636328, "quota": 4, "liqRatio": 0.5109, "cumNom": 45610056, "nomFee": 935404, "cashFee": 561588, "nav": 98264469}, {"m": 99, "y": 1413, "mn": "اسفند", "loan1": 116507136, "quota": 4, "liqRatio": 0.5108, "cumNom": 46171644, "nomFee": 935404, "cashFee": 561588, "nav": 100274349}, {"m": 100, "y": 1414, "mn": "فروردین", "loan1": 118639858, "quota": 4, "liqRatio": 0.5108, "cumNom": 46765823, "nomFee": 1066361, "cashFee": 594179, "nav": 102345923}, {"m": 101, "y": 1414, "mn": "اردیبهشت", "loan1": 120772580, "quota": 5, "liqRatio": 0.5004, "cumNom": 47360002, "nomFee": 1066361, "cashFee": 594179, "nav": 104451576}, {"m": 102, "y": 1414, "mn": "خرداد", "loan1": 122905302, "quota": 1, "liqRatio": 0.5371, "cumNom": 47954181, "nomFee": 1066361, "cashFee": 594179, "nav": 106566823}, {"m": 103, "y": 1414, "mn": "تیر", "loan1": 125038024, "quota": 7, "liqRatio": 0.503, "cumNom": 48548360, "nomFee": 1066361, "cashFee": 594179, "nav": 108802700}, {"m": 104, "y": 1414, "mn": "مرداد", "loan1": 127170746, "quota": 4, "liqRatio": 0.5036, "cumNom": 49142539, "nomFee": 1066361, "cashFee": 594179, "nav": 110978536}, {"m": 105, "y": 1414, "mn": "شهریور", "loan1": 129303468, "quota": 4, "liqRatio": 0.5042, "cumNom": 49736718, "nomFee": 1066361, "cashFee": 594179, "nav": 113187361}, {"m": 106, "y": 1414, "mn": "مهر", "loan1": 131436190, "quota": 4, "liqRatio": 0.5051, "cumNom": 50330897, "nomFee": 1066361, "cashFee": 594179, "nav": 115431162}, {"m": 107, "y": 1414, "mn": "آبان", "loan1": 133568912, "quota": 4, "liqRatio": 0.506, "cumNom": 50925076, "nomFee": 1066361, "cashFee": 594179, "nav": 117710139}, {"m": 108, "y": 1414, "mn": "آذر", "loan1": 135701634, "quota": 4, "liqRatio": 0.5071, "cumNom": 51519255, "nomFee": 1066361, "cashFee": 594179, "nav": 120025001}, {"m": 109, "y": 1414, "mn": "دی", "loan1": 137834356, "quota": 4, "liqRatio": 0.5081, "cumNom": 52113434, "nomFee": 1066361, "cashFee": 594179, "nav": 122376497}, {"m": 110, "y": 1414, "mn": "بهمن", "loan1": 139967078, "quota": 4, "liqRatio": 0.5092, "cumNom": 52707613, "nomFee": 1066361, "cashFee": 594179, "nav": 124765415}, {"m": 111, "y": 1414, "mn": "اسفند", "loan1": 142099800, "quota": 4, "liqRatio": 0.5107, "cumNom": 53301792, "nomFee": 1066361, "cashFee": 594179, "nav": 127194095}, {"m": 112, "y": 1415, "mn": "فروردین", "loan1": 144339158, "quota": 5, "liqRatio": 0.5009, "cumNom": 53815797, "nomFee": 1119679, "cashFee": 514005, "nav": 129582745}, {"m": 113, "y": 1415, "mn": "اردیبهشت", "loan1": 146578516, "quota": 4, "liqRatio": 0.5027, "cumNom": 54329802, "nomFee": 1119679, "cashFee": 514005, "nav": 131975847}, {"m": 114, "y": 1415, "mn": "خرداد", "loan1": 148817874, "quota": 4, "liqRatio": 0.5045, "cumNom": 54843807, "nomFee": 1119679, "cashFee": 514005, "nav": 134409282}, {"m": 115, "y": 1415, "mn": "تیر", "loan1": 151057232, "quota": 4, "liqRatio": 0.5062, "cumNom": 55357812, "nomFee": 1119679, "cashFee": 514005, "nav": 136883910}, {"m": 116, "y": 1415, "mn": "مرداد", "loan1": 153296590, "quota": 4, "liqRatio": 0.5081, "cumNom": 55871817, "nomFee": 1119679, "cashFee": 514005, "nav": 139400632}, {"m": 117, "y": 1415, "mn": "شهریور", "loan1": 155535948, "quota": 4, "liqRatio": 0.51, "cumNom": 56385822, "nomFee": 1119679, "cashFee": 514005, "nav": 141960386}, {"m": 118, "y": 1415, "mn": "مهر", "loan1": 157775306, "quota": 5, "liqRatio": 0.5012, "cumNom": 56899827, "nomFee": 1119679, "cashFee": 514005, "nav": 144564152}, {"m": 119, "y": 1415, "mn": "آبان", "loan1": 160014664, "quota": 4, "liqRatio": 0.5036, "cumNom": 57413832, "nomFee": 1119679, "cashFee": 514005, "nav": 147175310}, {"m": 120, "y": 1415, "mn": "آذر", "loan1": 162254022, "quota": 4, "liqRatio": 0.5061, "cumNom": 57927837, "nomFee": 1119679, "cashFee": 514005, "nav": 149833260}, {"m": 121, "y": 1415, "mn": "دی", "loan1": 164493380, "quota": 3, "liqRatio": 0.5196, "cumNom": 58441842, "nomFee": 1119679, "cashFee": 514005, "nav": 152540936}, {"m": 122, "y": 1415, "mn": "بهمن", "loan1": 166732738, "quota": 4, "liqRatio": 0.5219, "cumNom": 58955847, "nomFee": 1119679, "cashFee": 514005, "nav": 155338162}, {"m": 123, "y": 1415, "mn": "اسفند", "loan1": 168972096, "quota": 4, "liqRatio": 0.5244, "cumNom": 59469852, "nomFee": 1119679, "cashFee": 514005, "nav": 158186216}, {"m": 124, "y": 1416, "mn": "فروردین", "loan1": 171323422, "quota": 4, "liqRatio": 0.5266, "cumNom": 59885214, "nomFee": 1175663, "cashFee": 415362, "nav": 160987730}, {"m": 125, "y": 1416, "mn": "اردیبهشت", "loan1": 173674748, "quota": 4, "liqRatio": 0.5288, "cumNom": 60300576, "nomFee": 1175663, "cashFee": 415362, "nav": 163839983}, {"m": 126, "y": 1416, "mn": "خرداد", "loan1": 176026074, "quota": 5, "liqRatio": 0.5204, "cumNom": 60715938, "nomFee": 1175663, "cashFee": 415362, "nav": 166742176}, {"m": 127, "y": 1416, "mn": "تیر", "loan1": 178377400, "quota": 1, "liqRatio": 0.5547, "cumNom": 61131300, "nomFee": 1175663, "cashFee": 415362, "nav": 169660194}, {"m": 128, "y": 1416, "mn": "مرداد", "loan1": 180728726, "quota": 7, "liqRatio": 0.5249, "cumNom": 61546662, "nomFee": 1175663, "cashFee": 415362, "nav": 172757609}, {"m": 129, "y": 1416, "mn": "شهریور", "loan1": 183080052, "quota": 4, "liqRatio": 0.5275, "cumNom": 61962024, "nomFee": 1175663, "cashFee": 415362, "nav": 175778423}, {"m": 130, "y": 1416, "mn": "مهر", "loan1": 185431378, "quota": 4, "liqRatio": 0.5301, "cumNom": 62377386, "nomFee": 1175663, "cashFee": 415362, "nav": 178855640}, {"m": 131, "y": 1416, "mn": "آبان", "loan1": 187782704, "quota": 4, "liqRatio": 0.5327, "cumNom": 62792748, "nomFee": 1175663, "cashFee": 415362, "nav": 181990627}, {"m": 132, "y": 1416, "mn": "آذر", "loan1": 190134030, "quota": 4, "liqRatio": 0.5353, "cumNom": 63208110, "nomFee": 1175663, "cashFee": 415362, "nav": 185184798}, {"m": 133, "y": 1416, "mn": "دی", "loan1": 192485356, "quota": 4, "liqRatio": 0.5381, "cumNom": 63623472, "nomFee": 1175663, "cashFee": 415362, "nav": 188439611}, {"m": 134, "y": 1416, "mn": "بهمن", "loan1": 194836682, "quota": 4, "liqRatio": 0.5408, "cumNom": 64038834, "nomFee": 1175663, "cashFee": 415362, "nav": 191756573}, {"m": 135, "y": 1416, "mn": "اسفند", "loan1": 197188008, "quota": 4, "liqRatio": 0.5436, "cumNom": 64454196, "nomFee": 1175663, "cashFee": 415362, "nav": 195137238}, {"m": 136, "y": 1417, "mn": "فروردین", "loan1": 199656900, "quota": 4, "liqRatio": 0.546, "cumNom": 64702615, "nomFee": 1234446, "cashFee": 248419, "nav": 198416266}, {"m": 137, "y": 1417, "mn": "اردیبهشت", "loan1": 202125792, "quota": 5, "liqRatio": 0.5384, "cumNom": 64951034, "nomFee": 1234446, "cashFee": 248419, "nav": 201755439}, {"m": 138, "y": 1417, "mn": "خرداد", "loan1": 204594684, "quota": 4, "liqRatio": 0.541, "cumNom": 65199453, "nomFee": 1234446, "cashFee": 248419, "nav": 205108774}, {"m": 139, "y": 1417, "mn": "تیر", "loan1": 207063576, "quota": 4, "liqRatio": 0.5437, "cumNom": 65447872, "nomFee": 1234446, "cashFee": 248419, "nav": 208526862}, {"m": 140, "y": 1417, "mn": "مرداد", "loan1": 209532468, "quota": 4, "liqRatio": 0.5464, "cumNom": 65696291, "nomFee": 1234446, "cashFee": 248419, "nav": 212011255}, {"m": 141, "y": 1417, "mn": "شهریور", "loan1": 212001360, "quota": 4, "liqRatio": 0.5492, "cumNom": 65944710, "nomFee": 1234446, "cashFee": 248419, "nav": 215563553}, {"m": 142, "y": 1417, "mn": "مهر", "loan1": 214470252, "quota": 4, "liqRatio": 0.552, "cumNom": 66193129, "nomFee": 1234446, "cashFee": 248419, "nav": 219185409}, {"m": 143, "y": 1417, "mn": "آبان", "loan1": 216939144, "quota": 5, "liqRatio": 0.5449, "cumNom": 66441548, "nomFee": 1234446, "cashFee": 248419, "nav": 222875950}, {"m": 144, "y": 1417, "mn": "آذر", "loan1": 219408036, "quota": 4, "liqRatio": 0.5479, "cumNom": 66689967, "nomFee": 1234446, "cashFee": 248419, "nav": 226586017}, {"m": 145, "y": 1417, "mn": "دی", "loan1": 221876928, "quota": 4, "liqRatio": 0.551, "cumNom": 66938386, "nomFee": 1234446, "cashFee": 248419, "nav": 230370091}, {"m": 146, "y": 1417, "mn": "بهمن", "loan1": 224345820, "quota": 3, "liqRatio": 0.5637, "cumNom": 67186805, "nomFee": 1234446, "cashFee": 248419, "nav": 234232710}, {"m": 147, "y": 1417, "mn": "اسفند", "loan1": 226814712, "quota": 4, "liqRatio": 0.5667, "cumNom": 67435224, "nomFee": 1234446, "cashFee": 248419, "nav": 238228432}, {"m": 148, "y": 1418, "mn": "فروردین", "loan1": 229407048, "quota": 4, "liqRatio": 0.5693, "cumNom": 67486769, "nomFee": 1296168, "cashFee": 51545, "nav": 242107885}, {"m": 149, "y": 1418, "mn": "اردیبهشت", "loan1": 231999384, "quota": 4, "liqRatio": 0.5719, "cumNom": 67538314, "nomFee": 1296168, "cashFee": 51545, "nav": 246064750}, {"m": 150, "y": 1418, "mn": "خرداد", "loan1": 234591720, "quota": 4, "liqRatio": 0.5746, "cumNom": 67589859, "nomFee": 1296168, "cashFee": 51545, "nav": 250100880}, {"m": 151, "y": 1418, "mn": "تیر", "loan1": 237184056, "quota": 5, "liqRatio": 0.5679, "cumNom": 67641404, "nomFee": 1296168, "cashFee": 51545, "nav": 254215310}, {"m": 152, "y": 1418, "mn": "مرداد", "loan1": 239776392, "quota": 1, "liqRatio": 0.5989, "cumNom": 67692949, "nomFee": 1296168, "cashFee": 51545, "nav": 258363104}, {"m": 153, "y": 1418, "mn": "شهریور", "loan1": 242368728, "quota": 7, "liqRatio": 0.5733, "cumNom": 67744494, "nomFee": 1296168, "cashFee": 51545, "nav": 262763788}, {"m": 154, "y": 1418, "mn": "مهر", "loan1": 244961064, "quota": 4, "liqRatio": 0.5763, "cumNom": 67796039, "nomFee": 1296168, "cashFee": 51545, "nav": 267074215}, {"m": 155, "y": 1418, "mn": "آبان", "loan1": 247553400, "quota": 4, "liqRatio": 0.5792, "cumNom": 67847584, "nomFee": 1296168, "cashFee": 51545, "nav": 271473110}, {"m": 156, "y": 1418, "mn": "آذر", "loan1": 250145736, "quota": 4, "liqRatio": 0.5822, "cumNom": 67899129, "nomFee": 1296168, "cashFee": 51545, "nav": 275962678}, {"m": 157, "y": 1418, "mn": "دی", "loan1": 252738072, "quota": 4, "liqRatio": 0.5852, "cumNom": 67950674, "nomFee": 1296168, "cashFee": 51545, "nav": 280545185}, {"m": 158, "y": 1418, "mn": "بهمن", "loan1": 255330408, "quota": 4, "liqRatio": 0.5883, "cumNom": 68002219, "nomFee": 1296168, "cashFee": 51545, "nav": 285222972}, {"m": 159, "y": 1418, "mn": "اسفند", "loan1": 257922744, "quota": 4, "liqRatio": 0.5913, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 51545, "nav": 289998448}, {"m": 160, "y": 1419, "mn": "فروردین", "loan1": 260515080, "quota": 4, "liqRatio": 0.5944, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 294822550}, {"m": 161, "y": 1419, "mn": "اردیبهشت", "loan1": 263107416, "quota": 4, "liqRatio": 0.5974, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 299748032}, {"m": 162, "y": 1419, "mn": "خرداد", "loan1": 265699752, "quota": 5, "liqRatio": 0.5917, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 304774179}, {"m": 163, "y": 1419, "mn": "تیر", "loan1": 268292088, "quota": 4, "liqRatio": 0.595, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 309841333}, {"m": 164, "y": 1419, "mn": "مرداد", "loan1": 270884424, "quota": 4, "liqRatio": 0.5982, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 315016729}, {"m": 165, "y": 1419, "mn": "شهریور", "loan1": 273476760, "quota": 4, "liqRatio": 0.6016, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 320303148}, {"m": 166, "y": 1419, "mn": "مهر", "loan1": 276069096, "quota": 4, "liqRatio": 0.6049, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 325703447}, {"m": 167, "y": 1419, "mn": "آبان", "loan1": 278661432, "quota": 4, "liqRatio": 0.6083, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 331220564}, {"m": 168, "y": 1419, "mn": "آذر", "loan1": 281253768, "quota": 5, "liqRatio": 0.6032, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 336853973}, {"m": 169, "y": 1419, "mn": "دی", "loan1": 283846104, "quota": 4, "liqRatio": 0.6068, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 342540830}, {"m": 170, "y": 1419, "mn": "بهمن", "loan1": 286438440, "quota": 4, "liqRatio": 0.6104, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 348352599}, {"m": 171, "y": 1419, "mn": "اسفند", "loan1": 289030776, "quota": 3, "liqRatio": 0.6222, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 354296192}, {"m": 172, "y": 1420, "mn": "فروردین", "loan1": 291623112, "quota": 4, "liqRatio": 0.6257, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 360442708}, {"m": 173, "y": 1420, "mn": "اردیبهشت", "loan1": 294215448, "quota": 4, "liqRatio": 0.6292, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 366725402}, {"m": 174, "y": 1420, "mn": "خرداد", "loan1": 296807784, "quota": 4, "liqRatio": 0.6327, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 373147813}, {"m": 175, "y": 1420, "mn": "تیر", "loan1": 299400120, "quota": 4, "liqRatio": 0.6363, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 379713575}, {"m": 176, "y": 1420, "mn": "مرداد", "loan1": 301992456, "quota": 5, "liqRatio": 0.6319, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 386422539}, {"m": 177, "y": 1420, "mn": "شهریور", "loan1": 304584792, "quota": 1, "liqRatio": 0.6592, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 393219495}, {"m": 178, "y": 1420, "mn": "مهر", "loan1": 307177128, "quota": 7, "liqRatio": 0.6392, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 400383975}, {"m": 179, "y": 1420, "mn": "آبان", "loan1": 309769464, "quota": 4, "liqRatio": 0.6429, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 407482156}, {"m": 180, "y": 1420, "mn": "آذر", "loan1": 312361800, "quota": 4, "liqRatio": 0.6467, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 414741947}, {"m": 181, "y": 1420, "mn": "دی", "loan1": 314954136, "quota": 4, "liqRatio": 0.6504, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 422167549}, {"m": 182, "y": 1420, "mn": "بهمن", "loan1": 317546472, "quota": 4, "liqRatio": 0.6542, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 429763273}, {"m": 183, "y": 1420, "mn": "اسفند", "loan1": 320138808, "quota": 4, "liqRatio": 0.6579, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 437533541}, {"m": 184, "y": 1421, "mn": "فروردین", "loan1": 322731144, "quota": 4, "liqRatio": 0.6617, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 445482893}, {"m": 185, "y": 1421, "mn": "اردیبهشت", "loan1": 325323480, "quota": 4, "liqRatio": 0.6655, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 453615985}, {"m": 186, "y": 1421, "mn": "خرداد", "loan1": 327915816, "quota": 4, "liqRatio": 0.6693, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 461937593}, {"m": 187, "y": 1421, "mn": "تیر", "loan1": 330508152, "quota": 5, "liqRatio": 0.6659, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 470448277}, {"m": 188, "y": 1421, "mn": "مرداد", "loan1": 333100488, "quota": 4, "liqRatio": 0.6698, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 479075627}, {"m": 189, "y": 1421, "mn": "شهریور", "loan1": 335692824, "quota": 4, "liqRatio": 0.6737, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 487905032}, {"m": 190, "y": 1421, "mn": "مهر", "loan1": 338285160, "quota": 4, "liqRatio": 0.6776, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 496941747}, {"m": 191, "y": 1421, "mn": "آبان", "loan1": 340877496, "quota": 4, "liqRatio": 0.6815, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 506191161}, {"m": 192, "y": 1421, "mn": "آذر", "loan1": 343469832, "quota": 4, "liqRatio": 0.6854, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 515658804}, {"m": 193, "y": 1421, "mn": "دی", "loan1": 346062168, "quota": 5, "liqRatio": 0.6826, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 525345754}, {"m": 194, "y": 1421, "mn": "بهمن", "loan1": 348654504, "quota": 4, "liqRatio": 0.6866, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 535176766}, {"m": 195, "y": 1421, "mn": "اسفند", "loan1": 351246840, "quota": 4, "liqRatio": 0.6906, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 545241817}, {"m": 196, "y": 1422, "mn": "فروردین", "loan1": 353839176, "quota": 3, "liqRatio": 0.701, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 555551714}, {"m": 197, "y": 1422, "mn": "اردیبهشت", "loan1": 356431512, "quota": 4, "liqRatio": 0.7048, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 566195585}, {"m": 198, "y": 1422, "mn": "خرداد", "loan1": 359023848, "quota": 4, "liqRatio": 0.7086, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 577093940}, {"m": 199, "y": 1422, "mn": "تیر", "loan1": 361616184, "quota": 4, "liqRatio": 0.7124, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 588253397}, {"m": 200, "y": 1422, "mn": "مرداد", "loan1": 364208520, "quota": 4, "liqRatio": 0.7162, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 599680745}, {"m": 201, "y": 1422, "mn": "شهریور", "loan1": 366800856, "quota": 5, "liqRatio": 0.7139, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 611378014}, {"m": 202, "y": 1422, "mn": "مهر", "loan1": 369393192, "quota": 1, "liqRatio": 0.7358, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 623281375}, {"m": 203, "y": 1422, "mn": "آبان", "loan1": 371985528, "quota": 7, "liqRatio": 0.7215, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 635731672}, {"m": 204, "y": 1422, "mn": "آذر", "loan1": 374577864, "quota": 4, "liqRatio": 0.7254, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 648206034}, {"m": 205, "y": 1422, "mn": "دی", "loan1": 377170200, "quota": 4, "liqRatio": 0.7292, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 660983161}, {"m": 206, "y": 1422, "mn": "بهمن", "loan1": 379762536, "quota": 4, "liqRatio": 0.733, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 674070927}, {"m": 207, "y": 1422, "mn": "اسفند", "loan1": 382354872, "quota": 4, "liqRatio": 0.7368, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 687477407}, {"m": 208, "y": 1423, "mn": "فروردین", "loan1": 384947208, "quota": 4, "liqRatio": 0.7405, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 701210889}, {"m": 209, "y": 1423, "mn": "اردیبهشت", "loan1": 387539544, "quota": 4, "liqRatio": 0.7442, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 715279874}, {"m": 210, "y": 1423, "mn": "خرداد", "loan1": 390131880, "quota": 4, "liqRatio": 0.7479, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 729693086}, {"m": 211, "y": 1423, "mn": "تیر", "loan1": 392724216, "quota": 4, "liqRatio": 0.7516, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 744459474}, {"m": 212, "y": 1423, "mn": "مرداد", "loan1": 395316552, "quota": 5, "liqRatio": 0.75, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 759582820}, {"m": 213, "y": 1423, "mn": "شهریور", "loan1": 397908888, "quota": 4, "liqRatio": 0.7537, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 774979989}, {"m": 214, "y": 1423, "mn": "مهر", "loan1": 400501224, "quota": 4, "liqRatio": 0.7574, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 790756605}, {"m": 215, "y": 1423, "mn": "آبان", "loan1": 403093560, "quota": 4, "liqRatio": 0.7611, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 806922535}, {"m": 216, "y": 1423, "mn": "آذر", "loan1": 405685896, "quota": 4, "liqRatio": 0.7647, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 823487900}, {"m": 217, "y": 1423, "mn": "دی", "loan1": 408278232, "quota": 4, "liqRatio": 0.7683, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 840463085}, {"m": 218, "y": 1423, "mn": "بهمن", "loan1": 410870568, "quota": 5, "liqRatio": 0.767, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 857853092}, {"m": 219, "y": 1423, "mn": "اسفند", "loan1": 413462904, "quota": 4, "liqRatio": 0.7707, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 875572667}, {"m": 220, "y": 1424, "mn": "فروردین", "loan1": 416055240, "quota": 4, "liqRatio": 0.7743, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 893732761}, {"m": 221, "y": 1424, "mn": "اردیبهشت", "loan1": 418647576, "quota": 3, "liqRatio": 0.7826, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 912350607}, {"m": 222, "y": 1424, "mn": "خرداد", "loan1": 421239912, "quota": 4, "liqRatio": 0.786, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 931535960}, {"m": 223, "y": 1424, "mn": "تیر", "loan1": 423832248, "quota": 4, "liqRatio": 0.7894, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 951199252}, {"m": 224, "y": 1424, "mn": "مرداد", "loan1": 426424584, "quota": 4, "liqRatio": 0.7928, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 971352911}, {"m": 225, "y": 1424, "mn": "شهریور", "loan1": 429016920, "quota": 4, "liqRatio": 0.7961, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 992009687}, {"m": 226, "y": 1424, "mn": "مهر", "loan1": 431609256, "quota": 5, "liqRatio": 0.7951, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1013176666}, {"m": 227, "y": 1424, "mn": "آبان", "loan1": 434201592, "quota": 1, "liqRatio": 0.8113, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1034784355}, {"m": 228, "y": 1424, "mn": "آذر", "loan1": 436793928, "quota": 7, "liqRatio": 0.8018, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1057237940}, {"m": 229, "y": 1424, "mn": "دی", "loan1": 439386264, "quota": 4, "liqRatio": 0.8051, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1079928603}, {"m": 230, "y": 1424, "mn": "بهمن", "loan1": 441978600, "quota": 4, "liqRatio": 0.8083, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1103189033}, {"m": 231, "y": 1424, "mn": "اسفند", "loan1": 444570936, "quota": 4, "liqRatio": 0.8115, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1127034043}, {"m": 232, "y": 1425, "mn": "فروردین", "loan1": 447163272, "quota": 4, "liqRatio": 0.8147, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1151478834}, {"m": 233, "y": 1425, "mn": "اردیبهشت", "loan1": 449755608, "quota": 4, "liqRatio": 0.8179, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1176538998}, {"m": 234, "y": 1425, "mn": "خرداد", "loan1": 452347944, "quota": 4, "liqRatio": 0.821, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1202230536}, {"m": 235, "y": 1425, "mn": "تیر", "loan1": 454940280, "quota": 4, "liqRatio": 0.8241, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1228569864}, {"m": 236, "y": 1425, "mn": "مرداد", "loan1": 457532616, "quota": 4, "liqRatio": 0.8271, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1255573824}, {"m": 237, "y": 1425, "mn": "شهریور", "loan1": 460124952, "quota": 5, "liqRatio": 0.8265, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1283253237}, {"m": 238, "y": 1425, "mn": "مهر", "loan1": 462717288, "quota": 4, "liqRatio": 0.8295, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1311518157}, {"m": 239, "y": 1425, "mn": "آبان", "loan1": 465309624, "quota": 4, "liqRatio": 0.8325, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1340498464}, {"m": 240, "y": 1425, "mn": "آذر", "loan1": 467901960, "quota": 4, "liqRatio": 0.8355, "cumNom": 68053764, "nomFee": 1296168, "cashFee": 0, "nav": 1370212755}];
+    const BALANCE_20 = [{"y": 1405, "months": 3, "nomFee": 250000, "bankDisc": 0, "cashFee": 250000, "cumNom": 750000, "loan1": 1500000, "inst1": 0, "totPay1": 250000, "loanShares": 0, "totLoans": 0, "cashEnd": 80547400, "recEnd": 0, "totAssets": 80547400, "navEnd": 789680}, {"y": 1406, "months": 12, "nomFee": 305000, "bankDisc": 0, "cashFee": 305000, "cumNom": 4410000, "loan1": 8820000, "inst1": 0, "totPay1": 305000, "loanShares": 0, "totLoans": 0, "cashEnd": 552438013, "recEnd": 0, "totAssets": 552438013, "navEnd": 5416059}, {"y": 1407, "months": 12, "nomFee": 372100, "bankDisc": 0, "cashFee": 372100, "cumNom": 8875200, "loan1": 17750400, "inst1": 0, "totPay1": 372100, "loanShares": 0, "totLoans": 0, "cashEnd": 1291972205, "recEnd": 0, "totAssets": 1291972205, "navEnd": 12666394}, {"y": 1408, "months": 12, "nomFee": 453962, "bankDisc": 0, "cashFee": 453962, "cumNom": 14322744, "loan1": 28645488, "inst1": 1241304, "totPay1": 1695266, "loanShares": 83, "totLoans": 1911810492, "cashEnd": 669813392, "recEnd": 1451552626, "totAssets": 2121366018, "navEnd": 20797706}, {"y": 1409, "months": 12, "nomFee": 553834, "bankDisc": 0, "cashFee": 553834, "cumNom": 20968752, "loan1": 41937504, "inst1": 1817292, "totPay1": 2371126, "loanShares": 19, "totLoans": 609616684, "cashEnd": 2375434408, "recEnd": 881906407, "totAssets": 3257340815, "navEnd": 31934714}, {"y": 1410, "months": 12, "nomFee": 631371, "bankDisc": 134285, "cashFee": 497086, "cumNom": 28545204, "loan1": 57090408, "inst1": 2473918, "totPay1": 2971004, "loanShares": 58, "totLoans": 2862970254, "cashEnd": 2362597215, "recEnd": 2243227257, "totAssets": 4605824472, "navEnd": 45155142}, {"y": 1411, "months": 12, "nomFee": 719763, "bankDisc": 222217, "cashFee": 497546, "cumNom": 37182360, "loan1": 74364720, "inst1": 3222471, "totPay1": 3720017, "loanShares": 43, "totLoans": 2868031506, "cashEnd": 3152601792, "recEnd": 2993065236, "totAssets": 6145667028, "navEnd": 60251638}, {"y": 1412, "months": 12, "nomFee": 820530, "bankDisc": 276509, "cashFee": 544021, "cumNom": 47028720, "loan1": 94057440, "inst1": 4075822, "totPay1": 4619843, "loanShares": 46, "totLoans": 3926223600, "cashEnd": 4157781024, "recEnd": 3917707848, "totAssets": 8075488872, "navEnd": 79171460}, {"y": 1413, "months": 12, "nomFee": 935404, "bankDisc": 373816, "cashFee": 561588, "cumNom": 58253568, "loan1": 116507136, "inst1": 5048643, "totPay1": 5610231, "loanShares": 47, "totLoans": 4987554504, "cashEnd": 5360374248, "recEnd": 5003447332, "totAssets": 10363821580, "navEnd": 101606094}, {"y": 1414, "months": 12, "nomFee": 1066361, "bankDisc": 472182, "cashFee": 594179, "cumNom": 71049900, "loan1": 142099800, "inst1": 6157658, "totPay1": 6751837, "loanShares": 49, "totLoans": 6384922538, "cashEnd": 6797632467, "recEnd": 6348424895, "totAssets": 13146057362, "navEnd": 128882915}, {"y": 1415, "months": 12, "nomFee": 1119679, "bankDisc": 605674, "cashFee": 514005, "cumNom": 84486048, "loan1": 168972096, "inst1": 7322124, "totPay1": 7836129, "loanShares": 49, "totLoans": 7657091180, "cashEnd": 8680913476, "recEnd": 7674064684, "totAssets": 16354978161, "navEnd": 160342923}, {"y": 1416, "months": 12, "nomFee": 1175663, "bankDisc": 760301, "cashFee": 415362, "cumNom": 98594004, "loan1": 197188008, "inst1": 8544814, "totPay1": 8960176, "loanShares": 49, "totLoans": 9027354372, "cashEnd": 11101114068, "recEnd": 9084198968, "totAssets": 20185313036, "navEnd": 197895226}, {"y": 1417, "months": 12, "nomFee": 1234446, "bankDisc": 986027, "cashFee": 248419, "cumNom": 113407356, "loan1": 226814712, "inst1": 9828638, "totPay1": 10077057, "loanShares": 49, "totLoans": 10430037804, "cashEnd": 14127925411, "recEnd": 10529392247, "totAssets": 24657317658, "navEnd": 241738408}, {"y": 1418, "months": 12, "nomFee": 1296168, "bankDisc": 1244623, "cashFee": 51545, "cumNom": 128961372, "loan1": 257922744, "inst1": 11176652, "totPay1": 11228197, "loanShares": 49, "totLoans": 11940876072, "cashEnd": 17946063456, "recEnd": 12088551770, "totAssets": 30034615226, "navEnd": 294457012}, {"y": 1419, "months": 12, "nomFee": 1296168, "bankDisc": 1600960, "cashFee": 0, "cumNom": 144515388, "loan1": 289030776, "inst1": 12524667, "totPay1": 12524667, "loanShares": 49, "totLoans": 13447023288, "cashEnd": 23070457504, "recEnd": 13652385593, "totAssets": 36722843097, "navEnd": 360027873}, {"y": 1420, "months": 12, "nomFee": 1296168, "bankDisc": 2030360, "cashFee": 0, "cumNom": 160069404, "loan1": 320138808, "inst1": 13872682, "totPay1": 13872682, "loanShares": 49, "totLoans": 14992055544, "cashEnd": 30126336593, "recEnd": 15265520064, "totAssets": 45391856657, "navEnd": 445018203}, {"y": 1421, "months": 12, "nomFee": 1296168, "bankDisc": 2658123, "cashFee": 0, "cumNom": 175623420, "loan1": 351246840, "inst1": 15220696, "totPay1": 15220696, "loanShares": 50, "totLoans": 16852041936, "cashEnd": 39403769254, "recEnd": 17209432110, "totAssets": 56613201364, "navEnd": 555031386}, {"y": 1422, "months": 12, "nomFee": 1296168, "bankDisc": 3472229, "cashFee": 0, "cumNom": 191177436, "loan1": 382354872, "inst1": 16568711, "totPay1": 16568711, "loanShares": 48, "totLoans": 17689395840, "cashEnd": 53006556780, "recEnd": 18459384806, "totAssets": 71465941586, "navEnd": 700646486}, {"y": 1423, "months": 12, "nomFee": 1296168, "bankDisc": 4638942, "cashFee": 0, "cumNom": 206731452, "loan1": 413462904, "inst1": 17916726, "totPay1": 17916726, "loanShares": 50, "totLoans": 19968029808, "cashEnd": 70619072547, "recEnd": 20478906652, "totAssets": 91097979199, "navEnd": 893117443}, {"y": 1424, "months": 12, "nomFee": 1296168, "bankDisc": 6181078, "cashFee": 0, "cumNom": 222285468, "loan1": 444570936, "inst1": 19264741, "totPay1": 19264741, "loanShares": 48, "totLoans": 20675766912, "cashEnd": 95719050430, "recEnd": 21664050948, "totAssets": 117383101378, "navEnd": 1150814719}, {"y": 1425, "months": 9, "nomFee": 1296168, "bankDisc": 8335130, "cashFee": 0, "cumNom": 233950980, "loan1": 467901960, "inst1": 20275752, "totPay1": 20275752, "loanShares": 37, "totLoans": 16931299128, "cashEnd": 119808790874, "recEnd": 22989000395, "totAssets": 142797791269, "navEnd": 1399978346}];
+    const INITIAL_DEPOSITS = [];
+
+    const INITIAL_MEMBERS = [
+      {
+            "id": 1,
+            "name": "علی بلدی",
+            "shares": 15,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "101"
+      },
+      {
+            "id": 2,
+            "name": "سکینه بلدی",
+            "shares": 4,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "102"
+      },
+      {
+            "id": 3,
+            "name": "سپیده بلدی",
+            "shares": 4,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "103"
+      },
+      {
+            "id": 4,
+            "name": "سپهر بلدی",
+            "shares": 8,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "104"
+      },
+      {
+            "id": 5,
+            "name": "سجاد بلدی",
+            "shares": 10,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "105"
+      },
+      {
+            "id": 6,
+            "name": "ناهید امیر بختیاروند",
+            "shares": 4,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "106"
+      },
+      {
+            "id": 7,
+            "name": "رقیه بلدی",
+            "shares": 3,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "107"
+      },
+      {
+            "id": 8,
+            "name": "حیدر بلدی",
+            "shares": 4,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "108"
+      },
+      {
+            "id": 9,
+            "name": "نسرین بلدی",
+            "shares": 4,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "109"
+      },
+      {
+            "id": 10,
+            "name": "بنیامین بلدی",
+            "shares": 6,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "110"
+      },
+      {
+            "id": 11,
+            "name": "دانیال جعفری",
+            "shares": 15,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "111"
+      },
+      {
+            "id": 12,
+            "name": "حمیده بلدی",
+            "shares": 3,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "112"
+      },
+      {
+            "id": 13,
+            "name": "جهان بلدی",
+            "shares": 6,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "113"
+      },
+      {
+            "id": 14,
+            "name": "اصلان جعفری",
+            "shares": 6,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "114"
+      },
+      {
+            "id": 15,
+            "name": "ایلماه بلدی",
+            "shares": 5,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "115"
+      },
+      {
+            "id": 16,
+            "name": "علیرضا بلدی",
+            "shares": 5,
+            "paymentStatus": "مرتب",
+            "prevLoanRepaidPct": 100,
+            "goodStandingScore": 100,
+            "password": "116"
+      }
+];
+
+    // جدول ظرفیت و مبلغ وام موج اول (ماه ۲۸ تا ۴۶ صندوق: فروردین ۱۴۰۸ تا مهر ۱۴۰۹ به بعد)
+    const MONTHLY_SCHEDULE = [
+      {
+            "idx": 1,
+            "fundMonth": 28,
+            "title": "فروردین ۱۴۰۸ (ماه ۲۸)",
+            "loanPerShare": 18658324,
+            "capacityShares": 8
+      },
+      {
+            "idx": 2,
+            "fundMonth": 29,
+            "title": "اردیبهشت ۱۴۰۸ (ماه ۲۹)",
+            "loanPerShare": 19566248,
+            "capacityShares": 8
+      },
+      {
+            "idx": 3,
+            "fundMonth": 30,
+            "title": "خرداد ۱۴۰۸ (ماه ۳۰)",
+            "loanPerShare": 20474172,
+            "capacityShares": 8
+      },
+      {
+            "idx": 4,
+            "fundMonth": 31,
+            "title": "تیر ۱۴۰۸ (ماه ۳۱)",
+            "loanPerShare": 21382096,
+            "capacityShares": 8
+      },
+      {
+            "idx": 5,
+            "fundMonth": 32,
+            "title": "مرداد ۱۴۰۸ (ماه ۳۲)",
+            "loanPerShare": 22290020,
+            "capacityShares": 8
+      },
+      {
+            "idx": 6,
+            "fundMonth": 33,
+            "title": "شهریور ۱۴۰۸ (ماه ۳۳)",
+            "loanPerShare": 23197944,
+            "capacityShares": 8
+      },
+      {
+            "idx": 7,
+            "fundMonth": 34,
+            "title": "مهر ۱۴۰۸ (ماه ۳۴)",
+            "loanPerShare": 24105868,
+            "capacityShares": 8
+      },
+      {
+            "idx": 8,
+            "fundMonth": 35,
+            "title": "آبان ۱۴۰۸ (ماه ۳۵)",
+            "loanPerShare": 25013792,
+            "capacityShares": 8
+      },
+      {
+            "idx": 9,
+            "fundMonth": 36,
+            "title": "آذر ۱۴۰۸ (ماه ۳۶)",
+            "loanPerShare": 25921716,
+            "capacityShares": 7
+      },
+      {
+            "idx": 10,
+            "fundMonth": 37,
+            "title": "دی ۱۴۰۸ (ماه ۳۷)",
+            "loanPerShare": 26829640,
+            "capacityShares": 4
+      },
+      {
+            "idx": 11,
+            "fundMonth": 38,
+            "title": "بهمن ۱۴۰۸ (ماه ۳۸)",
+            "loanPerShare": 27737564,
+            "capacityShares": 4
+      },
+      {
+            "idx": 12,
+            "fundMonth": 39,
+            "title": "اسفند ۱۴۰۸ (ماه ۳۹)",
+            "loanPerShare": 28645488,
+            "capacityShares": 4
+      },
+      {
+            "idx": 13,
+            "fundMonth": 40,
+            "title": "فروردین ۱۴۰۹ (ماه ۴۰)",
+            "loanPerShare": 29753156,
+            "capacityShares": 5
+      },
+      {
+            "idx": 14,
+            "fundMonth": 41,
+            "title": "اردیبهشت ۱۴۰۹ (ماه ۴۱)",
+            "loanPerShare": 30860824,
+            "capacityShares": 3
+      },
+      {
+            "idx": 15,
+            "fundMonth": 42,
+            "title": "خرداد ۱۴۰۹ (ماه ۴۲)",
+            "loanPerShare": 31968492,
+            "capacityShares": 3
+      },
+      {
+            "idx": 16,
+            "fundMonth": 43,
+            "title": "تیر ۱۴۰۹ (ماه ۴۳)",
+            "loanPerShare": 33076160,
+            "capacityShares": 3
+      },
+      {
+            "idx": 17,
+            "fundMonth": 44,
+            "title": "مرداد ۱۴۰۹ (ماه ۴۴)",
+            "loanPerShare": 34183828,
+            "capacityShares": 3
+      },
+      {
+            "idx": 18,
+            "fundMonth": 45,
+            "title": "شهریور ۱۴۰۹ (ماه ۴۵)",
+            "loanPerShare": 35291496,
+            "capacityShares": 2
+      },
+      {
+            "idx": 19,
+            "fundMonth": 46,
+            "title": "مهر ۱۴۰۹ به بعد (ماه ۴۶+)",
+            "loanPerShare": 36399164,
+            "capacityShares": 12
+      }
+];
+
+    const STORAGE_KEY = "kouhyar_fund_state_v13_excel_v4_3";
+
+    // ================= اتصال ابری به پایگاه‌داده Supabase =================
+    const SUPABASE_URL = "https://ulxjogklytegiiflvylv.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_f7B782lZBZEuu5vdFfS_BQ_t0nWHR70";
+    let isCloudSyncing = false;
+    let lastCloudSyncStatus = "آماده اتصال";
+
+    function getSupabaseHeaders(extra = {}) {
+      return Object.assign({
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json"
+      }, extra);
+    }
+
+    function mapRowFromSupabase(row) {
+      return {
+        id: Number(row.id),
+        trackingCode: row.tracking_code || `KHY-${row.fund_month || 1}-${row.id}`,
+        memberId: Number(row.member_id || 1),
+        memberName: row.member_name || "",
+        periodLabel: row.period_label || "",
+        fundMonth: Number(row.fund_month || 1),
+        type: row.type || "حق عضویت",
+        amount: Number(row.amount || 0),
+        note: row.note || "",
+        image: row.receipt_image || "",
+        createdAt: row.created_at_jalali || (row.created_at ? new Date(row.created_at).toLocaleDateString("fa-IR") : ""),
+        score: row.score !== null && row.score !== undefined ? Number(row.score) : 100,
+        status: row.status || "در انتظار تأیید"
+      };
+    }
+
+    function mapReceiptToSupabase(rec) {
+      return {
+        tracking_code: rec.trackingCode,
+        member_id: Number(rec.memberId),
+        member_name: rec.memberName,
+        period_label: rec.periodLabel,
+        fund_month: Number(rec.fundMonth),
+        type: rec.type,
+        amount: Number(rec.amount),
+        note: rec.note || "",
+        receipt_image: rec.image || "",
+        score: Number(rec.score ?? 100),
+        status: rec.status || "در انتظار تأیید"
+      };
+    }
+
+    async function syncReceiptsFromCloud(silent = true) {
+      if (isCloudSyncing) return;
+      isCloudSyncing = true;
+      updateCloudStatusBadges("در حال همگام‌سازی...");
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/receipts?select=*&order=id.desc`, {
+          method: "GET",
+          headers: getSupabaseHeaders()
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          console.warn("Supabase fetch error:", res.status, errText);
+          lastCloudSyncStatus = `خطای اتصال (${res.status})`;
+          updateCloudStatusBadges(lastCloudSyncStatus);
+          if (!silent) alert(`خطا در دریافت اطلاعات از سرور ابری (${res.status}). مطمئن شوید جدول receipts و سیاست‌های دسترسی (RLS) در Supabase ساخته شده‌اند.`);
+          return;
+        }
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          state.receipts = rows.map(mapRowFromSupabase);
+          saveStateLocalOnly();
+          lastCloudSyncStatus = `متصل (${state.receipts.length} فیش)`;
+          updateCloudStatusBadges(lastCloudSyncStatus);
+          if (session) renderAll();
+          if (!silent) alert(`✅ اطلاعات با موفقیت از سرور ابری بروزرسانی شد (${state.receipts.length} فیش).`);
+        }
+      } catch (err) {
+        console.warn("Network/Supabase error:", err);
+        lastCloudSyncStatus = "عدم دسترسی به اینترنت";
+        updateCloudStatusBadges(lastCloudSyncStatus);
+        if (!silent) alert("خطا در ارتباط با اینترنت یا سرور Supabase.");
+      } finally {
+        isCloudSyncing = false;
+      }
+    }
+
+    async function insertReceiptToCloud(rec) {
+      try {
+        const payload = mapReceiptToSupabase(rec);
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/receipts`, {
+          method: "POST",
+          headers: getSupabaseHeaders({ "Prefer": "return=representation" }),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const errTxt = await res.text();
+          console.error("Supabase insert failed:", res.status, errTxt);
+          return { ok: false, status: res.status, error: errTxt };
+        }
+        const inserted = await res.json();
+        if (Array.isArray(inserted) && inserted[0]) {
+          const mapped = mapRowFromSupabase(inserted[0]);
+          if (!mapped.createdAt) mapped.createdAt = rec.createdAt;
+          return { ok: true, record: mapped };
+        }
+        return { ok: true, record: rec };
+      } catch (err) {
+        console.error("Supabase insert network error:", err);
+        return { ok: false, error: err.message };
+      }
+    }
+
+    async function updateReceiptInCloud(rec) {
+      try {
+        const payload = mapReceiptToSupabase(rec);
+        const filter = rec.trackingCode
+          ? `tracking_code=eq.${encodeURIComponent(rec.trackingCode)}`
+          : `id=eq.${encodeURIComponent(rec.id)}`;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/receipts?${filter}`, {
+          method: "PATCH",
+          headers: getSupabaseHeaders({ "Prefer": "return=representation" }),
+          body: JSON.stringify(payload)
+        });
+        return res.ok;
+      } catch (err) {
+        console.error("Supabase update error:", err);
+        return false;
+      }
+    }
+
+    async function deleteReceiptFromCloud(rec) {
+      try {
+        const filter = rec.trackingCode
+          ? `tracking_code=eq.${encodeURIComponent(rec.trackingCode)}`
+          : `id=eq.${encodeURIComponent(rec.id)}`;
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/receipts?${filter}`, {
+          method: "DELETE",
+          headers: getSupabaseHeaders()
+        });
+        return res.ok;
+      } catch (err) {
+        console.error("Supabase delete error:", err);
+        return false;
+      }
+    }
+
+    let cloudLastSyncedAt = "";
+    let cloudHasError = false;
+
+    function setCloudStatus(label, type = "info") {
+      lastCloudSyncStatus = label;
+      cloudHasError = (type === "error");
+      const palette = {
+        ok: "bg-[#DCFCE7] border-[#86EFAC] text-emerald-900",
+        sync: "bg-amber-50 border-amber-300 text-amber-900",
+        error: "bg-rose-50 border-rose-300 text-rose-800",
+        info: "bg-[#F0FDF4] border-[#86EFAC] text-emerald-800"
+      };
+      const cls = palette[type] || palette.info;
+      document.querySelectorAll(".cloud-sync-badge").forEach(el => {
+        el.textContent = label;
+        el.className = `cloud-sync-badge px-2 py-0.5 rounded-lg border text-[10px] font-bold ${cls}`;
+      });
+    }
+
+    function updateCloudStatusBadges(text) {
+      let type = "info";
+      if (text.includes("در حال")) type = "sync";
+      else if (text.includes("خطا") || text.includes("عدم دسترسی")) type = "error";
+      else if (text.includes("متصل") || text.includes("همگام")) type = "ok";
+      setCloudStatus(text, type);
+    }
+
+
+    const DEFAULT_BOARD_CONFIG = {
+      ceo: {
+        title: "مدیرعامل",
+        password: "admin"
+      },
+      board_member: {
+        title: "عضو اصلی هیئت مدیره",
+        password: "202",
+        permissions: {
+          viewFundDashboard: true,
+          checkReceipts: true,
+          submitReceiptsForOthers: false,
+          syncExcel: false,
+          manageMembers: false,
+          runLottery: false
+        }
+      },
+      accountant: {
+        title: "حسابدار صندوق",
+        password: "303",
+        permissions: {
+          viewFundDashboard: true,
+          checkReceipts: true,
+          submitReceiptsForOthers: true,
+          syncExcel: true,
+          manageMembers: false,
+          runLottery: false
+        }
+      }
+    };
+
+    const PERMISSION_LABELS = [
+      { key: "checkReceipts", label: "چک کردن و تأیید/رد قبض‌های پرداختی اعضا" },
+      { key: "syncExcel", label: "آپدیت و همگام‌سازی فایل‌های اکسل (.xlsx)" },
+      { key: "submitReceiptsForOthers", label: "ثبت قبض جدید از طرف سایر اعضا" },
+      { key: "viewFundDashboard", label: "مشاهده آمار تجمیعی و NAV کل صندوق در داشبورد" },
+      { key: "manageMembers", label: "مدیریت و ویرایش سهام، وضعیت حساب و رمز اعضا" },
+      { key: "runLottery", label: "اجرا و بازنشانی قرعه‌کشی گروهی" }
+    ];
+
+    let state = loadState();
+    let loginMode = "member";
+    let session = null;
+    let currentTab = "dashboard";
+    let selectedFundMonth = 1; // شروع: دی ۱۴۰۵ (ماه ۱)
+    let uploadedReceiptDataUrl = "";
+    let isLotteryAnimating = false;
+    let editingReceiptId = null;
+
+    function buildSeedReceipts() {
+      return INITIAL_DEPOSITS.map((d, idx) => {
+        const mem = INITIAL_MEMBERS.find(m => m.name === d.name) || INITIAL_MEMBERS[0];
+        const tItem = TIMELINE_240.find(t => t.m === d.m) || TIMELINE_240[0];
+        return {
+          id: 10000 + idx,
+          trackingCode: d.ref || `KHY-${String(d.m).padStart(3,'0')}-${String(idx+1).padStart(3,'0')}`,
+          memberId: mem.id,
+          memberName: mem.name,
+          periodLabel: `${tItem.mn} ${tItem.y}`,
+          fundMonth: d.m,
+          type: d.type,
+          amount: d.amount,
+          note: d.note,
+          image: "",
+          createdAt: d.date,
+          score: d.score,
+          status: "تأیید شده"
+        };
+      });
+    }
+
+    function ensureBoardConfig(st) {
+      if (!st.boardConfig) {
+        st.boardConfig = JSON.parse(JSON.stringify(DEFAULT_BOARD_CONFIG));
+        if (st.ceoPassword) {
+          st.boardConfig.ceo.password = st.ceoPassword;
+        }
+      } else {
+        ["ceo", "board_member", "accountant"].forEach(roleKey => {
+          if (!st.boardConfig[roleKey]) {
+            st.boardConfig[roleKey] = JSON.parse(JSON.stringify(DEFAULT_BOARD_CONFIG[roleKey]));
+          } else if (roleKey !== "ceo") {
+            st.boardConfig[roleKey].permissions = Object.assign(
+              {},
+              DEFAULT_BOARD_CONFIG[roleKey].permissions,
+              st.boardConfig[roleKey].permissions || {}
+            );
+          }
+        });
+      }
+      return st;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("kouhyar_fund_state_v7_asasnameh");
+        if (raw) {
+          return ensureBoardConfig(JSON.parse(raw));
+        }
+      } catch (e) {}
+      return ensureBoardConfig({
+        ceoPassword: "admin",
+        boardConfig: JSON.parse(JSON.stringify(DEFAULT_BOARD_CONFIG)),
+        members: JSON.parse(JSON.stringify(INITIAL_MEMBERS)),
+        receipts: buildSeedReceipts(),
+        groupLottery: null
+      });
+    }
+
+    function saveState() {
+      saveStateLocalOnly();
+      if (typeof scheduleCloudStatePush === "function") {
+        scheduleCloudStatePush();
+      }
+    }
+    const CLOUD_STATE_ID = "kouhyar_main_state";
+    let cloudPushTimer = null;
+    let isPullingFundState = false;
+
+    async function pushFundStateToCloud() {
+      try {
+        const sharedPayload = {
+          members: state.members,
+          groupLottery: state.groupLottery,
+          boardConfig: state.boardConfig,
+          loans: state.loans || [],
+          selectedFundMonth: selectedFundMonth
+        };
+        await fetch(`${SUPABASE_URL}/rest/v1/fund_state`, {
+          method: "POST",
+          headers: getSupabaseHeaders({
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          }),
+          body: JSON.stringify({
+            id: CLOUD_STATE_ID,
+            payload: sharedPayload,
+            updated_at: new Date().toISOString()
+          })
+        });
+      } catch (err) {
+        console.warn("خطا در ارسال وضعیت کل صندوق به سرور:", err);
+      }
+    }
+
+    function scheduleCloudStatePush() {
+      if (isPullingFundState) return;
+      if (cloudPushTimer) clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => {
+        pushFundStateToCloud();
+      }, 400);
+    }
+
+    async function pullFundStateFromCloud(silent = true) {
+      if (isPullingFundState) return;
+      isPullingFundState = true;
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/fund_state?id=eq.${CLOUD_STATE_ID}&select=payload`,
+          { method: "GET", headers: getSupabaseHeaders() }
+        );
+        if (!res.ok) {
+          if (!silent) console.warn("fund_state fetch error:", res.status);
+          return;
+        }
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows[0] && rows[0].payload) {
+          const p = rows[0].payload;
+          if (Array.isArray(p.members) && p.members.length > 0) {
+            state.members = p.members;
+          }
+          if ("groupLottery" in p) {
+            state.groupLottery = p.groupLottery;
+          }
+          if (p.boardConfig) {
+            state.boardConfig = ensureBoardConfig({ boardConfig: p.boardConfig }).boardConfig;
+          }
+          if (Array.isArray(p.loans)) {
+            state.loans = p.loans;
+          }
+          saveStateLocalOnly();
+          initLoginUI();
+          if (session) renderAll();
+        }
+      } catch (err) {
+        console.warn("خطا در دریافت وضعیت مشترک از سرور:", err);
+      } finally {
+        isPullingFundState = false;
+      }
+    }
+
+    function saveStateLocalOnly() {
+      if (state.boardConfig && state.boardConfig.ceo) {
+        state.ceoPassword = state.boardConfig.ceo.password;
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        try {
+          const lightState = Object.assign({}, state, {
+            receipts: (state.receipts || []).slice(0, 30).map(r => Object.assign({}, r, { image: "" }))
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(lightState));
+        } catch (e2) {}
+      }
+    }
+
+    async function syncAllFromCloud(silent = true) {
+      if (isCloudSyncing) return;
+      setCloudStatus("⏳ در حال همگام‌سازی...", "sync");
+      try {
+        await Promise.all([
+          pullFundStateFromCloud(true),
+          syncReceiptsFromCloud(true)
+        ]);
+        const nowTime = new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" });
+        cloudLastSyncedAt = nowTime;
+        if (!cloudHasError) {
+          setCloudStatus(`☁️ همگام (${nowTime} | ${state.receipts.length} فیش)`, "ok");
+        }
+        if (!silent && !cloudHasError) {
+          alert(`✅ اطلاعات با موفقیت از فضای ابری بروزرسانی شد (${state.receipts.length} فیش).`);
+        }
+      } catch (err) {
+        console.error("Sync error:", err);
+        setCloudStatus("⚠️ خطا در ارتباط ابری", "error");
+        if (!silent) {
+          alert("خطا در همگام‌سازی با سرور ابری. اتصال اینترنت یا تنظیمات دیتابیس را بررسی کنید.");
+        }
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && session && !isCloudSyncing) {
+        syncAllFromCloud(true);
+      }
+    });
+
+
+    function isBoardRole(role) {
+      return role === "ceo" || role === "board_member" || role === "accountant";
+    }
+
+    function hasPermission(permKey) {
+      if (!session) return false;
+      if (session.role === "ceo") return true;
+      if (session.role === "board_member" || session.role === "accountant") {
+        return Boolean(state.boardConfig?.[session.role]?.permissions?.[permKey]);
+      }
+      return false;
+    }
+
+    function getRolePersianTitle(role) {
+      if (role === "ceo") return "مدیرعامل";
+      if (role === "board_member") return "عضو اصلی هیئت مدیره";
+      if (role === "accountant") return "حسابدار";
+      return "سهامدار";
+    }
+
+    function formatToman(num) {
+      return Math.round(Number(num || 0)).toLocaleString("fa-IR");
+    }
+
+    function getTimelineItem(m) {
+      return TIMELINE_240.find(t => t.m === m) || TIMELINE_240[0];
+    }
+
+    function getBalanceYearItem(y) {
+      return BALANCE_20.find(b => b.y === y) || BALANCE_20[0];
+    }
+
+    // ================= منطق ورود امن =================
+    function initLoginUI() {
+      const sel = document.getElementById("loginMemberSelect");
+      sel.innerHTML = state.members.map((m, idx) => `<option value="${m.id}">${toPersianDigits(idx + 1)}. ${m.name}</option>`).join("");
+    }
+
+    function updateBoardLoginBadge() {
+      const roleVal = document.getElementById("loginBoardRoleSelect").value;
+      const titleEl = document.getElementById("boardBadgeTitle");
+      const descEl = document.getElementById("boardBadgeDesc");
+
+      if (roleVal === "ceo") {
+        titleEl.textContent = "👑 پنل حاکمیتی مدیرعامل صندوق کوهیار";
+        descEl.textContent = "دسترسی کامل به قرعه‌کشی گروهی، تأیید قبض‌ها، اکسل و تعیین سطح دسترسی اعضای هیئت مدیره";
+      } else if (roleVal === "board_member") {
+        titleEl.textContent = "🏛️ پنل عضو اصلی هیئت مدیره";
+        descEl.textContent = "مشاهده وضعیت صندوق و دسترسی‌های نظارتی و اجرایی مطابق مجوزهای تعیین‌شده توسط مدیرعامل";
+      } else {
+        titleEl.textContent = "📊 پنل حسابدار صندوق کوهیار";
+        descEl.textContent = "چک کردن قبض‌های پرداختی اعضا و آپدیت فایل‌های اکسل (قابل تنظیم از پنل مدیرعامل)";
+      }
+    }
+
+    function toPersianDigits(str) {
+      const persianMap = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(str ?? '')
+        .replace(/[0-9]/g, d => persianMap[Number(d)])
+        .replace(/[٠-٩]/g, d => persianMap[d.charCodeAt(0) - 1632]);
+    }
+
+    function toEnglishDigits(str) {
+      return String(str ?? '')
+        .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776))
+        .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632));
+    }
+
+    let isLoginPassMasked = false;
+
+    function onLoginPasswordInput(el) {
+      if (loginMode === "member") {
+        const pos = el.selectionStart;
+        const converted = toPersianDigits(el.value);
+        if (el.value !== converted) {
+          el.value = converted;
+          try { el.setSelectionRange(pos, pos); } catch (e) {}
+        }
+      } else {
+        // در حالت هیئت مدیره هم اگر عدد وارد شود به فارسی نمایش داده می‌شود تا خوانایی یکدست باشد
+        const pos = el.selectionStart;
+        const converted = toPersianDigits(el.value);
+        if (el.value !== converted) {
+          el.value = converted;
+          try { el.setSelectionRange(pos, pos); } catch (e) {}
+        }
+      }
+    }
+
+    function toggleLoginPasswordMask() {
+      const inp = document.getElementById("loginPassword");
+      const btn = document.getElementById("togglePassMaskBtn");
+      isLoginPassMasked = !isLoginPassMasked;
+      inp.type = isLoginPassMasked ? "password" : "text";
+      btn.textContent = isLoginPassMasked ? "🙈" : "👁️";
+    }
+
+    function setLoginMode(mode) {
+      loginMode = mode;
+      const btnM = document.getElementById("loginTabMember");
+      const btnB = document.getElementById("loginTabBoard");
+      const mFields = document.getElementById("memberLoginFields");
+      const bFields = document.getElementById("boardLoginFields");
+      const passInp = document.getElementById("loginPassword");
+      const hintEl = document.getElementById("memberPersianDigitHint");
+
+      if (mode === "member") {
+        btnM.className = "w-1/2 py-2.5 rounded-xl bg-[#102A28] text-[#BEF264] transition";
+        btnB.className = "w-1/2 py-2.5 rounded-xl text-slate-600 transition";
+        mFields.classList.remove("hidden");
+        bFields.classList.add("hidden");
+        passInp.setAttribute("inputmode", "numeric");
+        passInp.placeholder = "رمز عددی خود را وارد کنید (مثلاً ۱۰۱)";
+        if (hintEl) hintEl.classList.remove("hidden");
+      } else {
+        btnB.className = "w-1/2 py-2.5 rounded-xl bg-[#102A28] text-[#BEF264] transition";
+        btnM.className = "w-1/2 py-2.5 rounded-xl text-slate-600 transition";
+        mFields.classList.add("hidden");
+        bFields.classList.remove("hidden");
+        passInp.setAttribute("inputmode", "text");
+        passInp.placeholder = "رمز عبور هیئت مدیره را وارد کنید";
+        if (hintEl) hintEl.classList.add("hidden");
+        updateBoardLoginBadge();
+      }
+      passInp.value = "";
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const rawPass = document.getElementById("loginPassword").value.trim();
+      const normalizedPass = toEnglishDigits(rawPass);
+
+      if (loginMode === "board") {
+        const selectedBoardRole = document.getElementById("loginBoardRoleSelect").value;
+        const expectedPass = toEnglishDigits(String(state.boardConfig[selectedBoardRole]?.password || "").trim());
+        if (!expectedPass || normalizedPass !== expectedPass) {
+          alert(`رمز عبور ${getRolePersianTitle(selectedBoardRole)} صحیح نیست.`);
+          return;
+        }
+        session = { role: selectedBoardRole, memberId: null };
+      } else {
+        const mId = Number(document.getElementById("loginMemberSelect").value);
+        const member = state.members.find(m => m.id === mId);
+        const expectedMemberPass = toEnglishDigits(String(member?.password || "").trim());
+        if (!member || normalizedPass !== expectedMemberPass) {
+          alert("رمز عبور این عضو صحیح نیست.");
+          return;
+        }
+        session = { role: "member", memberId: member.id };
+      }
+
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+      setupSessionUI();
+      switchTab("dashboard");
+      syncAllFromCloud(true);
+    }
+
+    let deferredPrompt = window.__deferredPwaPrompt || null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      window.__deferredPwaPrompt = e;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      window.__deferredPwaPrompt = null;
+      const modal = document.getElementById('pwaGuideModal');
+      if (modal) modal.classList.add('hidden');
+      alert('✅ نرم‌افزار تحت وب صندوق کوهیار با موفقیت روی گوشی شما نصب شد!');
+    });
+
+    async function triggerPwaInstall() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        alert('✅ نسخه اپلیکیشن صندوق کوهیار هم‌اکنون روی گوشی شما نصب است.');
+        return;
+      }
+      const promptEvent = deferredPrompt || window.__deferredPwaPrompt;
+      if (promptEvent) {
+        promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredPrompt = null;
+          window.__deferredPwaPrompt = null;
+        }
+        return;
+      }
+      const modal = document.getElementById('pwaGuideModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+      } else {
+        alert('برای نصب مستقیم نرم‌افزار روی گوشی:\n\n• اندروید (Chrome): منوی سه نقطه (⋮) بالا را بزنید و گزینه «Install app» یا «Add to Home screen» را انتخاب کنید.\n\n• آیفون (Safari): دکمه Share (مربع و فلش رو به بالا) را بزنید و «Add to Home Screen» را انتخاب کنید.');
+      }
+    }
+
+    function logout() {
+      session = null;
+      editingReceiptId = null;
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      initLoginUI();
+    }
+
+    function setupSessionUI() {
+      const roleTitle = getRolePersianTitle(session.role);
+      const isBoard = isBoardRole(session.role);
+
+      document.getElementById("roleBadge").textContent = roleTitle;
+
+      const hasAnyBoardPanel = session.role === "ceo" ||
+        hasPermission("checkReceipts") ||
+        hasPermission("syncExcel") ||
+        hasPermission("manageMembers");
+
+      document.getElementById("navSettingsLabel").textContent =
+        session.role === "ceo" ? "مدیریت و دسترسی" :
+        (session.role === "accountant" ? "قبض و اکسل" :
+        (hasAnyBoardPanel ? "پنل هیئت مدیره" : "تغییر رمز"));
+
+      if (isBoard) {
+        document.getElementById("loggedUserSubtitle").textContent = `پنل اختصاصی ${roleTitle} صندوق`;
+      } else {
+        const me = state.members.find(m => m.id === session.memberId);
+        document.getElementById("loggedUserSubtitle").textContent = `خوش آمدید، ${me.name}`;
+      }
+
+      document.getElementById("ceoLotteryControls").classList.toggle("hidden", !hasPermission("runLottery"));
+      document.getElementById("boardExclusiveSection").classList.toggle("hidden", !hasAnyBoardPanel);
+      document.getElementById("ceoAccessControlCard").classList.toggle("hidden", session.role !== "ceo");
+      document.getElementById("boardExcelSection").classList.toggle("hidden", !hasPermission("syncExcel"));
+      document.getElementById("boardReceiptsSection").classList.toggle("hidden", !hasPermission("checkReceipts"));
+      document.getElementById("boardMembersSection").classList.toggle("hidden", !hasPermission("manageMembers"));
+
+      const canPayForOthers = hasPermission("submitReceiptsForOthers");
+      document.getElementById("adminSelectMemberForPayDiv").classList.toggle("hidden", !canPayForOthers);
+      if (canPayForOthers) {
+        document.getElementById("adminPayMemberSelect").innerHTML = state.members.map((m, idx) =>
+          `<option value="${m.id}">${idx + 1}. ${m.name}</option>`
+        ).join("");
+      }
+
+      initTimelineSelectors();
+      generateAutoTrackingCode();
+    }
+
+    // ================= جابه‌جایی در افق ۲۰ ساله (دی ۱۴۰۵ تا آذر ۱۴۲۵ - ۲۴۰ ماه) =================
+    function initTimelineSelectors() {
+      const ySel = document.getElementById("yearSelect");
+      let yearsHtml = "";
+      for (let y = 1405; y <= 1425; y++) {
+        yearsHtml += `<option value="${y}">سال ${y}</option>`;
+      }
+      ySel.innerHTML = yearsHtml;
+      syncSelectorsFromFundMonth();
+    }
+
+    function syncSelectorsFromFundMonth() {
+      const item = getTimelineItem(selectedFundMonth);
+      document.getElementById("yearSelect").value = item.y;
+
+      const mSel = document.getElementById("monthSelect");
+      const monthsInYear = TIMELINE_240.filter(t => t.y === item.y);
+      mSel.innerHTML = monthsInYear.map(t =>
+        `<option value="${t.m}" ${t.m === item.m ? "selected" : ""}>${t.mn} (ماه ${t.m})</option>`
+      ).join("");
+
+      document.getElementById("payPeriodLabel").value = `${item.mn} ${item.y}`;
+    }
+
+    function onYearMonthChange() {
+      const y = Number(document.getElementById("yearSelect").value);
+      const mSel = document.getElementById("monthSelect");
+      const monthsInYear = TIMELINE_240.filter(t => t.y === y);
+      let m = Number(mSel.value);
+      if (!monthsInYear.some(t => t.m === m)) {
+        m = monthsInYear[0].m;
+      }
+      selectedFundMonth = m;
+      syncSelectorsFromFundMonth();
+      autoFillAmount();
+      renderAll();
+      if (currentTab === "payment" || currentTab === "settings") {
+        syncReceiptsFromCloud(true);
+      }
+    }
+
+    function stepTimeline(delta) {
+      const next = selectedFundMonth + delta;
+      if (next >= 1 && next <= 240) {
+        selectedFundMonth = next;
+        syncSelectorsFromFundMonth();
+        autoFillAmount();
+        renderAll();
+      }
+    }
+
+    // ================= قوانین خوش‌حسابی و قرعه‌کشی مطابق بند ۱۴ و ۱۹ اساسنامه =================
+    function getRequiredRepaymentPct(score) {
+      if (score >= 95) return 80;
+      if (score >= 90) return 85;
+      if (score >= 85) return 90;
+      if (score >= 80) return 95;
+      return 100;
+    }
+
+    function isMemberEligible(member) {
+      const reqPct = getRequiredRepaymentPct(member.goodStandingScore);
+      return member.shares >= 3 && member.paymentStatus === "مرتب" && member.prevLoanRepaidPct >= reqPct;
+    }
+
+    function fireCelebrationConfetti() {
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 }, colors: ['#BEF264', '#A7F3D0', '#DDD6FE', '#102A28'] });
+        setTimeout(() => {
+          confetti({ particleCount: 60, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#BEF264', '#DDD6FE'] });
+          confetti({ particleCount: 60, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#BEF264', '#A7F3D0'] });
+        }, 350);
+      }
+    }
+
+    function startAnimatedGroupLottery() {
+      if (!hasPermission("runLottery") || isLotteryAnimating) return;
+
+      const eligibleMembers = state.members.filter(isMemberEligible);
+      const ineligibleMembers = state.members.filter(m => !isMemberEligible(m));
+
+      if (eligibleMembers.length === 0) {
+        alert("هیچ عضو واجد شرایطی برای قرعه‌کشی وجود ندارد.");
+        return;
+      }
+
+      isLotteryAnimating = true;
+      const btn = document.getElementById("runLotteryBtn");
+      const stage = document.getElementById("liveLotteryStage");
+      const shuffleNameEl = document.getElementById("liveShuffleName");
+      const shuffleSubEl = document.getElementById("liveShuffleSub");
+      const banner = document.getElementById("winnerCelebrationBanner");
+
+      btn.disabled = true;
+      btn.classList.add("opacity-50");
+      banner.classList.add("hidden");
+      stage.classList.remove("hidden");
+
+      const shuffled = [...eligibleMembers];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      let cumulativeShares = 0;
+      const rankedList = shuffled.map((member, index) => {
+        const rank = index + 1;
+        cumulativeShares += member.shares;
+
+        let runningCapacity = 0;
+        let assignedMonth = MONTHLY_SCHEDULE[MONTHLY_SCHEDULE.length - 1];
+        for (let m of MONTHLY_SCHEDULE) {
+          runningCapacity += m.capacityShares;
+          if (cumulativeShares <= runningCapacity) {
+            assignedMonth = m;
+            break;
+          }
+        }
+
+        const totalLoan = member.shares * assignedMonth.loanPerShare;
+        const totalFee = Math.round(totalLoan * 0.04);
+        const monthlyInstallment = Math.round((totalLoan + totalFee) / 24);
+
+        return {
+          rank,
+          memberId: member.id,
+          name: member.name,
+          shares: member.shares,
+          eligible: true,
+          payoutMonthTitle: assignedMonth.title,
+          fundMonth: assignedMonth.fundMonth,
+          loanPerShare: assignedMonth.loanPerShare,
+          totalLoan,
+          totalFee,
+          monthlyInstallment
+        };
+      });
+
+      const nonEligibleRows = ineligibleMembers.map(member => ({
+        rank: "-",
+        memberId: member.id,
+        name: member.name,
+        shares: member.shares,
+        eligible: false,
+        payoutMonthTitle: "عدم احراز شرایط",
+        fundMonth: 999,
+        loanPerShare: 0,
+        totalLoan: 0,
+        totalFee: 0,
+        monthlyInstallment: 0
+      }));
+
+      let ticks = 0;
+      const spinInterval = setInterval(() => {
+        const rnd = eligibleMembers[Math.floor(Math.random() * eligibleMembers.length)];
+        shuffleNameEl.textContent = rnd.name;
+        shuffleSubEl.textContent = `در حال قرعه‌کشی بین ${eligibleMembers.length} عضو واجد شرایط...`;
+        ticks++;
+        if (ticks >= 22) {
+          clearInterval(spinInterval);
+          stage.classList.add("hidden");
+          btn.disabled = false;
+          btn.classList.remove("opacity-50");
+          isLotteryAnimating = false;
+
+          state.groupLottery = {
+            executedAt: new Date().toLocaleString("fa-IR"),
+            totalEligible: eligibleMembers.length,
+            results: [...rankedList, ...nonEligibleRows]
+          };
+          saveState();
+          renderAll();
+          fireCelebrationConfetti();
+        }
+      }, 90);
+    }
+
+    function resetGroupLottery() {
+      if (!hasPermission("runLottery") || isLotteryAnimating) return;
+      if (!state.groupLottery) {
+        alert("در حال حاضر قرعه‌کشی فعالی برای بازنشانی وجود ندارد.");
+        return;
+      }
+      if (!confirm("آیا از ریست (بازنشانی) کامل نتایج قرعه‌کشی اطمینان دارید؟ با این کار جدول قرعه‌کشی برای همه اعضا پاک می‌شود و می‌توانید قرعه‌کشی جدید اجرا کنید.")) {
+        return;
+      }
+      state.groupLottery = null;
+      saveState();
+      renderAll();
+      alert("قرعه‌کشی با موفقیت ریست شد.");
+    }
+
+    // ================= رندر داشبورد =================
+    function renderDashboard() {
+      const tInfo = getTimelineItem(selectedFundMonth);
+      const bYear = getBalanceYearItem(tInfo.y);
+      const heroEl = document.getElementById("heroDashboardCard");
+      const lotCardEl = document.getElementById("personalLotteryStatusCard");
+      const gridEl = document.getElementById("timelineMetricsGrid");
+      const statEl = document.getElementById("statuteAndBalanceCard");
+
+      const phaseBadge = tInfo.m <= 27
+        ? "دوره انتظار اولیه (۲۷ ماهه)"
+        : (tInfo.y >= 1419 ? "مرحله خودکفایی کامل (پرداختی نقدی صفر)" : "دوره وام‌دهی و تخفیف سود");
+
+      if (isBoardRole(session.role)) {
+        const roleTitle = getRolePersianTitle(session.role);
+        const totalShares = state.members.reduce((acc, m) => acc + Number(m.shares), 0);
+        const totalNav = totalShares * tInfo.nav;
+        const monthlyCashInflow = totalShares * tInfo.cashFee;
+        const eligibleCount = state.members.filter(isMemberEligible).length;
+        const pendingReceiptsCount = state.receipts.filter(r => r.status === "در انتظار تأیید").length;
+        const canSeeFullStats = hasPermission("viewFundDashboard");
+
+        heroEl.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="px-2.5 py-1 rounded-full bg-[#BEF264] text-[#102A28] text-[10px] font-black">نمای مدیریتی: ${roleTitle}</span>
+            <span class="text-[11px] text-[#A7F3D0] font-bold">${tInfo.mn} ${tInfo.y} (ماه ${tInfo.m} از ۲۴۰)</span>
+          </div>
+          ${canSeeFullStats ? `
+          <div>
+            <div class="text-xs text-slate-300">ارزش کل دارایی صندوق (بر مبنای NAV ماه ${tInfo.m}):</div>
+            <div class="text-2xl font-black text-[#BEF264] mt-1">${formatToman(totalNav)} <span class="text-xs font-normal text-white">تومان</span></div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
+            <div class="bg-white/10 rounded-2xl p-2">
+              <div class="text-[10px] text-[#A7F3D0]">کل سهام فعال</div>
+              <div class="font-extrabold mt-0.5">${totalShares} سهم</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-2">
+              <div class="text-[10px] text-[#A7F3D0]">واجد شرایط</div>
+              <div class="font-extrabold mt-0.5">${eligibleCount} از ${state.members.length}</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-2">
+              <div class="text-[10px] text-[#A7F3D0]">حق عضویت ماه</div>
+              <div class="font-extrabold mt-0.5">${formatToman(monthlyCashInflow)}</div>
+            </div>
+          </div>` : `
+          <div class="bg-white/10 rounded-2xl p-3 text-xs space-y-1">
+            <div class="font-bold text-[#BEF264]">سطح دسترسی فعلی شما:</div>
+            <p class="text-slate-200 leading-relaxed">مشاهده آمار تجمیعی سهام صندوق توسط مدیرعامل محدود شده است. می‌توانید از تب‌های پایین به بخش‌های مجاز خود دسترسی داشته باشید.</p>
+          </div>`}
+        `;
+
+        // خلاصه مجوزهای فعال این عضو هیئت مدیره
+        const activePermsList = session.role === "ceo"
+          ? ["دسترسی کامل به تمام بخش‌های صندوق و تعیین سطوح دسترسی هیئت مدیره"]
+          : PERMISSION_LABELS.filter(p => hasPermission(p.key)).map(p => p.label);
+
+        lotCardEl.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-black text-[#102A28]">دسترسی‌های فعال شما (${roleTitle})</h3>
+            <span class="px-2 py-0.5 rounded-lg bg-[#DDD6FE] text-[#102A28] text-[10px] font-bold">${pendingReceiptsCount} قبض در انتظار بررسی</span>
+          </div>
+          ${activePermsList.length > 0 ? `
+          <ul class="list-disc pr-4 text-[11px] text-slate-700 space-y-1">
+            ${activePermsList.map(txt => `<li>${txt}</li>`).join("")}
+          </ul>` : `<p class="text-xs text-rose-700">در حال حاضر مجوز عملیاتی خاصی برای این نقش فعال نشده است.</p>`}
+        `;
+
+        gridEl.innerHTML = `
+          <div class="clean-card rounded-3xl p-3.5">
+            <div class="text-[11px] text-slate-500">پرداختی نقدی هر سهم (${tInfo.mn} ${tInfo.y})</div>
+            <div class="text-sm font-black text-[#102A28] mt-1">${formatToman(tInfo.cashFee)} تومان</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">اسمی: ${formatToman(tInfo.nomFee)} تومان</div>
+          </div>
+          <div class="clean-card rounded-3xl p-3.5">
+            <div class="text-[11px] text-slate-500">ارزش ذاتی هر سهم (NAV)</div>
+            <div class="text-sm font-black text-emerald-700 mt-1">${formatToman(tInfo.nav)} تومان</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">سقف وام ۱ سهم: ${formatToman(tInfo.loan1)}</div>
+          </div>
+        `;
+      } else {
+        // نمای اختصاصی سهامدار
+        const me = state.members.find(m => m.id === session.memberId);
+        const eligible = isMemberEligible(me);
+        const myCashFee = me.shares * tInfo.cashFee;
+        const myNomFee = me.shares * tInfo.nomFee;
+        const myBankDiscount = myNomFee - myCashFee;
+        const myNav = me.shares * tInfo.nav;
+        const myLot = state.groupLottery ? state.groupLottery.results.find(r => r.memberId === me.id) : null;
+
+        heroEl.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-[#BEF264] text-[#102A28] text-[10px] font-black">کارنامه محرمانه شما</span>
+            <span class="text-[11px] text-[#A7F3D0] font-bold">${tInfo.mn} ${tInfo.y} (ماه ${tInfo.m} از ۲۴۰)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-lg font-black text-white">${me.name}</div>
+              <div class="text-xs text-[#A7F3D0] mt-0.5">تعداد سهام اختصاصی شما: <b>${me.shares} سهم</b></div>
+            </div>
+            <span class="px-3 py-1 rounded-2xl text-xs font-extrabold ${eligible ? "bg-[#A7F3D0] text-[#102A28]" : "bg-rose-200 text-rose-900"}">
+              ${eligible ? "واجد شرایط ✅" : "نیاز به بررسی ⚠️"}
+            </span>
+          </div>
+          <div class="bg-white/10 rounded-2xl p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-200">پرداختی نقدی واقعی شما در ${tInfo.mn} ${tInfo.y}:</span>
+              <span class="font-black text-[#BEF264]">${formatToman(myCashFee)} تومان</span>
+            </div>
+            ${myBankDiscount > 0 ? `
+            <div class="flex justify-between text-[11px]">
+              <span class="text-[#A7F3D0]">تخفیف سود بانکی ۴۰٪ این ماه شما:</span>
+              <span class="font-bold text-[#A7F3D0]">${formatToman(myBankDiscount)} تومان</span>
+            </div>` : ""}
+            <div class="flex justify-between">
+              <span class="text-slate-200">ارزش ذاتی کل سهام شما (NAV):</span>
+              <span class="font-black text-white">${formatToman(myNav)} تومان</span>
+            </div>
+          </div>
+        `;
+
+        if (!myLot) {
+          lotCardEl.innerHTML = `
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-black text-[#102A28]">نوبت وام پکیج شما</h3>
+              <span class="px-2 py-0.5 rounded-lg bg-[#DDD6FE] text-[#102A28] text-[10px] font-bold">${phaseBadge}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              پس از اجرای قرعه‌کشی گروهی توسط مدیرعامل، رتبه نوبت، تاریخ دریافت وام یکجا و مبلغ دقیق وام و قسط ۲۴ ماهه شما فقط در این بخش نمایش داده می‌شود.
+            </p>
+          `;
+        } else if (!myLot.eligible) {
+          lotCardEl.innerHTML = `
+            <h3 class="text-xs font-black text-rose-700">وضعیت در قرعه‌کشی انجام‌شده</h3>
+            <p class="text-xs text-slate-600">به دلیل عدم احراز حدنصاب تسویه یا وضعیت پرداخت، در این نوبت در صف اولویت قرار نگرفته‌اید.</p>
+          `;
+        } else {
+          lotCardEl.innerHTML = `
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-black text-[#102A28]">نتیجه قطعی وام شخصی شما 🎉</h3>
+              <span class="px-2.5 py-1 rounded-xl bg-[#BEF264] text-[#102A28] text-xs font-black">رتبه نوبت ${myLot.rank}</span>
+            </div>
+            <div class="bg-[#F0FDF4] border border-[#86EFAC] rounded-2xl p-3 text-xs space-y-1.5 mt-2">
+              <div class="flex justify-between">
+                <span class="text-slate-600">ماه دریافت وام یکجا:</span>
+                <span class="font-black text-[#102A28]">${myLot.payoutMonthTitle}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">مبلغ کل وام پکیج شما:</span>
+                <span class="font-black text-emerald-700">${formatToman(myLot.totalLoan)} تومان</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-600">قسط ماهانه (۲۴ ماهه با کارمزد ۴٪):</span>
+                <span class="font-black text-[#102A28]">${formatToman(myLot.monthlyInstallment)} تومان</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const reqPct = getRequiredRepaymentPct(me.goodStandingScore);
+        gridEl.innerHTML = `
+          <div class="clean-card rounded-3xl p-3.5">
+            <div class="text-[11px] text-slate-500">امتیاز خوش‌حسابی (بند ۱۴)</div>
+            <div class="text-base font-black text-emerald-700 mt-1">${me.goodStandingScore} از ۱۰۰</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">مجوز وام بعدی: تسویه ${reqPct}٪</div>
+          </div>
+          <div class="clean-card rounded-3xl p-3.5">
+            <div class="text-[11px] text-slate-500">سقف وام ۱ سهم در این ماه</div>
+            <div class="text-sm font-black text-[#102A28] mt-1">${formatToman(tInfo.loan1)} تومان</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">وضعیت حساب: ${me.paymentStatus}</div>
+          </div>
+        `;
+      }
+
+      // کارت خلاصه ترازنامه سال انتخاب‌شده و قوانین اساسنامه
+      statEl.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-black text-[#102A28]">ترازنامه مصوب سال ${tInfo.y} (به ازای هر ۱ سهم)</h3>
+          <span class="px-2 py-0.5 rounded-lg bg-[#A7F3D0] text-[#102A28] text-[10px] font-bold">اساسنامه ۳۸ بندی</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-[11px] bg-slate-50 p-3 rounded-2xl border border-slate-100">
+          <div><span class="text-slate-500">حق عضویت اسمی:</span> <b class="text-[#102A28]">${formatToman(bYear.nomFee)}</b></div>
+          <div><span class="text-slate-500">تخفیف سود بانکی:</span> <b class="text-emerald-700">${formatToman(bYear.bankDisc)}</b></div>
+          <div><span class="text-slate-500">پرداختی نقدی واقعی:</span> <b class="text-[#102A28]">${formatToman(bYear.cashFee)}</b></div>
+          <div><span class="text-slate-500">NAV پایان سال:</span> <b class="text-[#102A28]">${formatToman(bYear.navEnd)}</b></div>
+        </div>
+        <details class="text-[11px] text-slate-600">
+          <summary class="font-extrabold text-[#102A28] cursor-pointer py-1">📜 مشاهده خلاصه مفاد کلیدی اساسنامه کوهیار</summary>
+          <ul class="list-disc pr-4 space-y-1 mt-1.5 leading-relaxed">
+            <li><b>دوره فعالیت:</b> ۲۰ سال (۲۴۰ ماه) از دی ۱۴۰۵ تا پایان آذر ۱۴۲۵ با سود بانکی ۲/۶٪ ماهانه و کارمزد وام ۴٪ (بازپرداخت ۲۴ ماهه).</li>
+            <li><b>دوره انتظار و وام‌دهی:</b> ۲۷ ماه دوره انتظار (دی ۱۴۰۵ تا اسفند ۱۴۰۷) و آغاز قرعه‌کشی وام از فروردین ۱۴۰۸ (ماه ۲۸).</li>
+            <li><b>سپر نقدینگی:</b> ۳۰٪ در سال ۱۴۰۸، افزایش خطی به ۵۰٪ در سال ۱۴۰۹ و حداقل ۵۰٪ از سال ۱۴۱۰ به بعد (سقف ۸ سهم/ماه).</li>
+            <li><b>خودکفایی تدریجی:</b> از سال ۱۴۱۰ تخصیص ۴۰٪ سود بانکی به عنوان تخفیف حق عضویت و از سال ۱۴۱۹ صفر شدن پرداخت نقدی اعضا.</li>
+            <li><b>تشویقی خوش‌حسابی (بند ۱۴):</b> پرداخت در روز ۱ تا ۵ هر ماه؛ امتیاز ۹۵ تا ۱۰۰ مجاز به دریافت وام جدید پس از ۸۰٪ تسویه (۱۹ قسط).</li>
+          </ul>
+        </details>
+      `;
+
+      // کارت شفافیت وضعیت کلی صندوق
+      const totalSharesAll = state.members.reduce((acc, m) => acc + Number(m.shares || 0), 0);
+      const scaleFactor = totalSharesAll / 102;
+      const approvedReceiptsSum = state.receipts
+        .filter(r => r.status === "تأیید شده")
+        .reduce((acc, r) => acc + Number(r.amount || 0), 0);
+
+      const fundCashBalance = Math.round(bYear.cashEnd * scaleFactor);
+      const fundTotalLoansPaid = Math.round(bYear.totLoans * scaleFactor);
+      const fundTotalValue = Math.round(totalSharesAll * tInfo.nav);
+
+      const transEl = document.getElementById("fundTransparencyCard");
+      if (transEl) {
+        transEl.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="text-base">📊</span>
+              <h3 class="text-xs font-black text-[#102A28]">تراز شفافیت و وضعیت کل صندوق کوهیار</h3>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg bg-[#102A28] text-[#BEF264] text-[10px] font-bold">گزارش عمومی اعضا</span>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            وضعیت مالی تجمیعی صندوق در <b>${tInfo.mn} ${tInfo.y} (سال ${tInfo.y})</b> جهت شفافیت کامل و اطلاع همه سهامداران:
+          </p>
+          <div class="grid grid-cols-1 gap-2 text-xs">
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-[#A7F3D0]/60 flex items-center justify-center text-sm">💵</span>
+                <div>
+                  <div class="font-extrabold text-[#102A28]">موجودی نقد و سپرده صندوق</div>
+                  <div class="text-[10px] text-slate-500">تراز نقدینگی پایان دوره ${tInfo.y}</div>
+                </div>
+              </div>
+              <div class="font-black text-emerald-700 text-sm">${formatToman(fundCashBalance)} <span class="text-[10px] font-normal text-slate-500">تومان</span></div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-[#DDD6FE]/70 flex items-center justify-center text-sm">🤝</span>
+                <div>
+                  <div class="font-extrabold text-[#102A28]">مجموع وام‌های پرداختی</div>
+                  <div class="text-[10px] text-slate-500">تسهیلات اعطایی دوره ${tInfo.y}</div>
+                </div>
+              </div>
+              <div class="font-black text-indigo-800 text-sm">${formatToman(fundTotalLoansPaid)} <span class="text-[10px] font-normal text-slate-500">تومان</span></div>
+            </div>
+
+            <div class="bg-[#102A28] text-white rounded-2xl p-3.5 flex items-center justify-between shadow-sm">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-sm">🏛️</span>
+                <div>
+                  <div class="font-extrabold text-[#BEF264]">ارزش کل دارایی صندوق</div>
+                  <div class="text-[10px] text-slate-300">بر مبنای ارزش ذاتی (NAV) در ${tInfo.mn} ${tInfo.y}</div>
+                </div>
+              </div>
+              <div class="font-black text-[#BEF264] text-sm">${formatToman(fundTotalValue)} <span class="text-[10px] font-normal text-slate-200">تومان</span></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-200/70">
+            <span>مجموع واریزی‌های تأییدشده در دفتر ثبت:</span>
+            <b class="text-[#102A28]">${formatToman(approvedReceiptsSum)} تومان</b>
+          </div>
+        `;
+      }
+    }
+
+    // ================= ثبت فیش با تولید خودکار شماره پیگیری =================
+    function generateAutoTrackingCode() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const seq = String(state.receipts.length + 1).padStart(3, "0");
+      const code = `KHY-${String(selectedFundMonth).padStart(3, "0")}-${seq}-${rand}`;
+      const el = document.getElementById("payRef");
+      if (el) el.value = code;
+    }
+
+    function getActivePaymentMember() {
+      if (hasPermission("submitReceiptsForOthers")) {
+        const id = Number(document.getElementById("adminPayMemberSelect").value || 1);
+        return state.members.find(m => m.id === id) || state.members[0];
+      }
+      if (session.memberId) {
+        return state.members.find(m => m.id === session.memberId) || state.members[0];
+      }
+      return state.members[0];
+    }
+
+    function autoFillAmount() {
+      const m = getActivePaymentMember();
+      if (!m) return;
+      const tInfo = getTimelineItem(selectedFundMonth);
+      const monthlyCashFee = m.shares * tInfo.cashFee;
+      const lot = state.groupLottery ? state.groupLottery.results.find(r => r.memberId === m.id) : null;
+      const installment = lot && lot.eligible ? lot.monthlyInstallment : 0;
+      const type = document.getElementById("payType").value;
+
+      let amount = monthlyCashFee;
+      if (type === "قسط وام") amount = installment || monthlyCashFee;
+      if (type === "حق عضویت + قسط وام") amount = monthlyCashFee + installment;
+      document.getElementById("payAmount").value = amount;
+    }
+
+    function previewReceiptImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgObj = new Image();
+        imgObj.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 700;
+          const scale = Math.min(1, maxW / imgObj.width);
+          canvas.width = imgObj.width * scale;
+          canvas.height = imgObj.height * scale;
+          canvas.getContext("2d").drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+          uploadedReceiptDataUrl = canvas.toDataURL("image/jpeg", 0.72);
+          const preview = document.getElementById("receiptPreview");
+          preview.src = uploadedReceiptDataUrl;
+          preview.classList.remove("hidden");
+        };
+        imgObj.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startEditReceipt(id) {
+      const rec = state.receipts.find(r => r.id === id);
+      if (!rec) return;
+      const canModify = hasPermission("checkReceipts") || rec.memberId === session.memberId;
+      if (!canModify) return;
+
+      editingReceiptId = rec.id;
+      selectedFundMonth = rec.fundMonth || selectedFundMonth;
+      syncSelectorsFromFundMonth();
+
+      if (hasPermission("submitReceiptsForOthers")) {
+        document.getElementById("adminPayMemberSelect").value = rec.memberId;
+      }
+      document.getElementById("payType").value = rec.type;
+      document.getElementById("payAmount").value = rec.amount;
+      document.getElementById("payRef").value = rec.trackingCode;
+      document.getElementById("payNote").value = rec.note || "";
+
+      const parts = String(rec.createdAt || "").split("/");
+      if (parts.length === 3 && !isNaN(Number(parts[2]))) {
+        document.getElementById("payDayOfMonth").value = Number(parts[2]);
+      }
+
+      uploadedReceiptDataUrl = rec.image || "";
+      const preview = document.getElementById("receiptPreview");
+      if (uploadedReceiptDataUrl) {
+        preview.src = uploadedReceiptDataUrl;
+        preview.classList.remove("hidden");
+      } else {
+        preview.classList.add("hidden");
+      }
+
+      document.getElementById("editingReceiptBanner").classList.remove("hidden");
+      document.getElementById("editingReceiptCodeText").textContent = `کد پیگیری: ${rec.trackingCode} — اطلاعات را اصلاح و دوباره ارسال کنید`;
+      document.getElementById("receiptSubmitBtn").textContent = "ذخیره تغییرات و باز ارسال فیش";
+      document.getElementById("view-payment").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function cancelEditReceipt() {
+      editingReceiptId = null;
+      document.getElementById("editingReceiptBanner").classList.add("hidden");
+      document.getElementById("receiptSubmitBtn").textContent = "ثبت فیش و صدور رسید سیستمی";
+      document.getElementById("payNote").value = "";
+      document.getElementById("payImage").value = "";
+      document.getElementById("receiptPreview").classList.add("hidden");
+      uploadedReceiptDataUrl = "";
+      generateAutoTrackingCode();
+      autoFillAmount();
+    }
+
+    function withdrawReceipt(id) {
+      const idx = state.receipts.findIndex(r => r.id === id);
+      if (idx === -1) return;
+      const rec = state.receipts[idx];
+      const canModify = hasPermission("checkReceipts") || rec.memberId === session.memberId;
+      if (!canModify) return;
+      if (!confirm(`آیا از بازگرداندن (حذف) فیش با کد پیگیری ${rec.trackingCode} به مبلغ ${formatToman(rec.amount)} تومان اطمینان دارید؟`)) {
+        return;
+      }
+      if (editingReceiptId === id) {
+        cancelEditReceipt();
+      }
+      state.receipts.splice(idx, 1);
+      saveState();
+      renderAll();
+      deleteReceiptFromCloud(rec).then(() => syncReceiptsFromCloud(true));
+      alert("فیش مورد نظر با موفقیت بازگردانده و حذف شد.");
+    }
+
+    async function submitReceipt(e) {
+      e.preventDefault();
+      if (isBoardRole(session.role) && !hasPermission("submitReceiptsForOthers") && editingReceiptId === null) {
+        alert("ثبت فیش جدید از طرف اعضا برای نقش فعلی شما غیرفعال است. در صورت نیاز مدیرعامل می‌تواند این مجوز را فعال کند.");
+        return;
+      }
+
+      const submitBtn = document.getElementById("receiptSubmitBtn");
+      const prevBtnText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ در حال ارسال به سرور ابری...";
+      }
+
+      try {
+        const m = getActivePaymentMember();
+        const tInfo = getTimelineItem(selectedFundMonth);
+        const day = Number(document.getElementById("payDayOfMonth").value || 3);
+        const payScore = day <= 5 ? 100 : Math.max(0, 100 - (day - 5) * 10);
+        const persianDate = `${tInfo.y}/${String(Math.floor(((tInfo.m + 8) % 12) + 1)).padStart(2,'0')}/${String(day).padStart(2,'0')}`;
+        const autoApprove = hasPermission("checkReceipts");
+
+        if (editingReceiptId !== null) {
+          const existing = state.receipts.find(r => r.id === editingReceiptId);
+          if (existing) {
+            existing.memberId = m.id;
+            existing.memberName = m.name;
+            existing.periodLabel = `${tInfo.mn} ${tInfo.y}`;
+            existing.fundMonth = tInfo.m;
+            existing.type = document.getElementById("payType").value;
+            existing.amount = Number(document.getElementById("payAmount").value);
+            existing.note = document.getElementById("payNote").value.trim();
+            existing.image = uploadedReceiptDataUrl;
+            existing.createdAt = persianDate;
+            existing.score = payScore;
+            existing.status = autoApprove ? "تأیید شده" : "در انتظار تأیید";
+
+            const updatedCode = existing.trackingCode;
+            const cloudUpdated = await updateReceiptInCloud(existing);
+            saveState();
+            cancelEditReceipt();
+            renderAll();
+            if (cloudUpdated) await syncReceiptsFromCloud(true);
+            alert(cloudUpdated
+              ? `✅ فیش با کد پیگیری ${updatedCode} ویرایش و در سرور ابری برای هیئت مدیره بروزرسانی شد.`
+              : `⚠️ فیش با کد پیگیری ${updatedCode} در دستگاه ذخیره شد اما ارتباط با سرور ابری برقرار نشد.`
+            );
+            return;
+          }
+        }
+
+        const rec = {
+          id: Date.now(),
+          trackingCode: document.getElementById("payRef").value,
+          memberId: m.id,
+          memberName: m.name,
+          periodLabel: `${tInfo.mn} ${tInfo.y}`,
+          fundMonth: tInfo.m,
+          type: document.getElementById("payType").value,
+          amount: Number(document.getElementById("payAmount").value),
+          note: document.getElementById("payNote").value.trim(),
+          image: uploadedReceiptDataUrl,
+          createdAt: persianDate,
+          score: payScore,
+          status: autoApprove ? "تأیید شده" : "در انتظار تأیید"
+        };
+
+        const cloudRes = await insertReceiptToCloud(rec);
+        const finalRec = (cloudRes.ok && cloudRes.record) ? cloudRes.record : rec;
+        state.receipts.unshift(finalRec);
+        saveState();
+
+        document.getElementById("payNote").value = "";
+        document.getElementById("payImage").value = "";
+        document.getElementById("receiptPreview").classList.add("hidden");
+        uploadedReceiptDataUrl = "";
+        generateAutoTrackingCode();
+
+        renderAll();
+        if (cloudRes.ok) {
+          await syncReceiptsFromCloud(true);
+          alert(`✅ فیش با کد پیگیری ${finalRec.trackingCode} ثبت شد و هم‌اکنون در پنل هیئت مدیره قابل مشاهده است (امتیاز خوش‌حسابی: ${payScore}).`);
+        } else {
+          alert(`⚠️ فیش با کد پیگیری ${finalRec.trackingCode} فعلاً در حافظه گوشی ذخیره شد اما ارسال ابری ناموفق بود (کد خطا: ${cloudRes.status || "شبکه"}). لطفاً جدول receipts و دسترسی‌های SQL را در Supabase بررسی کنید.`);
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = editingReceiptId !== null ? "ذخیره تغییرات و باز ارسال فیش" : "ثبت فیش و صدور رسید سیستمی";
+        }
+      }
+    }
+
+    function renderPaymentTab() {
+      const m = getActivePaymentMember();
+      const tInfo = getTimelineItem(selectedFundMonth);
+      const monthlyCashFee = m.shares * tInfo.cashFee;
+      const canSeeAllReceipts = hasPermission("checkReceipts");
+      const canSubmitForOthers = hasPermission("submitReceiptsForOthers");
+
+      // نمایش یا مخفی‌سازی فرم ثبت فیش برای نقش‌های هیئت مدیره که مجوز ثبت ندارند
+      const formEl = document.getElementById("receiptForm");
+      if (isBoardRole(session.role) && !canSubmitForOthers && editingReceiptId === null) {
+        formEl.classList.add("hidden");
+        document.getElementById("paymentInfoBox").innerHTML = `
+          <div class="text-slate-700 leading-relaxed">
+            <b>حالت بررسی قبض‌ها (${getRolePersianTitle(session.role)}):</b> در این بخش می‌توانید تمام قبض‌ها و فیش‌های پرداختی اعضا را چک کنید. (ثبت فیش جدید از طرف اعضا توسط مدیرعامل محدود شده است).
+          </div>
+        `;
+      } else {
+        formEl.classList.remove("hidden");
+        document.getElementById("paymentInfoBox").innerHTML = `
+          <div class="flex justify-between">
+            <span class="text-slate-500">عضو پرداخت‌کننده:</span>
+            <span class="font-extrabold text-[#102A28]">${m.name}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">حق عضویت نقدی (${tInfo.mn} ${tInfo.y}):</span>
+            <span class="font-extrabold text-emerald-700">${formatToman(monthlyCashFee)} تومان</span>
+          </div>
+        `;
+        if (!document.getElementById("payAmount").value && editingReceiptId === null) autoFillAmount();
+      }
+
+      const visibleReceipts = canSeeAllReceipts
+        ? state.receipts
+        : state.receipts.filter(r => r.memberId === session.memberId);
+
+      const listEl = document.getElementById("receiptsHistoryList");
+      if (visibleReceipts.length === 0) {
+        listEl.innerHTML = `<p class="text-slate-400 text-center py-3">هنوز فیشی ثبت نشده است.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = visibleReceipts.slice(0, 60).map(r => {
+        const canModify = canSeeAllReceipts || (r.memberId === session.memberId && r.status !== "تأیید شده");
+        return `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="font-extrabold text-[#102A28]">${canSeeAllReceipts ? r.memberName + " — " : ""}${r.type}</div>
+              <div class="text-xs font-black text-emerald-700">${formatToman(r.amount)} تومان <span class="text-[10px] font-normal text-slate-500">(${r.periodLabel})</span></div>
+              <div class="text-[10px] text-slate-500">کد پیگیری: <b>${r.trackingCode}</b> | تاریخ: ${r.createdAt}</div>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${
+                r.status === "تأیید شده" ? "bg-[#A7F3D0] text-[#102A28]" :
+                r.status === "رد شده" ? "bg-rose-100 text-rose-800" :
+                "bg-[#DDD6FE] text-[#102A28]"
+              }">${r.status}</span>
+              ${r.image ? `<button onclick="openImageModal('${r.image}')" class="text-[10px] text-sky-700 font-bold underline">مشاهده فیش</button>` : ""}
+            </div>
+          </div>
+          ${canSeeAllReceipts ? `
+          <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-slate-200/80">
+            <div class="flex items-center gap-1.5">
+              <button onclick="updateReceiptStatus(${r.id}, 'تأیید شده')" class="px-2.5 py-1 rounded-lg bg-[#102A28] text-[#BEF264] text-[10px] font-extrabold">✓ تأیید قبض</button>
+              <button onclick="updateReceiptStatus(${r.id}, 'رد شده')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-[10px] font-extrabold">✕ رد قبض</button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="startEditReceipt(${r.id})" class="px-2 py-1 rounded-lg bg-[#DDD6FE]/70 text-[#102A28] text-[10px] font-bold">✏️</button>
+              <button onclick="withdrawReceipt(${r.id})" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">🗑️</button>
+            </div>
+          </div>` : (canModify ? `
+          <div class="flex items-center justify-end gap-1.5 pt-1.5 border-t border-slate-200/80">
+            <button onclick="startEditReceipt(${r.id})" class="px-2.5 py-1 rounded-lg bg-[#DDD6FE]/70 text-[#102A28] text-[10px] font-extrabold hover:bg-[#DDD6FE]">
+              ✏️ ویرایش و باز ارسال
+            </button>
+            <button onclick="withdrawReceipt(${r.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-extrabold hover:bg-rose-100">
+              ↩️ بازگرداندن (حذف)
+            </button>
+          </div>` : "")}
+        </div>
+      `}).join("");
+    }
+
+    // ================= رندر قرعه‌کشی =================
+    function renderLotteryTab() {
+      const eligibleCount = state.members.filter(isMemberEligible).length;
+      document.getElementById("eligibleCountBadge").textContent = `${eligibleCount} عضو واجد شرایط`;
+      const resetBtn = document.getElementById("resetLotteryBtn");
+      if (resetBtn) {
+        resetBtn.classList.toggle("hidden", !state.groupLottery);
+      }
+
+      const listEl = document.getElementById("groupLotteryResultsList");
+      const timeEl = document.getElementById("lotteryTimestamp");
+      const shareBar = document.getElementById("captureShareBar");
+      const banner = document.getElementById("winnerCelebrationBanner");
+      const bannerText = document.getElementById("winnerCelebrationText");
+
+      if (!state.groupLottery) {
+        timeEl.textContent = "هنوز قرعه‌کشی گروهی اجرا نشده است.";
+        shareBar.classList.add("hidden");
+        banner.classList.add("hidden");
+        listEl.innerHTML = `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center text-xs text-slate-500">
+            پس از اجرای قرعه‌کشی توسط مدیرعامل، ترتیب نوبت‌ها و ماه دریافت وام کل اعضا در این جدول نمایش داده می‌شود.
+          </div>
+        `;
+        return;
+      }
+
+      timeEl.textContent = `زمان اجرا: ${state.groupLottery.executedAt}`;
+      shareBar.classList.remove("hidden");
+      banner.classList.remove("hidden");
+
+      const top3 = state.groupLottery.results.filter(r => r.eligible).slice(0, 3).map(r => r.name).join("، ");
+      bannerText.innerHTML = `قرعه‌کشی پکیج یکجای سهام با موفقیت انجام شد! نفرات اول تا سوم اولویت دریافت وام: <b>${top3}</b>. برای اشتراک‌گذاری جدول در گروه خانوادگی از دکمه «ذخیره عکس از کل اسامی» استفاده کنید.`;
+
+      listEl.innerHTML = state.groupLottery.results.map((r, idx) => {
+        if (!r.eligible) {
+          return `
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center justify-between text-xs opacity-70">
+              <span class="font-bold text-slate-600">${r.name}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-[10px] font-bold">عدم احراز شرایط</span>
+            </div>
+          `;
+        }
+
+        const isMe = session.role === "member" && r.memberId === session.memberId;
+        const medal = r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : r.rank;
+        return `
+          <div style="animation-delay: ${idx * 45}ms" class="winner-pop rounded-2xl p-3 border ${isMe ? "bg-[#F0FDF4] border-[#84CC16] ring-1 ring-[#84CC16]" : "bg-slate-50 border-slate-200"} flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-[#102A28] text-[#BEF264] font-black text-xs flex items-center justify-center shrink-0">
+                ${medal}
+              </span>
+              <div>
+                <div class="text-xs font-black text-[#102A28]">${r.name} ${isMe ? "(شما)" : ""}</div>
+                ${isMe
+                  ? `<div class="text-[10px] text-emerald-700 font-bold">وام اختصاصی شما: ${formatToman(r.totalLoan)} تومان</div>`
+                  : `<div class="text-[10px] text-slate-400">نوبت ${r.rank} در صف اولویت</div>`}
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-[#DDD6FE] text-[#102A28] text-[10px] font-extrabold shrink-0">
+              ${r.payoutMonthTitle}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function captureLotterySnapshot() {
+      const target = document.getElementById("lotteryPrintableArea");
+      html2canvas(target, { scale: 2, backgroundColor: "#FFFFFF" }).then(canvas => {
+        const link = document.createElement("a");
+        link.download = `Kouhyar_Lottery_${new Date().toISOString().slice(0, 10)}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+
+    // ================= تغییر رمز عبور و پنل هیئت مدیره (مدیریت سطوح دسترسی توسط مدیرعامل) =================
+    function changeOwnPassword(e) {
+      e.preventDefault();
+      const oldP = toEnglishDigits(document.getElementById("oldPassInput").value.trim());
+      const newP = toEnglishDigits(document.getElementById("newPassInput").value.trim());
+      const confP = toEnglishDigits(document.getElementById("confirmPassInput").value.trim());
+
+      if (newP !== confP) {
+        alert("رمز عبور جدید و تکرار آن یکسان نیستند.");
+        return;
+      }
+
+      if (isBoardRole(session.role)) {
+        const curPass = toEnglishDigits(String(state.boardConfig[session.role]?.password || ""));
+        if (oldP !== curPass) {
+          alert(`رمز عبور فعلی ${getRolePersianTitle(session.role)} اشتباه است.`);
+          return;
+        }
+        state.boardConfig[session.role].password = newP;
+      } else {
+        const me = state.members.find(m => m.id === session.memberId);
+        if (oldP !== toEnglishDigits(String(me.password))) {
+          alert("رمز عبور فعلی شما اشتباه است.");
+          return;
+        }
+        me.password = newP;
+      }
+
+      saveState();
+      document.getElementById("oldPassInput").value = "";
+      document.getElementById("newPassInput").value = "";
+      document.getElementById("confirmPassInput").value = "";
+      alert("رمز عبور شما با موفقیت تغییر یافت و ذخیره شد.");
+    }
+
+    function toggleBoardRolePermission(roleKey, permKey) {
+      if (session.role !== "ceo") return;
+      if (!state.boardConfig[roleKey] || !state.boardConfig[roleKey].permissions) return;
+      state.boardConfig[roleKey].permissions[permKey] = !state.boardConfig[roleKey].permissions[permKey];
+      saveState();
+      renderAll();
+    }
+
+    function resetBoardPermissionsToDefault() {
+      if (session.role !== "ceo") return;
+      if (!confirm("آیا از بازنشانی سطوح دسترسی و رمزهای عبور هیئت مدیره (مدیرعامل: admin، عضو اصلی: 202، حسابدار: 303) به تنظیمات پیش‌فرض اطمینان دارید؟")) {
+        return;
+      }
+      state.boardConfig = JSON.parse(JSON.stringify(DEFAULT_BOARD_CONFIG));
+      state.ceoPassword = DEFAULT_BOARD_CONFIG.ceo.password;
+      saveState();
+      renderAll();
+      alert("سطوح دسترسی و رمزهای هیئت مدیره با موفقیت به حالت پیش‌فرض بازنشانی شد.");
+    }
+
+    function factoryResetAppToDefault() {
+      if (session.role !== "ceo") return;
+      if (!confirm("⚠️ هشدار مهم: با این کار تمام تغییرات دستی، قبض‌های جدید ثبت‌شده، نتایج قرعه‌کشی و تغییرات سهام/رمزها پاک شده و نرم‌افزار دقیقاً به تنظیمات اولیه برمی‌گردد. آیا ادامه می‌دهید؟")) {
+        return;
+      }
+      if (!confirm("تأیید نهایی: مطمئن هستید که می‌خواهید تمام داده‌ها پاک و به تنظیمات اولیه نرم‌افزار بازنشانی شوند؟")) {
+        return;
+      }
+
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem("kouhyar_fund_state_v7_asasnameh");
+      } catch (e) {}
+
+      editingReceiptId = null;
+      uploadedReceiptDataUrl = "";
+      selectedFundMonth = 1;
+
+      state = ensureBoardConfig({
+        ceoPassword: "admin",
+        boardConfig: JSON.parse(JSON.stringify(DEFAULT_BOARD_CONFIG)),
+        members: JSON.parse(JSON.stringify(INITIAL_MEMBERS)),
+        receipts: buildSeedReceipts(),
+        groupLottery: null
+      });
+
+      saveState();
+      syncGlobalMemberState();
+      setupSessionUI();
+      renderAll();
+      alert("✅ نرم‌افزار با موفقیت پاک‌سازی و به تنظیمات اولیه کارخانه بازنشانی شد.");
+    }
+
+    function updateBoardRolePasswordByCeo(roleKey, newPass) {
+      if (session.role !== "ceo") return;
+      const clean = newPass.trim();
+      if (clean.length < 3) {
+        alert("رمز عبور باید حداقل ۳ کاراکتر باشد.");
+        renderAll();
+        return;
+      }
+      state.boardConfig[roleKey].password = clean;
+      saveState();
+    }
+
+    async function updateReceiptStatus(id, newStatus) {
+      if (!hasPermission("checkReceipts")) return;
+      const rec = state.receipts.find(r => r.id === id);
+      if (rec) {
+        rec.status = newStatus;
+        saveState();
+        renderAll();
+        const ok = await updateReceiptInCloud(rec);
+        if (ok) {
+          syncReceiptsFromCloud(true);
+        } else {
+          alert("⚠️ وضعیت در این دستگاه تغییر کرد اما ثبت در سرور ابری با خطا مواجه شد.");
+        }
+      }
+    }
+
+    function toggleMemberPaymentStatus(memberId) {
+      if (!hasPermission("manageMembers")) return;
+      const m = state.members.find(x => x.id === memberId);
+      if (m) {
+        m.paymentStatus = m.paymentStatus === "مرتب" ? "معوق" : "مرتب";
+        saveState();
+        renderAll();
+      }
+    }
+
+    function syncGlobalMemberState(removedMemberId = null) {
+      // همگام‌سازی لیست انتخاب اعضای پرداختی
+      const paySel = document.getElementById("adminPayMemberSelect");
+      if (paySel) {
+        const prevVal = paySel.value;
+        paySel.innerHTML = state.members.map((m, idx) =>
+          `<option value="${m.id}">${idx + 1}. ${m.name}</option>`
+        ).join("");
+        if (state.members.some(m => String(m.id) === String(prevVal))) {
+          paySel.value = prevVal;
+        }
+      }
+
+      // همگام‌سازی نتایج قرعه‌کشی در صورت وجود (حذف عضو حذف‌شده یا بروزرسانی سهام و مبالغ وام)
+      if (state.groupLottery && Array.isArray(state.groupLottery.results)) {
+        if (removedMemberId !== null) {
+          state.groupLottery.results = state.groupLottery.results.filter(r => r.memberId !== removedMemberId);
+        }
+        // بروزرسانی سهام و مبلغ وام بر اساس سهام فعلی اعضا
+        state.groupLottery.results = state.groupLottery.results.map(r => {
+          const mem = state.members.find(m => m.id === r.memberId);
+          if (!mem) return r;
+          const updatedShares = Number(mem.shares || 0);
+          const updatedTotalLoan = updatedShares * Number(r.loanPerShare || 0);
+          const updatedTotalFee = Math.round(updatedTotalLoan * 0.04);
+          const updatedInstallment = Math.round((updatedTotalLoan + updatedTotalFee) / 24);
+          return {
+            ...r,
+            name: mem.name,
+            shares: updatedShares,
+            totalLoan: updatedTotalLoan,
+            totalFee: updatedTotalFee,
+            monthlyInstallment: updatedInstallment
+          };
+        });
+        state.groupLottery.totalEligible = state.members.filter(isMemberEligible).length;
+      }
+
+      // بروزرسانی صفحه ورود در پس‌زمینه
+      initLoginUI();
+    }
+
+    function addNewMemberByCeo(e) {
+      e.preventDefault();
+      if (!hasPermission("manageMembers")) return;
+      const nameInput = document.getElementById("newMemberNameInput");
+      const sharesInput = document.getElementById("newMemberSharesInput");
+      const passInput = document.getElementById("newMemberPassInput");
+
+      const name = nameInput.value.trim();
+      const shares = Number(sharesInput.value);
+      const password = toEnglishDigits(passInput.value.trim());
+
+      if (!name || shares < 1 || password.length < 3) {
+        alert("لطفاً نام معتبر، حداقل ۱ سهم و رمز عبور حداقل ۳ کاراکتری وارد کنید.");
+        return;
+      }
+      if (state.members.some(m => m.name === name)) {
+        alert("عضوی با این نام قبلاً در صندوق ثبت شده است.");
+        return;
+      }
+
+      const nextId = state.members.reduce((maxId, m) => Math.max(maxId, Number(m.id || 0)), 0) + 1;
+      state.members.push({
+        id: nextId,
+        name: name,
+        shares: shares,
+        paymentStatus: "مرتب",
+        prevLoanRepaidPct: 100,
+        goodStandingScore: 100,
+        password: password
+      });
+
+      nameInput.value = "";
+      sharesInput.value = "4";
+      passInput.value = "";
+
+      syncGlobalMemberState();
+      saveState();
+      renderAll();
+      alert(`✅ عضو جدید «${name}» با ${shares} سهم به صندوق اضافه شد و در کل نرم‌افزار اعمال گردید.`);
+    }
+
+    function deleteMemberByCeo(memberId) {
+      if (!hasPermission("manageMembers")) return;
+      const idx = state.members.findIndex(x => x.id === memberId);
+      if (idx === -1) return;
+      const target = state.members[idx];
+      if (state.members.length <= 1) {
+        alert("حداقل یک عضو باید در صندوق باقی بماند.");
+        return;
+      }
+      if (!confirm(`آیا از حذف کامل «${target.name}» (${target.shares} سهم) از لیست اعضای صندوق اطمینان دارید؟ این تغییر در کل نرم‌افزار اعمال می‌شود.`)) {
+        return;
+      }
+      state.members.splice(idx, 1);
+      syncGlobalMemberState(memberId);
+      saveState();
+      renderAll();
+    }
+
+    function adjustMemberShares(memberId, delta) {
+      if (!hasPermission("manageMembers")) return;
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      const nextVal = Math.max(0, Number(m.shares || 0) + delta);
+      m.shares = nextVal;
+      syncGlobalMemberState();
+      saveState();
+      renderAll();
+    }
+
+    function updateMemberShares(memberId, newShares) {
+      if (!hasPermission("manageMembers")) return;
+      const m = state.members.find(x => x.id === memberId);
+      const val = Number(newShares);
+      if (m && !isNaN(val) && val >= 0) {
+        m.shares = val;
+        syncGlobalMemberState();
+        saveState();
+        renderAll();
+      }
+    }
+
+    function updateMemberPassByCeo(memberId, newPass) {
+      if (!hasPermission("manageMembers")) return;
+      const m = state.members.find(x => x.id === memberId);
+      const clean = toEnglishDigits(newPass.trim());
+      if (m && clean.length >= 3) {
+        m.password = clean;
+        saveState();
+      }
+    }
+
+    function renderSettingsAndCeoTab() {
+      // ۱. رندر ماتریس سطوح دسترسی هیئت مدیره (فقط برای مدیرعامل)
+      if (session.role === "ceo") {
+        const matrixEl = document.getElementById("boardPermissionsMatrix");
+        const editableRoles = [
+          { key: "board_member", icon: "🏛️", title: "عضو اصلی هیئت مدیره", badgeColor: "bg-[#DDD6FE]" },
+          { key: "accountant", icon: "📊", title: "حسابدار صندوق", badgeColor: "bg-[#A7F3D0]" }
+        ];
+
+        matrixEl.innerHTML = editableRoles.map(rObj => {
+          const cfg = state.boardConfig[rObj.key];
+          return `
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 space-y-2.5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-base">${rObj.icon}</span>
+                  <span class="font-black text-[#102A28]">${rObj.title}</span>
+                </div>
+                <div class="flex items-center gap-1 text-[11px]">
+                  <span class="text-slate-500">رمز ورود:</span>
+                  <input type="text" value="${cfg.password}" onchange="updateBoardRolePasswordByCeo('${rObj.key}', this.value)" class="w-16 bg-slate-50 border border-slate-300 rounded-lg px-1.5 py-1 font-extrabold text-center text-[#102A28]" />
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                ${PERMISSION_LABELS.map(p => {
+                  const isChecked = Boolean(cfg.permissions[p.key]);
+                  return `
+                    <label class="flex items-center justify-between gap-2 p-2 rounded-xl border ${isChecked ? "bg-[#F0FDF4] border-[#86EFAC]" : "bg-slate-50 border-slate-200"} cursor-pointer">
+                      <span class="text-[11px] font-bold text-[#102A28]">${p.label}</span>
+                      <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleBoardRolePermission('${rObj.key}', '${p.key}')" class="w-4 h-4 accent-[#102A28] rounded cursor-pointer shrink-0" />
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // ۲. رندر بخش بررسی قبض‌ها (برای مدیرعامل و نقش‌هایی که مجوز checkReceipts دارند مثل حسابدار)
+      if (hasPermission("checkReceipts")) {
+        const badgeEl = document.getElementById("receiptsSectionRoleBadge");
+        if (badgeEl) badgeEl.textContent = getRolePersianTitle(session.role);
+
+        const recEl = document.getElementById("ceoReceiptsList");
+        const pendingOrRecent = state.receipts.slice(0, 100);
+        if (pendingOrRecent.length === 0) {
+          recEl.innerHTML = `<p class="text-slate-400 text-center py-2">قبضی برای بررسی وجود ندارد.</p>`;
+        } else {
+          recEl.innerHTML = pendingOrRecent.map(r => `
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
+              <div class="flex justify-between items-start">
+                <div>
+                  <div class="font-extrabold text-[#102A28]">${r.memberName} — ${r.type}</div>
+                  <div class="text-xs font-black text-emerald-700 mt-0.5">${formatToman(r.amount)} تومان (${r.periodLabel})</div>
+                  <div class="text-[10px] text-slate-500">کد پیگیری: ${r.trackingCode} | تاریخ: ${r.createdAt}</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${
+                  r.status === "تأیید شده" ? "bg-[#A7F3D0] text-[#102A28]" :
+                  r.status === "رد شده" ? "bg-rose-100 text-rose-800" :
+                  "bg-[#DDD6FE] text-[#102A28]"
+                }">${r.status}</span>
+              </div>
+              <div class="flex items-center gap-2 pt-1">
+                ${r.image ? `<button onclick="openImageModal('${r.image}')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-[#102A28] font-bold">عکس قبض</button>` : ""}
+                <button onclick="updateReceiptStatus(${r.id}, 'تأیید شده')" class="px-3 py-1 rounded-lg bg-[#102A28] text-[#BEF264] font-bold">تأیید</button>
+                <button onclick="updateReceiptStatus(${r.id}, 'رد شده')" class="px-3 py-1 rounded-lg bg-rose-100 text-rose-800 font-bold">رد</button>
+              </div>
+            </div>
+          `).join("");
+        }
+      }
+
+      // ۳. رندر مدیریت اعضا، سهام و رمزها (در صورت داشتن مجوز manageMembers)
+      if (hasPermission("manageMembers")) {
+        const totalSharesCount = state.members.reduce((acc, m) => acc + Number(m.shares || 0), 0);
+        const totalBadgeEl = document.getElementById("ceoTotalSharesBadge");
+        if (totalBadgeEl) {
+          totalBadgeEl.textContent = `${state.members.length} عضو | ${totalSharesCount} سهم`;
+        }
+        const memEl = document.getElementById("ceoMembersTable");
+        memEl.innerHTML = state.members.map((m, idx) => `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-[#102A28]">${idx + 1}. ${m.name}</div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="toggleMemberPaymentStatus(${m.id})" class="px-2.5 py-1 rounded-lg font-bold text-[10px] ${
+                  m.paymentStatus === "مرتب" ? "bg-[#A7F3D0] text-[#102A28]" : "bg-rose-100 text-rose-800"
+                }">
+                  ${m.paymentStatus}
+                </button>
+                <button type="button" onclick="deleteMemberByCeo(${m.id})" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold hover:bg-rose-100" title="حذف عضو">
+                  🗑️ حذف
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70">
+              <div class="text-[10px] text-slate-500 flex items-center gap-1">
+                <span>رمز:</span>
+                <input type="text" value="${toPersianDigits(m.password)}" oninput="this.value=toPersianDigits(this.value)" onchange="updateMemberPassByCeo(${m.id}, this.value)" class="w-14 bg-white border border-slate-300 rounded px-1 py-0.5 font-bold text-center text-[#102A28]" />
+                <span>| امتیاز: ${m.goodStandingScore}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] text-slate-500 ml-0.5">سهام:</span>
+                <button type="button" onclick="adjustMemberShares(${m.id}, -1)" class="w-7 h-7 rounded-lg bg-rose-100 text-rose-800 font-black text-sm flex items-center justify-center hover:bg-rose-200" title="کاهش ۱ سهم">-</button>
+                <input type="number" value="${m.shares}" min="0" max="100" onchange="updateMemberShares(${m.id}, this.value)" class="w-11 bg-white border border-slate-300 rounded-lg px-1 py-1 text-center font-extrabold text-[#102A28]" title="تعداد سهام" />
+                <button type="button" onclick="adjustMemberShares(${m.id}, 1)" class="w-7 h-7 rounded-lg bg-[#A7F3D0] text-[#102A28] font-black text-sm flex items-center justify-center hover:opacity-80" title="افزایش ۱ سهم">+</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    // ================= همگام‌سازی دوطرفه با اکسل لپ‌تاپ (مدیرعامل و حسابدار دارای مجوز) =================
+    function exportToExcel() {
+      if (!hasPermission("syncExcel")) {
+        alert("شما مجوز خروجی و آپدیت فایل اکسل را ندارید.");
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+      const tCur = getTimelineItem(selectedFundMonth);
+      const totalShares = state.members.reduce((a, b) => a + Number(b.shares || 0), 0);
+
+      // شیت ۱: اعضا و قرعه‌کشی یکجا (دقیقاً مطابق ساختار فایل اکسل مرجع)
+      const s1Title = [`سامانه یکپارچه و هوشمند صندوق «کوهیار» (${state.members.length} عضو | ${totalShares} سهم)`];
+      const s1Params = ["▶ خروجی همگام‌سازی‌شده نرم‌افزار", "", "", "کل سهام صندوق:", totalShares, "حق عضویت پایه ۱۴۰۵:", 250000, "نرخ کارمزد وام:", 0.04, "تعداد اقساط:", 24, "شرط تسویه عادی:", 1, "نرخ سود ماهانه بانک:", 0.026, "پنجره خوش‌حسابی: ۲۴ ماه", "", ""];
+      const s1Headers = [
+        "ردیف", "نام و نام خانوادگی عضو", "تعداد سهام عضو", "حق عضویت ماهانه در سال ۱۴۰۸ (تومان)",
+        "وضعیت پرداخت", "درصد تسویه وام قبلی", "احراز شرایط (طبق خوش‌حسابی)", "امتیاز قرعه (تصادفی)",
+        "رتبه اولویت قرعه", "سهام تجمعی تا این رتبه", "ماه قطعی دریافت وام یکجا (در سال ۱۴۰۸/۱۴۰۹)",
+        "مبلغ وام هر سهم در ماه برنده شدن (تومان)", "وام کامل پکیج عضو (تومان)",
+        "کارمزد کل وام (تقسیم بر اقساط)", "قسط ماهانه (اصل + کارمزد)",
+        "مجموع پرداختی ماهانه (قسط + حق عضویت)", "امتیاز خوش‌حسابی (۰ تا ۱۰۰)",
+        "شرط تسویه مجاز فردی (٪)", "رمز عبور عضو"
+      ];
+      let cumLotShares = 0;
+      const s1Rows = state.members.map((m, idx) => {
+        const lot = state.groupLottery ? state.groupLottery.results.find(r => r.memberId === m.id || r.name === m.name) : null;
+        const isElig = isMemberEligible(m);
+        const reqPct = getRequiredRepaymentPct(m.goodStandingScore) / 100;
+        const fee1408 = m.shares * 453962;
+        const inst = lot ? lot.monthlyInstallment : 0;
+        if (lot && typeof lot.rank === "number") cumLotShares += Number(m.shares || 0);
+        return [
+          idx + 1,
+          m.name,
+          m.shares,
+          fee1408,
+          m.paymentStatus,
+          m.prevLoanRepaidPct / 100,
+          isElig ? "واجد شرایط" : "عدم احراز",
+          lot && lot.randScore ? lot.randScore : (isElig ? Number(((16 - idx) / 17).toFixed(4)) : 0),
+          lot && lot.rank ? lot.rank : "-",
+          lot && typeof lot.rank === "number" ? (lot.cumShares || cumLotShares) : 0,
+          lot && lot.payoutMonthTitle ? lot.payoutMonthTitle : (isElig ? "در انتظار قرعه‌کشی" : "غیرمجاز"),
+          lot ? lot.loanPerShare : 0,
+          lot ? lot.totalLoan : 0,
+          lot ? lot.totalFee : 0,
+          inst,
+          fee1408 + inst,
+          m.goodStandingScore,
+          reqPct,
+          m.password
+        ];
+      });
+      const ws1 = XLSX.utils.aoa_to_sheet([s1Title, s1Params, [], [], s1Headers, ...s1Rows]);
+      XLSX.utils.book_append_sheet(wb, ws1, "اعضا و قرعه‌کشی یکجا");
+
+      // شیت ۲: برنامه ماهانه و صف اولویت
+      const s2Headers = [
+        "ماه صندوق", "نام ماه (سال ۱۴۰۸ و ۱۴۰۹)", "مبلغ وام هر سهم در این ماه (حداقل)",
+        "سهمیه مجاز این ماه (سهم)", "مانده انتقالی از ماه قبل (سهم)", "کل بودجه در دسترس ماه (سهم)",
+        "سهام پرداخت‌شده به برندگان ماه", "مانده انتقالی به ماه بعد (سهم)",
+        "نسبت نقدینگی پس از وام", "مبلغ وام پرداختی این ماه (تومان)", "برندگان این ماه (دریافت یکجای کل سهام)"
+      ];
+      let carry = 0;
+      const s2Rows = MONTHLY_SCHEDULE.slice(0, 18).map(ms => {
+        const tInfo = getTimelineItem(ms.fundMonth);
+        const avail = ms.capacityShares + carry;
+        const winnersInMonth = state.groupLottery ? state.groupLottery.results.filter(r => r.fundMonth === ms.fundMonth && r.totalLoan > 0) : [];
+        const paidShares = winnersInMonth.reduce((a, b) => a + Number(b.shares || 0), 0);
+        carry = Math.max(0, avail - paidShares);
+        return [
+          ms.fundMonth, ms.title, ms.loanPerShare, ms.capacityShares, avail - ms.capacityShares,
+          avail, paidShares, carry, tInfo.liqRatio, paidShares * ms.loanPerShare,
+          winnersInMonth.length ? winnersInMonth.map(w => w.name).join("، ") : "تجمیع بودجه برای نفر بعدی"
+        ];
+      });
+      const ws2 = XLSX.utils.aoa_to_sheet([["گردش بودجه ماهانه موج اول وام‌دهی"], [], s2Headers, ...s2Rows]);
+      XLSX.utils.book_append_sheet(wb, ws2, "برنامه ماهانه و صف اولویت");
+
+      // شیت ۳: کارنامه مالی اعضا
+      const s3Meta = ["ماه جاری صندوق (۱ تا ۲۴۰):", selectedFundMonth, "نام ماه جاری:", `${tCur.mn} ${tCur.y}`, "حق عضویت ۱ سهم این ماه:", tCur.cashFee, "ارزش ذاتی هر سهم (NAV) در ماه جاری:", tCur.nav];
+      const s3Headers = [
+        "ردیف", "نام و نام خانوادگی عضو", "تعداد سهام", "حق عضویت ماه جاری عضو (تومان)",
+        "کل حق عضویت تعهدشده تا این ماه", "کل حق عضویت پرداخت‌شده (از دفتر ثبت)",
+        "تراز حق عضویت (بستانکار + / بدهکار -)", "وضعیت حق عضویت",
+        "مجموع کل وام‌های دریافتی عضو", "تاریخ دریافت آخرین وام",
+        "اقساط پرداخت‌شده / کل اقساط", "تاریخ مجوز وام بعدی (بر اساس خوش‌حسابی)",
+        "تاریخ تسویه کامل وام", "وضعیت مجوز وام جدید",
+        "امتیاز خوش‌حسابی (پنجره ۲۴ ماهه)", "حداقل تسویه مجاز وام بعدی (٪)", "ارزش ذاتی کل سهام عضو (NAV)"
+      ];
+      const s3Rows = state.members.map((m, idx) => {
+        const dueSum = m.shares * tCur.cumNom;
+        const paidSum = state.receipts
+          .filter(r => (r.memberId === m.id || r.memberName === m.name) && r.type.includes("حق عضویت") && r.status === "تأیید شده")
+          .reduce((a, b) => a + Number(b.amount || 0), 0);
+        const bal = paidSum - dueSum;
+        const reqPct = getRequiredRepaymentPct(m.goodStandingScore);
+        return [
+          idx + 1, m.name, m.shares, m.shares * tCur.cashFee, dueSum, paidSum, bal,
+          bal >= 0 ? "تسویه / بستانکار ✅" : `بدهکار (${Math.abs(bal).toLocaleString("en-US")})`,
+          0, "بدون وام فعال", "-", "هم‌اکنون مجاز", "-",
+          bal < 0 ? "مسدود (بدهی حق عضویت)" : "واجد شرایط وام اول ✅",
+          m.goodStandingScore, reqPct / 100, m.shares * tCur.nav
+        ];
+      });
+      const ws3 = XLSX.utils.aoa_to_sheet([[`کارنامه جامع مالی ${state.members.length} عضو صندوق «کوهیار»`], s3Meta, [], s3Headers, ...s3Rows]);
+      XLSX.utils.book_append_sheet(wb, ws3, "کارنامه مالی اعضا");
+
+      // شیت ۴: دفتر ثبت واریزی‌ها
+      const s4Headers = [
+        "شماره سند", "ماه صندوق (۱ تا ۲۴۰)", "نام و نام خانوادگی عضو",
+        "عنوان ماه و سال (خودکار)", "نوع واریزی", "مبلغ واریزی (تومان)",
+        "تاریخ واریز (شمسی)", "کد پیگیری / شماره فیش", "توضیحات",
+        "امتیاز خوش‌حسابی واریز (۰ تا ۱۰۰)", "وضعیت تأیید"
+      ];
+      const s4Rows = state.receipts.map((r, i) => [
+        i + 1, r.fundMonth, r.memberName, r.periodLabel, r.type,
+        Number(r.amount || 0), r.createdAt, r.trackingCode, r.note || "",
+        r.score ?? 100, r.status || "تأیید شده"
+      ]);
+      const ws4 = XLSX.utils.aoa_to_sheet([[`دفتر روزنامه ثبت واریزی‌های اعضا`], [], [], s4Headers, ...s4Rows]);
+      XLSX.utils.book_append_sheet(wb, ws4, "دفتر ثبت واریزی‌ها");
+
+      // شیت ۵: دفتر تسهیلات و اقساط
+      const s5Headers = [
+        "کد وام", "شماره ماه دریافت وام (مثلاً ۲۸)", "نام و نام خانوادگی وام‌گیرنده",
+        "تعداد سهام عضو", "تاریخ دریافت وام (خودکار)", "مبلغ کل وام دریافتی (تومان)",
+        "کارمزد کل وام", "مبلغ هر قسط ماهانه", "مجموع اقساط پرداخت‌شده (تومان)",
+        "تعداد اقساط پرداخت‌شده", "اقساط باقی‌مانده تا مجوز جدید", "مانده بدهی کل وام (تومان)",
+        "تاریخ مجوز وام جدید (عبور از شرط)", "تاریخ پایان و تسویه کامل وام",
+        "وضعیت وام و مجوز جدید", "حدنصاب مجاز فردی (بر اساس خوش‌حسابی)"
+      ];
+      const s5Rows = (state.loans || []).map((ln, idx) => [
+        idx + 1, ln.fundMonth, ln.memberName, ln.shares, ln.periodLabel,
+        ln.totalLoan, ln.totalFee, ln.monthlyInstallment, ln.paidAmount || 0,
+        ln.paidInstallments || 0, ln.remainingToPermit || 24, ln.remainingDebt || (ln.totalLoan + ln.totalFee),
+        ln.permitDate || "", ln.endDate || "", ln.status || "در حال بازپرداخت", ln.reqPct || 1
+      ]);
+      const ws5 = XLSX.utils.aoa_to_sheet([["دفتر ثبت وام‌های پرداخت‌شده و اقساط"], [], [], s5Headers, ...s5Rows]);
+      XLSX.utils.book_append_sheet(wb, ws5, "دفتر تسهیلات و اقساط");
+
+      // شیت ۶: ترازنامه ۲۰ ساله صندوق
+      const s6Headers = [
+        "سال شمسی", "تعداد ماه در دوره", "حق عضویت اسمی ماهانه (۱ سهم)",
+        "تخفیف سود بانکی ماهانه (۱ سهم)", "پرداختی نقدی واقعی ماهانه (۱ سهم)",
+        "کل واریزی اسمی تجمعی (۱ سهم)", "مبلغ وام ۱ سهم پایان سال (حداقل)",
+        "قسط ۲۴ ماهه با کارمزد (۱ سهم)", "مجموع قسط و حق عضویت ماهانه (۱ سهم)",
+        "سهام وام‌گیرنده در سال", "مجموع وام‌های پرداختی سال (تومان)",
+        "موجودی نقد و سپرده پایان سال (تومان)", "مطالبات اقساطی نزد اعضا پایان سال",
+        "ارزش کل دارایی صندوق پایان سال", "ارزش ذاتی / دارایی خالص هر سهم پایان سال (NAV)"
+      ];
+      const s6Rows = BALANCE_20.map(b => [
+        b.y, b.months, b.nomFee, b.bankDisc, b.cashFee, b.cumNom, b.loan1,
+        b.inst1, b.totPay1, b.loanShares, b.totLoans, b.cashEnd, b.recEnd, b.totAssets, b.navEnd
+      ]);
+      const ws6 = XLSX.utils.aoa_to_sheet([["ترازنامه پویا و خلاصه عملکرد مالی ۲۰ ساله صندوق «کوهیار»"], [], s6Headers, ...s6Rows]);
+      XLSX.utils.book_append_sheet(wb, ws6, "ترازنامه ۲۰ ساله صندوق");
+
+      // شیت ۷: جدول ۲۴۰ ماهه تفصیلی
+      const s7Headers = [
+        "ماه صندوق", "سال شمسی", "نام ماه", "مبلغ وام هر سهم (حداقل)",
+        "سهمیه وام ماه", "نسبت نقدینگی به کل دارایی", "حق عضویت تجمعی واقعی (۱ سهم)",
+        "حق عضویت اسمی ماه (۱ سهم)", "پرداختی واقعی ماه (۱ سهم)",
+        "ارزش ذاتی / دارایی خالص هر سهم (NAV)"
+      ];
+      const s7Rows = TIMELINE_240.map(t => [
+        t.m, t.y, t.mn, t.loan1, t.quota, t.liqRatio, t.cumNom, t.nomFee, t.cashFee, t.nav
+      ]);
+      const ws7 = XLSX.utils.aoa_to_sheet([["جدول گردش مالی ۲۴۰ ماهه صندوق «کوهیار»"], s7Headers, ...s7Rows]);
+      XLSX.utils.book_append_sheet(wb, ws7, "جدول ۲۴۰ ماهه تفصیلی");
+
+      XLSX.writeFile(wb, `Sandogh_Kouhyar_DynamicShares_KhoshHesabi_Synced_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    }
+
+    function importFromExcel(event) {
+      if (!hasPermission("syncExcel")) {
+        alert("شما مجوز آپدیت فایل اکسل را ندارید.");
+        return;
+      }
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const wb = XLSX.read(data, { type: "array" });
+
+          // ۱. خواندن شیت اعضا و قرعه‌کشی یکجا (پشتیبانی از فایل اصلی اکسل و خروجی نرم‌افزار)
+          const memSheet = wb.Sheets["اعضا و قرعه‌کشی یکجا"] || wb.Sheets["اعضا_و_سهام"];
+          if (memSheet) {
+            const aoa = XLSX.utils.sheet_to_json(memSheet, { header: 1, defval: "" });
+            const memberRows = [];
+            for (let r = 0; r < aoa.length; r++) {
+              const row = aoa[r];
+              const rowIdx = Number(row[0]);
+              const nameVal = String(row[1] || "").trim();
+              const sharesVal = Number(row[2] || 0);
+              if (rowIdx >= 1 && nameVal && nameVal !== "نام و نام خانوادگی عضو" && !nameVal.includes("نفر عضو") && sharesVal > 0) {
+                memberRows.push(row);
+              }
+            }
+
+            if (memberRows.length > 0) {
+              const oldMembers = [...state.members];
+              state.members = memberRows.map((row, idx) => {
+                const nameVal = String(row[1]).trim();
+                const sharesVal = Number(row[2]);
+                const existing = oldMembers.find(m => m.name === nameVal);
+                const payStat = String(row[4] || "مرتب").trim();
+                const rawRepaid = Number(row[5] !== "" && !isNaN(Number(row[5])) ? row[5] : 1);
+                const repaidPct = rawRepaid <= 1 ? Math.round(rawRepaid * 100) : Math.round(rawRepaid);
+                const rawScore = Number(row[16]);
+                const score = (!isNaN(rawScore) && row[16] !== "" && rawScore > 0) ? Math.round(rawScore) : (existing?.goodStandingScore || 100);
+                const pass = String(row[18] || existing?.password || (101 + idx)).trim();
+
+                return {
+                  id: existing ? existing.id : idx + 1,
+                  name: nameVal,
+                  shares: sharesVal,
+                  paymentStatus: payStat === "معوق" ? "معوق" : "مرتب",
+                  prevLoanRepaidPct: repaidPct || 100,
+                  goodStandingScore: score,
+                  password: pass
+                };
+              });
+
+              const lotCandidates = memberRows.map((row, idx) => {
+                const memObj = state.members[idx];
+                const eligText = String(row[6] || "واجد شرایط");
+                const isElig = !eligText.includes("عدم");
+                const rankRaw = row[8];
+                const rankNum = (rankRaw !== "" && rankRaw !== "-" && !isNaN(Number(rankRaw))) ? Number(rankRaw) : "-";
+                const monthTitle = String(row[10] || "").trim();
+                const loan1 = Number(row[11] || 0);
+                const totLoan = Number(row[12] || 0);
+                const totFee = Number(row[13] || Math.round(totLoan * 0.04));
+                const inst = Number(row[14] || 0);
+
+                return {
+                  rank: isElig && rankNum !== "-" ? rankNum : "-",
+                  memberId: memObj.id,
+                  name: memObj.name,
+                  shares: memObj.shares,
+                  eligible: isElig,
+                  payoutMonthTitle: (monthTitle && !monthTitle.startsWith("#")) ? monthTitle : "در انتظار قرعه‌کشی",
+                  fundMonth: 28,
+                  loanPerShare: isNaN(loan1) ? 0 : loan1,
+                  totalLoan: isNaN(totLoan) ? 0 : totLoan,
+                  totalFee: isNaN(totFee) ? 0 : totFee,
+                  monthlyInstallment: isNaN(inst) ? 0 : inst
+                };
+              });
+
+              if (lotCandidates.some(x => typeof x.rank === "number" && x.rank > 0 && x.totalLoan > 0)) {
+                lotCandidates.sort((a, b) => (a.rank === "-" ? 999 : a.rank) - (b.rank === "-" ? 999 : b.rank));
+                state.groupLottery = {
+                  executedAt: "همگام‌سازی‌شده از فایل اکسل",
+                  totalEligible: lotCandidates.filter(x => x.eligible).length,
+                  results: lotCandidates
+                };
+              } else {
+                state.groupLottery = null;
+              }
+            }
+          }
+
+          // ۲. خواندن ماه جاری صندوق از شیت کارنامه مالی اعضا (سلول B2)
+          const repSheet = wb.Sheets["کارنامه مالی اعضا"];
+          if (repSheet) {
+            const repAoa = XLSX.utils.sheet_to_json(repSheet, { header: 1, defval: "" });
+            if (repAoa[1] && Number(repAoa[1][1]) >= 1 && Number(repAoa[1][1]) <= 240) {
+              selectedFundMonth = Number(repAoa[1][1]);
+              if (typeof syncSelectorsFromFundMonth === "function") {
+                syncSelectorsFromFundMonth(selectedFundMonth);
+              }
+            }
+          }
+
+          // ۳. خواندن شیت دفتر ثبت واریزی‌ها (فقط ردیف‌های دارای مبلغ معتبر > 0)
+          const depSheet = wb.Sheets["دفتر ثبت واریزی‌ها"] || wb.Sheets["فیش_های_واریزی"];
+          if (depSheet) {
+            const depAoa = XLSX.utils.sheet_to_json(depSheet, { header: 1, defval: "" });
+            const parsedDeps = [];
+            for (let r = 0; r < depAoa.length; r++) {
+              const row = depAoa[r];
+              const fMonth = Number(row[1]);
+              const mName = String(row[2] || "").trim();
+              const amount = Number(row[5] || 0);
+              if (fMonth >= 1 && fMonth <= 240 && mName && mName !== "نام و نام خانوادگی عضو" && amount > 0) {
+                const memObj = state.members.find(m => m.name === mName) || { id: 1 };
+                const tItem = getTimelineItem(fMonth);
+                const rawScore = Number(row[9]);
+                parsedDeps.push({
+                  id: Date.now() + r,
+                  trackingCode: String(row[7] || `KHY-${fMonth}-${r+1}`).trim(),
+                  memberId: memObj.id,
+                  memberName: mName,
+                  periodLabel: String(row[3] || `${tItem.mn} ${tItem.y}`).trim(),
+                  fundMonth: fMonth,
+                  type: String(row[4] || "حق عضویت").trim(),
+                  amount: amount,
+                  note: String(row[8] || "").trim(),
+                  image: "",
+                  createdAt: String(row[6] || "").trim(),
+                  score: (!isNaN(rawScore) && row[9] !== "") ? rawScore : 100,
+                  status: String(row[10] || "تأیید شده").trim()
+                });
+              }
+            }
+            state.receipts = parsedDeps;
+          }
+
+          // ۴. خواندن شیت دفتر تسهیلات و اقساط
+          const loanSheet = wb.Sheets["دفتر تسهیلات و اقساط"];
+          if (loanSheet) {
+            const loanAoa = XLSX.utils.sheet_to_json(loanSheet, { header: 1, defval: "" });
+            const parsedLoans = [];
+            for (let r = 0; r < loanAoa.length; r++) {
+              const row = loanAoa[r];
+              const fMonth = Number(row[1]);
+              const mName = String(row[2] || "").trim();
+              if (fMonth >= 1 && fMonth <= 240 && mName && mName !== "نام و نام خانوادگی وام‌گیرنده") {
+                parsedLoans.push({
+                  fundMonth: fMonth,
+                  memberName: mName,
+                  shares: Number(row[3] || 0),
+                  periodLabel: String(row[4] || ""),
+                  totalLoan: Number(row[5] || 0),
+                  totalFee: Number(row[6] || 0),
+                  monthlyInstallment: Number(row[7] || 0),
+                  paidAmount: Number(row[8] || 0),
+                  paidInstallments: Number(row[9] || 0),
+                  remainingToPermit: Number(row[10] || 0),
+                  remainingDebt: Number(row[11] || 0),
+                  permitDate: String(row[12] || ""),
+                  endDate: String(row[13] || ""),
+                  status: String(row[14] || "")
+                });
+              }
+            }
+            state.loans = parsedLoans;
+          }
+
+          saveState();
+          renderAll();
+          event.target.value = "";
+          alert(`همگام‌سازی کامل با فایل اکسل انجام شد! (${state.members.length} عضو و ${state.receipts.length} سند واریزی ثبت‌شده)`);
+        } catch (err) {
+          console.error(err);
+          alert("خطا در خواندن فایل اکسل. لطفاً از فایل اکسل استاندارد کوهیار استفاده کنید.");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ["dashboard", "payment", "lottery", "settings"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          navBtn.classList.add("tab-active");
+          navBtn.classList.remove("text-slate-400");
+        } else {
+          navBtn.classList.remove("tab-active");
+          navBtn.classList.add("text-slate-400");
+        }
+      });
+      renderAll();
+    }
+
+    function openImageModal(src) {
+      document.getElementById("modalImageTag").src = src;
+      document.getElementById("imageModal").classList.remove("hidden");
+    }
+
+    function renderAll() {
+      if (!session) return;
+      renderDashboard();
+      renderPaymentTab();
+      renderLotteryTab();
+      renderSettingsAndCeoTab();
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    initLoginUI();
+
+    function finishSplashScreen() {
+      const splash = document.getElementById("splashScreen");
+      const login = document.getElementById("loginScreen");
+      if (!splash || !login) return;
+      splash.style.opacity = "0";
+      setTimeout(() => {
+        splash.classList.add("hidden");
+        if (!session) {
+          login.classList.remove("hidden");
+        }
+      }, 450);
+    }
+
+    // ================= کنترل موسیقی پس‌زمینه (شروع خودکار از 1:23 با ولوم ملایم 15%) =================
+    const BG_MUSIC_START_SEC = 83; // دقیقه 1:23
+    const BG_MUSIC_VOLUME = 0.15;  // ولوم ملایم 15 درصد
+    let bgMusicUserPaused = false;
+    let bgMusicInitialized = false;
+
+    function updateAudioToggleUI() {
+      const audio = document.getElementById("bgMusicPlayer");
+      const btn = document.getElementById("audioToggleBtn");
+      if (!audio || !btn) return;
+      const isPlaying = !audio.paused && !audio.muted;
+      if (isPlaying) {
+        btn.textContent = "🔊";
+        btn.className = "w-7 h-7 rounded-xl bg-[#F0FDF4] text-[#102A28] border border-[#86EFAC] text-xs flex items-center justify-center hover:bg-[#DCFCE7] transition shrink-0";
+        btn.title = "قطع صدای موسیقی";
+      } else {
+        btn.textContent = "🔇";
+        btn.className = "w-7 h-7 rounded-xl bg-slate-100 text-slate-500 border border-slate-300 text-xs flex items-center justify-center hover:bg-slate-200 transition shrink-0";
+        btn.title = "پخش صدای موسیقی";
+      }
+    }
+
+    function ensureStartTimeAndPlay() {
+      const audio = document.getElementById("bgMusicPlayer");
+      if (!audio || bgMusicUserPaused) return;
+      audio.volume = BG_MUSIC_VOLUME;
+
+      const tryPlay = () => {
+        try {
+          if (!bgMusicInitialized || audio.currentTime < BG_MUSIC_START_SEC - 1) {
+            audio.currentTime = BG_MUSIC_START_SEC;
+          }
+          bgMusicInitialized = true;
+        } catch (e) {}
+        const p = audio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            updateAudioToggleUI();
+          }).catch(() => {
+            updateAudioToggleUI();
+          });
+        } else {
+          updateAudioToggleUI();
+        }
+      };
+
+      if (audio.readyState >= 1) {
+        tryPlay();
+      } else {
+        audio.addEventListener("loadedmetadata", tryPlay, { once: true });
+        audio.load();
+      }
+    }
+
+    function toggleBgMusic() {
+      const audio = document.getElementById("bgMusicPlayer");
+      if (!audio) return;
+      audio.volume = BG_MUSIC_VOLUME;
+      if (!audio.paused) {
+        bgMusicUserPaused = true;
+        audio.pause();
+      } else {
+        bgMusicUserPaused = false;
+        if (!bgMusicInitialized || audio.currentTime < 1) {
+          try { audio.currentTime = BG_MUSIC_START_SEC; } catch (e) {}
+          bgMusicInitialized = true;
+        }
+        audio.play().catch(() => {});
+      }
+      updateAudioToggleUI();
+    }
+
+    // تلاش برای شروع خودکار هنگام بارگذاری و همچنین آزادسازی فوری در اولین لمس کاربر
+    ["pointerdown", "touchstart", "click", "keydown"].forEach(evtName => {
+      document.addEventListener(evtName, function unlockBgAudio() {
+        const audio = document.getElementById("bgMusicPlayer");
+        if (audio && audio.paused && !bgMusicUserPaused) {
+          ensureStartTimeAndPlay();
+        }
+      }, { passive: true });
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const audio = document.getElementById("bgMusicPlayer");
+      if (audio) {
+        audio.volume = BG_MUSIC_VOLUME;
+        audio.addEventListener("play", updateAudioToggleUI);
+        audio.addEventListener("pause", updateAudioToggleUI);
+      }
+      ensureStartTimeAndPlay();
+    });
+
+    window.addEventListener("load", () => {
+      ensureStartTimeAndPlay();
+      syncAllFromCloud(true);
+      setInterval(() => {
+        if (document.visibilityState === "visible" && session) {
+          syncAllFromCloud(true);
+        }
+      }, 20000);
+      setTimeout(finishSplashScreen, 1650);
+    });
+  </script>
+</body>
+</html>
