@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kouhyar-fund-v15-supabase-cloud';
+const CACHE_NAME = 'kouhyar-fund-v16-supabase-cloud';
 const ASSETS = [
   './',
   './index.html',
@@ -29,6 +29,24 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
+  const url = event.request.url || '';
+  // Never cache Supabase API requests or non-GET requests
+  if (event.request.method !== 'GET' || url.includes('supabase.co')) {
+    return;
+  }
+  // Network-first for HTML pages so updates take effect immediately
+  if (event.request.mode === 'navigate' || url.endsWith('index.html')) {
+    event.respondWith(
+      fetch(event.request)
+        .then(res => {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          return res;
+        })
+        .catch(() => caches.match(event.request).then(c => c || caches.match('./index.html')))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then(cached => {
       return cached || fetch(event.request).catch(() => caches.match('./index.html'));
